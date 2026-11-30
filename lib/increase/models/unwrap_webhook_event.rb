@@ -306,6 +306,15 @@ module Increase
         # Occurs whenever a Loan Distribution is created.
         LOAN_DISTRIBUTION_CREATED = :"loan_distribution.created"
 
+        # Occurs whenever a Loan Draw is created.
+        LOAN_DRAW_CREATED = :"loan_draw.created"
+
+        # Occurs whenever a Loan Hold is created.
+        LOAN_HOLD_CREATED = :"loan_hold.created"
+
+        # Occurs whenever a Loan Hold is updated.
+        LOAN_HOLD_UPDATED = :"loan_hold.updated"
+
         # Occurs whenever a Loan Obligation is created.
         LOAN_OBLIGATION_CREATED = :"loan_obligation.created"
 
@@ -315,11 +324,17 @@ module Increase
         # Occurs whenever a Loan Offer is updated.
         LOAN_OFFER_UPDATED = :"loan_offer.updated"
 
+        # Occurs whenever a Loan Payment is created.
+        LOAN_PAYMENT_CREATED = :"loan_payment.created"
+
         # Occurs whenever a Loan Purchase Offer is created.
         LOAN_PURCHASE_OFFER_CREATED = :"loan_purchase_offer.created"
 
         # Occurs whenever a Loan Purchase Offer is updated.
         LOAN_PURCHASE_OFFER_UPDATED = :"loan_purchase_offer.updated"
+
+        # Occurs whenever a Loan Statement is created.
+        LOAN_STATEMENT_CREATED = :"loan_statement.created"
 
         # Occurs whenever a Lockbox is created.
         LOCKBOX_CREATED = :"lockbox.created"
