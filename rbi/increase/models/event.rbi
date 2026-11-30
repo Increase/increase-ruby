@@ -600,6 +600,18 @@ module Increase
             Increase::Event::Category::TaggedSymbol
           )
 
+        # Occurs whenever a Loan Draw is created.
+        LOAN_DRAW_CREATED =
+          T.let(:"loan_draw.created", Increase::Event::Category::TaggedSymbol)
+
+        # Occurs whenever a Loan Hold is created.
+        LOAN_HOLD_CREATED =
+          T.let(:"loan_hold.created", Increase::Event::Category::TaggedSymbol)
+
+        # Occurs whenever a Loan Hold is updated.
+        LOAN_HOLD_UPDATED =
+          T.let(:"loan_hold.updated", Increase::Event::Category::TaggedSymbol)
+
         # Occurs whenever a Loan Obligation is created.
         LOAN_OBLIGATION_CREATED =
           T.let(
@@ -615,6 +627,13 @@ module Increase
         LOAN_OFFER_UPDATED =
           T.let(:"loan_offer.updated", Increase::Event::Category::TaggedSymbol)
 
+        # Occurs whenever a Loan Payment is created.
+        LOAN_PAYMENT_CREATED =
+          T.let(
+            :"loan_payment.created",
+            Increase::Event::Category::TaggedSymbol
+          )
+
         # Occurs whenever a Loan Purchase Offer is created.
         LOAN_PURCHASE_OFFER_CREATED =
           T.let(
@@ -626,6 +645,13 @@ module Increase
         LOAN_PURCHASE_OFFER_UPDATED =
           T.let(
             :"loan_purchase_offer.updated",
+            Increase::Event::Category::TaggedSymbol
+          )
+
+        # Occurs whenever a Loan Statement is created.
+        LOAN_STATEMENT_CREATED =
+          T.let(
+            :"loan_statement.created",
             Increase::Event::Category::TaggedSymbol
           )
 
