@@ -110,6 +110,9 @@ module Increase
         # A file containing additional evidence for a Proof of Authorization Request Submission.
         PROOF_OF_AUTHORIZATION_REQUEST_SUBMISSION = :proof_of_authorization_request_submission
 
+        # A document to be printed on pages at the front of a Checkbook. This must be a PDF whose pages are all US letter size and all have the same orientation.
+        CHECKBOOK_LEADING_PAGES = :checkbook_leading_pages
+
         # @!method self.values
         #   @return [Array<Symbol>]
       end

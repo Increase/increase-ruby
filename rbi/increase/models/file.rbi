@@ -299,6 +299,10 @@ module Increase
         HOLD_HARMLESS_LETTER =
           T.let(:hold_harmless_letter, Increase::File::Purpose::TaggedSymbol)
 
+        # A document to be printed on pages at the front of a Checkbook. This must be a PDF whose pages are all US letter size and all have the same orientation.
+        CHECKBOOK_LEADING_PAGES =
+          T.let(:checkbook_leading_pages, Increase::File::Purpose::TaggedSymbol)
+
         sig do
           override.returns(T::Array[Increase::File::Purpose::TaggedSymbol])
         end

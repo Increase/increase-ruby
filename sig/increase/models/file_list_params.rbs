@@ -143,6 +143,7 @@ module Increase
           | :account_verification_letter
           | :funding_instructions
           | :hold_harmless_letter
+          | :checkbook_leading_pages
 
         module In
           extend Increase::Internal::Type::Enum
@@ -245,6 +246,9 @@ module Increase
 
           # A Hold Harmless Letter.
           HOLD_HARMLESS_LETTER: :hold_harmless_letter
+
+          # A document to be printed on pages at the front of a Checkbook. This must be a PDF whose pages are all US letter size and all have the same orientation.
+          CHECKBOOK_LEADING_PAGES: :checkbook_leading_pages
 
           def self?.values: -> ::Array[Increase::Models::FileListParams::Purpose::in_]
         end

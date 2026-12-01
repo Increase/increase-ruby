@@ -449,6 +449,13 @@ module Increase
               Increase::FileListParams::Purpose::In::TaggedSymbol
             )
 
+          # A document to be printed on pages at the front of a Checkbook. This must be a PDF whose pages are all US letter size and all have the same orientation.
+          CHECKBOOK_LEADING_PAGES =
+            T.let(
+              :checkbook_leading_pages,
+              Increase::FileListParams::Purpose::In::TaggedSymbol
+            )
+
           sig do
             override.returns(
               T::Array[Increase::FileListParams::Purpose::In::TaggedSymbol]
