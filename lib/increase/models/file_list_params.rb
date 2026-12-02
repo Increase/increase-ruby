@@ -226,6 +226,9 @@ module Increase
           # A Hold Harmless Letter.
           HOLD_HARMLESS_LETTER = :hold_harmless_letter
 
+          # A document to be printed on pages at the front of a Checkbook. This must be a PDF whose pages are all US letter size and all have the same orientation.
+          CHECKBOOK_LEADING_PAGES = :checkbook_leading_pages
+
           # @!method self.values
           #   @return [Array<Symbol>]
         end
