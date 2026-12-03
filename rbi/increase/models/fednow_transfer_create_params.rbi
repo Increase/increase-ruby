@@ -174,11 +174,19 @@ module Increase
         sig { returns(String) }
         attr_accessor :city
 
-        # The postal code component of the address.
+        # The ISO 3166, Alpha-2 country code.
+        #
+        # Defaults to `US`.
+        sig { returns(String) }
+        attr_accessor :country
+
+        # The postal code of the address. For an address in the US, the 5 or 9-digit ZIP
+        # code.
         sig { returns(String) }
         attr_accessor :postal_code
 
-        # The US state component of the address.
+        # The state, province, or other subdivision of the address. For an address in the
+        # US, the two-letter state code.
         sig { returns(String) }
         attr_accessor :state
 
@@ -193,6 +201,7 @@ module Increase
         sig do
           params(
             city: String,
+            country: String,
             postal_code: String,
             state: String,
             line1: String
@@ -201,9 +210,15 @@ module Increase
         def self.new(
           # The city, district, town, or village of the address.
           city:,
-          # The postal code component of the address.
+          # The ISO 3166, Alpha-2 country code.
+          #
+          # Defaults to `US`.
+          country:,
+          # The postal code of the address. For an address in the US, the 5 or 9-digit ZIP
+          # code.
           postal_code:,
-          # The US state component of the address.
+          # The state, province, or other subdivision of the address. For an address in the
+          # US, the two-letter state code.
           state:,
           # The first line of the address. This is usually the street number and street.
           line1: nil
@@ -212,7 +227,13 @@ module Increase
 
         sig do
           override.returns(
-            { city: String, postal_code: String, state: String, line1: String }
+            {
+              city: String,
+              country: String,
+              postal_code: String,
+              state: String,
+              line1: String
+            }
           )
         end
         def to_hash
@@ -232,11 +253,19 @@ module Increase
         sig { returns(String) }
         attr_accessor :city
 
-        # The postal code component of the address.
+        # The ISO 3166, Alpha-2 country code.
+        #
+        # Defaults to `US`.
+        sig { returns(String) }
+        attr_accessor :country
+
+        # The postal code of the address. For an address in the US, the 5 or 9-digit ZIP
+        # code.
         sig { returns(String) }
         attr_accessor :postal_code
 
-        # The US state component of the address.
+        # The state, province, or other subdivision of the address. For an address in the
+        # US, the two-letter state code.
         sig { returns(String) }
         attr_accessor :state
 
@@ -251,6 +280,7 @@ module Increase
         sig do
           params(
             city: String,
+            country: String,
             postal_code: String,
             state: String,
             line1: String
@@ -259,9 +289,15 @@ module Increase
         def self.new(
           # The city, district, town, or village of the address.
           city:,
-          # The postal code component of the address.
+          # The ISO 3166, Alpha-2 country code.
+          #
+          # Defaults to `US`.
+          country:,
+          # The postal code of the address. For an address in the US, the 5 or 9-digit ZIP
+          # code.
           postal_code:,
-          # The US state component of the address.
+          # The state, province, or other subdivision of the address. For an address in the
+          # US, the two-letter state code.
           state:,
           # The first line of the address. This is usually the street number and street.
           line1: nil
@@ -270,7 +306,13 @@ module Increase
 
         sig do
           override.returns(
-            { city: String, postal_code: String, state: String, line1: String }
+            {
+              city: String,
+              country: String,
+              postal_code: String,
+              state: String,
+              line1: String
+            }
           )
         end
         def to_hash
