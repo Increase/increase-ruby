@@ -389,6 +389,12 @@ module Increase
         #   @return [String, nil]
         required :city, String, nil?: true
 
+        # @!attribute country
+        #   The ISO 3166, Alpha-2 country code.
+        #
+        #   @return [String, nil]
+        required :country, String, nil?: true
+
         # @!attribute line1
         #   The first line of the address.
         #
@@ -396,27 +402,29 @@ module Increase
         required :line1, String, nil?: true
 
         # @!attribute postal_code
-        #   The ZIP code of the address.
+        #   The postal code of the address.
         #
         #   @return [String, nil]
         required :postal_code, String, nil?: true
 
         # @!attribute state
-        #   The address state.
+        #   The state, province, or other subdivision of the address.
         #
         #   @return [String, nil]
         required :state, String, nil?: true
 
-        # @!method initialize(city:, line1:, postal_code:, state:)
+        # @!method initialize(city:, country:, line1:, postal_code:, state:)
         #   The creditor's address.
         #
         #   @param city [String, nil] The city, district, town, or village of the address.
         #
+        #   @param country [String, nil] The ISO 3166, Alpha-2 country code.
+        #
         #   @param line1 [String, nil] The first line of the address.
         #
-        #   @param postal_code [String, nil] The ZIP code of the address.
+        #   @param postal_code [String, nil] The postal code of the address.
         #
-        #   @param state [String, nil] The address state.
+        #   @param state [String, nil] The state, province, or other subdivision of the address.
       end
 
       # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the transfer's
@@ -441,6 +449,12 @@ module Increase
         #   @return [String, nil]
         required :city, String, nil?: true
 
+        # @!attribute country
+        #   The ISO 3166, Alpha-2 country code.
+        #
+        #   @return [String, nil]
+        required :country, String, nil?: true
+
         # @!attribute line1
         #   The first line of the address.
         #
@@ -448,27 +462,29 @@ module Increase
         required :line1, String, nil?: true
 
         # @!attribute postal_code
-        #   The ZIP code of the address.
+        #   The postal code of the address.
         #
         #   @return [String, nil]
         required :postal_code, String, nil?: true
 
         # @!attribute state
-        #   The address state.
+        #   The state, province, or other subdivision of the address.
         #
         #   @return [String, nil]
         required :state, String, nil?: true
 
-        # @!method initialize(city:, line1:, postal_code:, state:)
+        # @!method initialize(city:, country:, line1:, postal_code:, state:)
         #   The debtor's address.
         #
         #   @param city [String, nil] The city, district, town, or village of the address.
         #
+        #   @param country [String, nil] The ISO 3166, Alpha-2 country code.
+        #
         #   @param line1 [String, nil] The first line of the address.
         #
-        #   @param postal_code [String, nil] The ZIP code of the address.
+        #   @param postal_code [String, nil] The postal code of the address.
         #
-        #   @param state [String, nil] The address state.
+        #   @param state [String, nil] The state, province, or other subdivision of the address.
       end
 
       # @see Increase::Models::FednowTransfer#rejection
