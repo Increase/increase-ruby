@@ -293,8 +293,11 @@ module Increase
         #   A Card Financial object. This field will be present in the JSON response if and
         #   only if `category` is equal to `card_financial`. Card Financials are card
         #   transactions that have cleared and settled. Unlike a Card Settlement, which
-        #   clears a previous authorization, a Card Financial is authorized and cleared in a
-        #   single message.
+        #   clears a previous authorization, a Card Financial is usually authorized and
+        #   cleared in a single message. On single-message networks, an acquirer can instead
+        #   send an authorization followed by a non-declinable advice to complete it. In
+        #   that case, the Card Financial has an `actioner` of `network` and completes the
+        #   earlier Card Authorization on the same Card Payment.
         #
         #   @return [Increase::Models::Transaction::Source::CardFinancial, nil]
         optional :card_financial, -> { Increase::Transaction::Source::CardFinancial }, nil?: true
@@ -704,8 +707,11 @@ module Increase
         #     A Card Financial object. This field will be present in the JSON response if and
         #     only if `category` is equal to `card_financial`. Card Financials are card
         #     transactions that have cleared and settled. Unlike a Card Settlement, which
-        #     clears a previous authorization, a Card Financial is authorized and cleared in a
-        #     single message.
+        #     clears a previous authorization, a Card Financial is usually authorized and
+        #     cleared in a single message. On single-message networks, an acquirer can instead
+        #     send an authorization followed by a non-declinable advice to complete it. In
+        #     that case, the Card Financial has an `actioner` of `network` and completes the
+        #     earlier Card Authorization on the same Card Payment.
         #
         #   @param card_push_transfer_acceptance [Increase::Models::Transaction::Source::CardPushTransferAcceptance, nil]
         #     A Card Push Transfer Acceptance object. This field will be present in the JSON
@@ -1893,8 +1899,9 @@ module Increase
           required :id, String
 
           # @!attribute actioner
-          #   Whether this financial was approved by Increase, the card network through
-          #   stand-in processing, or the user through a real-time decision.
+          #   Whether this financial was approved by Increase, the card network through a
+          #   completion advice or through stand-in processing, or the user through a
+          #   real-time decision.
           #
           #   @return [Symbol, Increase::Models::Transaction::Source::CardFinancial::Actioner]
           required :actioner, enum: -> { Increase::Transaction::Source::CardFinancial::Actioner }
@@ -2078,14 +2085,18 @@ module Increase
           #   A Card Financial object. This field will be present in the JSON response if and
           #   only if `category` is equal to `card_financial`. Card Financials are card
           #   transactions that have cleared and settled. Unlike a Card Settlement, which
-          #   clears a previous authorization, a Card Financial is authorized and cleared in a
-          #   single message.
+          #   clears a previous authorization, a Card Financial is usually authorized and
+          #   cleared in a single message. On single-message networks, an acquirer can instead
+          #   send an authorization followed by a non-declinable advice to complete it. In
+          #   that case, the Card Financial has an `actioner` of `network` and completes the
+          #   earlier Card Authorization on the same Card Payment.
           #
           #   @param id [String] The Card Financial identifier.
           #
           #   @param actioner [Symbol, Increase::Models::Transaction::Source::CardFinancial::Actioner]
-          #     Whether this financial was approved by Increase, the card network through
-          #     stand-in processing, or the user through a real-time decision.
+          #     Whether this financial was approved by Increase, the card network through a
+          #     completion advice or through stand-in processing, or the user through a
+          #     real-time decision.
           #
           #   @param additional_amounts [Increase::Models::Transaction::Source::CardFinancial::AdditionalAmounts]
           #     Additional amounts associated with the card authorization, such as ATM surcharge
@@ -2176,8 +2187,9 @@ module Increase
           #   @param verification [Increase::Models::Transaction::Source::CardFinancial::Verification]
           #     Fields related to verification of cardholder-provided values.
 
-          # Whether this financial was approved by Increase, the card network through
-          # stand-in processing, or the user through a real-time decision.
+          # Whether this financial was approved by Increase, the card network through a
+          # completion advice or through stand-in processing, or the user through a
+          # real-time decision.
           #
           # @see Increase::Models::Transaction::Source::CardFinancial#actioner
           module Actioner
