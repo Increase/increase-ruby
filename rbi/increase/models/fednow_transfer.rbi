@@ -576,15 +576,19 @@ module Increase
         sig { returns(T.nilable(String)) }
         attr_accessor :city
 
+        # The ISO 3166, Alpha-2 country code.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :country
+
         # The first line of the address.
         sig { returns(T.nilable(String)) }
         attr_accessor :line1
 
-        # The ZIP code of the address.
+        # The postal code of the address.
         sig { returns(T.nilable(String)) }
         attr_accessor :postal_code
 
-        # The address state.
+        # The state, province, or other subdivision of the address.
         sig { returns(T.nilable(String)) }
         attr_accessor :state
 
@@ -592,6 +596,7 @@ module Increase
         sig do
           params(
             city: T.nilable(String),
+            country: T.nilable(String),
             line1: T.nilable(String),
             postal_code: T.nilable(String),
             state: T.nilable(String)
@@ -600,11 +605,13 @@ module Increase
         def self.new(
           # The city, district, town, or village of the address.
           city:,
+          # The ISO 3166, Alpha-2 country code.
+          country:,
           # The first line of the address.
           line1:,
-          # The ZIP code of the address.
+          # The postal code of the address.
           postal_code:,
-          # The address state.
+          # The state, province, or other subdivision of the address.
           state:
         )
         end
@@ -613,6 +620,7 @@ module Increase
           override.returns(
             {
               city: T.nilable(String),
+              country: T.nilable(String),
               line1: T.nilable(String),
               postal_code: T.nilable(String),
               state: T.nilable(String)
@@ -657,15 +665,19 @@ module Increase
         sig { returns(T.nilable(String)) }
         attr_accessor :city
 
+        # The ISO 3166, Alpha-2 country code.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :country
+
         # The first line of the address.
         sig { returns(T.nilable(String)) }
         attr_accessor :line1
 
-        # The ZIP code of the address.
+        # The postal code of the address.
         sig { returns(T.nilable(String)) }
         attr_accessor :postal_code
 
-        # The address state.
+        # The state, province, or other subdivision of the address.
         sig { returns(T.nilable(String)) }
         attr_accessor :state
 
@@ -673,6 +685,7 @@ module Increase
         sig do
           params(
             city: T.nilable(String),
+            country: T.nilable(String),
             line1: T.nilable(String),
             postal_code: T.nilable(String),
             state: T.nilable(String)
@@ -681,11 +694,13 @@ module Increase
         def self.new(
           # The city, district, town, or village of the address.
           city:,
+          # The ISO 3166, Alpha-2 country code.
+          country:,
           # The first line of the address.
           line1:,
-          # The ZIP code of the address.
+          # The postal code of the address.
           postal_code:,
-          # The address state.
+          # The state, province, or other subdivision of the address.
           state:
         )
         end
@@ -694,6 +709,7 @@ module Increase
           override.returns(
             {
               city: T.nilable(String),
+              country: T.nilable(String),
               line1: T.nilable(String),
               postal_code: T.nilable(String),
               state: T.nilable(String)

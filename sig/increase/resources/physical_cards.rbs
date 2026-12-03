@@ -5,6 +5,7 @@ module Increase
         card_id: String,
         cardholder: Increase::PhysicalCardCreateParams::Cardholder,
         shipment: Increase::PhysicalCardCreateParams::Shipment,
+        ?company_name: String,
         ?physical_card_profile_id: String,
         ?request_options: Increase::request_opts
       ) -> Increase::PhysicalCard
