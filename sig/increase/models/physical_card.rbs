@@ -6,6 +6,7 @@ module Increase
         account_id: String,
         card_id: String,
         cardholder: Increase::PhysicalCard::Cardholder,
+        company_name: String?,
         created_at: Time,
         expiration_month: Integer,
         expiration_year: Integer,
@@ -24,6 +25,8 @@ module Increase
       attr_accessor card_id: String
 
       attr_accessor cardholder: Increase::PhysicalCard::Cardholder
+
+      attr_accessor company_name: String?
 
       attr_accessor created_at: Time
 
@@ -46,6 +49,7 @@ module Increase
         account_id: String,
         card_id: String,
         cardholder: Increase::PhysicalCard::Cardholder,
+        company_name: String?,
         created_at: Time,
         expiration_month: Integer,
         expiration_year: Integer,
@@ -61,6 +65,7 @@ module Increase
         account_id: String,
         card_id: String,
         cardholder: Increase::PhysicalCard::Cardholder,
+        company_name: String?,
         created_at: Time,
         expiration_month: Integer,
         expiration_year: Integer,
