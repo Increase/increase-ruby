@@ -5,6 +5,7 @@ module Increase
         card_id: String,
         cardholder: Increase::PhysicalCardCreateParams::Cardholder,
         shipment: Increase::PhysicalCardCreateParams::Shipment,
+        company_name: String,
         physical_card_profile_id: String
       }
       & Increase::Internal::Type::request_parameters
@@ -19,6 +20,10 @@ module Increase
 
       attr_accessor shipment: Increase::PhysicalCardCreateParams::Shipment
 
+      attr_reader company_name: String?
+
+      def company_name=: (String) -> String
+
       attr_reader physical_card_profile_id: String?
 
       def physical_card_profile_id=: (String) -> String
@@ -27,6 +32,7 @@ module Increase
         card_id: String,
         cardholder: Increase::PhysicalCardCreateParams::Cardholder,
         shipment: Increase::PhysicalCardCreateParams::Shipment,
+        ?company_name: String,
         ?physical_card_profile_id: String,
         ?request_options: Increase::request_opts
       ) -> void
@@ -35,6 +41,7 @@ module Increase
         card_id: String,
         cardholder: Increase::PhysicalCardCreateParams::Cardholder,
         shipment: Increase::PhysicalCardCreateParams::Shipment,
+        company_name: String,
         physical_card_profile_id: String,
         request_options: Increase::RequestOptions
       }
