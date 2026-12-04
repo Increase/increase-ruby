@@ -26,6 +26,12 @@ module Increase
       #   @return [Increase::Models::PhysicalCardCreateParams::Shipment]
       required :shipment, -> { Increase::PhysicalCardCreateParams::Shipment }
 
+      # @!attribute company_name
+      #   The company name to print on the back of the physical card.
+      #
+      #   @return [String, nil]
+      optional :company_name, String
+
       # @!attribute physical_card_profile_id
       #   The physical card profile to use for this physical card. The latest default
       #   physical card profile will be used if not provided.
@@ -33,7 +39,7 @@ module Increase
       #   @return [String, nil]
       optional :physical_card_profile_id, String
 
-      # @!method initialize(card_id:, cardholder:, shipment:, physical_card_profile_id: nil, request_options: {})
+      # @!method initialize(card_id:, cardholder:, shipment:, company_name: nil, physical_card_profile_id: nil, request_options: {})
       #   @param card_id [String] The underlying card representing this physical card.
       #
       #   @param cardholder [Increase::Models::PhysicalCardCreateParams::Cardholder]
@@ -42,6 +48,8 @@ module Increase
       #
       #   @param shipment [Increase::Models::PhysicalCardCreateParams::Shipment]
       #     The details used to ship this physical card.
+      #
+      #   @param company_name [String] The company name to print on the back of the physical card.
       #
       #   @param physical_card_profile_id [String]
       #     The physical card profile to use for this physical card. The latest default
@@ -90,9 +98,9 @@ module Increase
 
         # @!attribute schedule
         #   When this physical card should be produced by the card printer. The default
-        #   timeline is the day after the card printer receives the order, except for
-        #   `FEDEX_PRIORITY_OVERNIGHT` cards, which default to `SAME_DAY`. To use faster
-        #   production methods, please reach out to
+        #   timeline is the day after the card printer receives the order for `usps` cards,
+        #   and the same day for all other shipping methods. To use faster production
+        #   methods, please reach out to
         #   [support@increase.com](mailto:support@increase.com).
         #
         #   @return [Symbol, Increase::Models::PhysicalCardCreateParams::Shipment::Schedule, nil]
@@ -109,9 +117,9 @@ module Increase
         #
         #   @param schedule [Symbol, Increase::Models::PhysicalCardCreateParams::Shipment::Schedule]
         #     When this physical card should be produced by the card printer. The default
-        #     timeline is the day after the card printer receives the order, except for
-        #     `FEDEX_PRIORITY_OVERNIGHT` cards, which default to `SAME_DAY`. To use faster
-        #     production methods, please reach out to
+        #     timeline is the day after the card printer receives the order for `usps` cards,
+        #     and the same day for all other shipping methods. To use faster production
+        #     methods, please reach out to
         #     [support@increase.com](mailto:support@increase.com).
 
         # @see Increase::Models::PhysicalCardCreateParams::Shipment#address
@@ -222,9 +230,9 @@ module Increase
         end
 
         # When this physical card should be produced by the card printer. The default
-        # timeline is the day after the card printer receives the order, except for
-        # `FEDEX_PRIORITY_OVERNIGHT` cards, which default to `SAME_DAY`. To use faster
-        # production methods, please reach out to
+        # timeline is the day after the card printer receives the order for `usps` cards,
+        # and the same day for all other shipping methods. To use faster production
+        # methods, please reach out to
         # [support@increase.com](mailto:support@increase.com).
         #
         # @see Increase::Models::PhysicalCardCreateParams::Shipment#schedule
