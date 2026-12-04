@@ -112,14 +112,24 @@ module Increase
         #   @return [String]
         required :city, String
 
+        # @!attribute country
+        #   The ISO 3166, Alpha-2 country code.
+        #
+        #   Defaults to `US`.
+        #
+        #   @return [String]
+        required :country, String
+
         # @!attribute postal_code
-        #   The postal code component of the address.
+        #   The postal code of the address. For an address in the US, the 5 or 9-digit ZIP
+        #   code.
         #
         #   @return [String]
         required :postal_code, String
 
         # @!attribute state
-        #   The US state component of the address.
+        #   The state, province, or other subdivision of the address. For an address in the
+        #   US, the two-letter state code.
         #
         #   @return [String]
         required :state, String
@@ -130,14 +140,23 @@ module Increase
         #   @return [String, nil]
         optional :line1, String
 
-        # @!method initialize(city:, postal_code:, state:, line1: nil)
+        # @!method initialize(city:, country:, postal_code:, state:, line1: nil)
         #   The creditor's address.
         #
         #   @param city [String] The city, district, town, or village of the address.
         #
-        #   @param postal_code [String] The postal code component of the address.
+        #   @param country [String]
+        #     The ISO 3166, Alpha-2 country code.
         #
-        #   @param state [String] The US state component of the address.
+        #     Defaults to `US`.
+        #
+        #   @param postal_code [String]
+        #     The postal code of the address. For an address in the US, the 5 or 9-digit ZIP
+        #     code.
+        #
+        #   @param state [String]
+        #     The state, province, or other subdivision of the address. For an address in the
+        #     US, the two-letter state code.
         #
         #   @param line1 [String] The first line of the address. This is usually the street number and street.
       end
@@ -149,14 +168,24 @@ module Increase
         #   @return [String]
         required :city, String
 
+        # @!attribute country
+        #   The ISO 3166, Alpha-2 country code.
+        #
+        #   Defaults to `US`.
+        #
+        #   @return [String]
+        required :country, String
+
         # @!attribute postal_code
-        #   The postal code component of the address.
+        #   The postal code of the address. For an address in the US, the 5 or 9-digit ZIP
+        #   code.
         #
         #   @return [String]
         required :postal_code, String
 
         # @!attribute state
-        #   The US state component of the address.
+        #   The state, province, or other subdivision of the address. For an address in the
+        #   US, the two-letter state code.
         #
         #   @return [String]
         required :state, String
@@ -167,14 +196,23 @@ module Increase
         #   @return [String, nil]
         optional :line1, String
 
-        # @!method initialize(city:, postal_code:, state:, line1: nil)
+        # @!method initialize(city:, country:, postal_code:, state:, line1: nil)
         #   The debtor's address.
         #
         #   @param city [String] The city, district, town, or village of the address.
         #
-        #   @param postal_code [String] The postal code component of the address.
+        #   @param country [String]
+        #     The ISO 3166, Alpha-2 country code.
         #
-        #   @param state [String] The US state component of the address.
+        #     Defaults to `US`.
+        #
+        #   @param postal_code [String]
+        #     The postal code of the address. For an address in the US, the 5 or 9-digit ZIP
+        #     code.
+        #
+        #   @param state [String]
+        #     The state, province, or other subdivision of the address. For an address in the
+        #     US, the two-letter state code.
         #
         #   @param line1 [String] The first line of the address. This is usually the street number and street.
       end

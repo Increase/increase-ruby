@@ -15,6 +15,9 @@ module Increase
       # @return [Increase::Resources::Simulations::CardBalanceInquiries]
       attr_reader :card_balance_inquiries
 
+      # @return [Increase::Resources::Simulations::CardFinancials]
+      attr_reader :card_financials
+
       # @return [Increase::Resources::Simulations::CardAuthorizationExpirations]
       attr_reader :card_authorization_expirations
 
@@ -123,6 +126,7 @@ module Increase
         @account_revenue_payments = Increase::Resources::Simulations::AccountRevenuePayments.new(client: client)
         @card_authorizations = Increase::Resources::Simulations::CardAuthorizations.new(client: client)
         @card_balance_inquiries = Increase::Resources::Simulations::CardBalanceInquiries.new(client: client)
+        @card_financials = Increase::Resources::Simulations::CardFinancials.new(client: client)
         @card_authorization_expirations =
           Increase::Resources::Simulations::CardAuthorizationExpirations.new(client: client)
         @card_settlements = Increase::Resources::Simulations::CardSettlements.new(client: client)
