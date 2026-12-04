@@ -2193,6 +2193,9 @@ module Increase
               # The Business Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback portion is included in the sales volume calculation with the exception of a Debit and Prepaid card transactions.
               VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE = :visa_business_debit_acceptance_fee
 
+              # The Business Credit Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Credit card transactions.
+              VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE = :visa_business_credit_acceptance_fee
+
               # The Purchasing Card Acceptance Fee is charged to issuers and is based on the monthly sales volume on Commercial and Government Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions.
               VISA_PURCHASING_ACCEPTANCE_FEE = :visa_purchasing_acceptance_fee
 

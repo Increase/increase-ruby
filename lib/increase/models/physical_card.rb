@@ -28,6 +28,12 @@ module Increase
       #   @return [Increase::Models::PhysicalCard::Cardholder]
       required :cardholder, -> { Increase::PhysicalCard::Cardholder }
 
+      # @!attribute company_name
+      #   The company name printed on the back of the physical card.
+      #
+      #   @return [String, nil]
+      required :company_name, String, nil?: true
+
       # @!attribute created_at
       #   The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
       #   the Physical Card was created.
@@ -82,7 +88,7 @@ module Increase
       #   @return [Symbol, Increase::Models::PhysicalCard::Type]
       required :type, enum: -> { Increase::PhysicalCard::Type }
 
-      # @!method initialize(id:, account_id:, card_id:, cardholder:, created_at:, expiration_month:, expiration_year:, idempotency_key:, physical_card_profile_id:, shipment:, status:, type:)
+      # @!method initialize(id:, account_id:, card_id:, cardholder:, company_name:, created_at:, expiration_month:, expiration_year:, idempotency_key:, physical_card_profile_id:, shipment:, status:, type:)
       #   Custom physical Visa cards that are shipped to your customers. The artwork is
       #   configurable by a connected [Card Profile](/documentation/api#card-profiles).
       #   The same Card can be used for multiple Physical Cards. Printing cards incurs a
@@ -98,6 +104,8 @@ module Increase
       #
       #   @param cardholder [Increase::Models::PhysicalCard::Cardholder]
       #     Details about the cardholder, as it appears on the printed card.
+      #
+      #   @param company_name [String, nil] The company name printed on the back of the physical card.
       #
       #   @param created_at [Time]
       #     The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
