@@ -8,9 +8,15 @@ module Increase
       # `active`. You can only create Lockbox Recipients for an `active` Lockbox
       # Address.
       #
-      # @overload create(description: nil, request_options: {})
+      # @overload create(description: nil, state: nil, request_options: {})
       #
       # @param description [String] The description you choose for the Lockbox Address.
+      #
+      # @param state [Symbol, Increase::Models::LockboxAddressCreateParams::State]
+      #   The two-letter United States Postal Service (USPS) abbreviation for the state
+      #   the Lockbox Address should be located in.
+      #
+      #   Defaults to `TX`.
       #
       # @param request_options [Increase::RequestOptions, Hash{Symbol=>Object}, nil]
       #
