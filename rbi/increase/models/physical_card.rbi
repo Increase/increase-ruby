@@ -29,6 +29,10 @@ module Increase
       end
       attr_writer :cardholder
 
+      # The company name printed on the back of the physical card.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :company_name
+
       # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
       # the Physical Card was created.
       sig { returns(Time) }
@@ -82,6 +86,7 @@ module Increase
           account_id: String,
           card_id: String,
           cardholder: Increase::PhysicalCard::Cardholder::OrHash,
+          company_name: T.nilable(String),
           created_at: Time,
           expiration_month: Integer,
           expiration_year: Integer,
@@ -101,6 +106,8 @@ module Increase
         card_id:,
         # Details about the cardholder, as it appears on the printed card.
         cardholder:,
+        # The company name printed on the back of the physical card.
+        company_name:,
         # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
         # the Physical Card was created.
         created_at:,
@@ -133,6 +140,7 @@ module Increase
             account_id: String,
             card_id: String,
             cardholder: Increase::PhysicalCard::Cardholder,
+            company_name: T.nilable(String),
             created_at: Time,
             expiration_month: Integer,
             expiration_year: Integer,
