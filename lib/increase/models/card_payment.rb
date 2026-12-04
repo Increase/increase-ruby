@@ -153,8 +153,11 @@ module Increase
         #   A Card Financial object. This field will be present in the JSON response if and
         #   only if `category` is equal to `card_financial`. Card Financials are card
         #   transactions that have cleared and settled. Unlike a Card Settlement, which
-        #   clears a previous authorization, a Card Financial is authorized and cleared in a
-        #   single message.
+        #   clears a previous authorization, a Card Financial is usually authorized and
+        #   cleared in a single message. On single-message networks, an acquirer can instead
+        #   send an authorization followed by a non-declinable advice to complete it. In
+        #   that case, the Card Financial has an `actioner` of `network` and completes the
+        #   earlier Card Authorization on the same Card Payment.
         #
         #   @return [Increase::Models::CardPayment::Element::CardFinancial, nil]
         optional :card_financial, -> { Increase::CardPayment::Element::CardFinancial }, nil?: true
@@ -265,8 +268,11 @@ module Increase
         #     A Card Financial object. This field will be present in the JSON response if and
         #     only if `category` is equal to `card_financial`. Card Financials are card
         #     transactions that have cleared and settled. Unlike a Card Settlement, which
-        #     clears a previous authorization, a Card Financial is authorized and cleared in a
-        #     single message.
+        #     clears a previous authorization, a Card Financial is usually authorized and
+        #     cleared in a single message. On single-message networks, an acquirer can instead
+        #     send an authorization followed by a non-declinable advice to complete it. In
+        #     that case, the Card Financial has an `actioner` of `network` and completes the
+        #     earlier Card Authorization on the same Card Payment.
         #
         #   @param card_fuel_confirmation [Increase::Models::CardPayment::Element::CardFuelConfirmation, nil]
         #     A Card Fuel Confirmation object. This field will be present in the JSON response
@@ -2745,6 +2751,9 @@ module Increase
               # The Business Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback portion is included in the sales volume calculation with the exception of a Debit and Prepaid card transactions.
               VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE = :visa_business_debit_acceptance_fee
 
+              # The Business Credit Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Credit card transactions.
+              VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE = :visa_business_credit_acceptance_fee
+
               # The Purchasing Card Acceptance Fee is charged to issuers and is based on the monthly sales volume on Commercial and Government Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions.
               VISA_PURCHASING_ACCEPTANCE_FEE = :visa_purchasing_acceptance_fee
 
@@ -4260,6 +4269,9 @@ module Increase
 
               # The Business Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback portion is included in the sales volume calculation with the exception of a Debit and Prepaid card transactions.
               VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE = :visa_business_debit_acceptance_fee
+
+              # The Business Credit Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Credit card transactions.
+              VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE = :visa_business_credit_acceptance_fee
 
               # The Purchasing Card Acceptance Fee is charged to issuers and is based on the monthly sales volume on Commercial and Government Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions.
               VISA_PURCHASING_ACCEPTANCE_FEE = :visa_purchasing_acceptance_fee
@@ -5931,6 +5943,9 @@ module Increase
               # The Business Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback portion is included in the sales volume calculation with the exception of a Debit and Prepaid card transactions.
               VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE = :visa_business_debit_acceptance_fee
 
+              # The Business Credit Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Credit card transactions.
+              VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE = :visa_business_credit_acceptance_fee
+
               # The Purchasing Card Acceptance Fee is charged to issuers and is based on the monthly sales volume on Commercial and Government Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions.
               VISA_PURCHASING_ACCEPTANCE_FEE = :visa_purchasing_acceptance_fee
 
@@ -6191,8 +6206,9 @@ module Increase
           required :id, String
 
           # @!attribute actioner
-          #   Whether this financial was approved by Increase, the card network through
-          #   stand-in processing, or the user through a real-time decision.
+          #   Whether this financial was approved by Increase, the card network through a
+          #   completion advice or through stand-in processing, or the user through a
+          #   real-time decision.
           #
           #   @return [Symbol, Increase::Models::CardPayment::Element::CardFinancial::Actioner]
           required :actioner, enum: -> { Increase::CardPayment::Element::CardFinancial::Actioner }
@@ -6376,14 +6392,18 @@ module Increase
           #   A Card Financial object. This field will be present in the JSON response if and
           #   only if `category` is equal to `card_financial`. Card Financials are card
           #   transactions that have cleared and settled. Unlike a Card Settlement, which
-          #   clears a previous authorization, a Card Financial is authorized and cleared in a
-          #   single message.
+          #   clears a previous authorization, a Card Financial is usually authorized and
+          #   cleared in a single message. On single-message networks, an acquirer can instead
+          #   send an authorization followed by a non-declinable advice to complete it. In
+          #   that case, the Card Financial has an `actioner` of `network` and completes the
+          #   earlier Card Authorization on the same Card Payment.
           #
           #   @param id [String] The Card Financial identifier.
           #
           #   @param actioner [Symbol, Increase::Models::CardPayment::Element::CardFinancial::Actioner]
-          #     Whether this financial was approved by Increase, the card network through
-          #     stand-in processing, or the user through a real-time decision.
+          #     Whether this financial was approved by Increase, the card network through a
+          #     completion advice or through stand-in processing, or the user through a
+          #     real-time decision.
           #
           #   @param additional_amounts [Increase::Models::CardPayment::Element::CardFinancial::AdditionalAmounts]
           #     Additional amounts associated with the card authorization, such as ATM surcharge
@@ -6474,8 +6494,9 @@ module Increase
           #   @param verification [Increase::Models::CardPayment::Element::CardFinancial::Verification]
           #     Fields related to verification of cardholder-provided values.
 
-          # Whether this financial was approved by Increase, the card network through
-          # stand-in processing, or the user through a real-time decision.
+          # Whether this financial was approved by Increase, the card network through a
+          # completion advice or through stand-in processing, or the user through a
+          # real-time decision.
           #
           # @see Increase::Models::CardPayment::Element::CardFinancial#actioner
           module Actioner
@@ -7463,6 +7484,9 @@ module Increase
               # The Business Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback portion is included in the sales volume calculation with the exception of a Debit and Prepaid card transactions.
               VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE = :visa_business_debit_acceptance_fee
 
+              # The Business Credit Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Credit card transactions.
+              VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE = :visa_business_credit_acceptance_fee
+
               # The Purchasing Card Acceptance Fee is charged to issuers and is based on the monthly sales volume on Commercial and Government Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions.
               VISA_PURCHASING_ACCEPTANCE_FEE = :visa_purchasing_acceptance_fee
 
@@ -8039,6 +8063,9 @@ module Increase
 
               # The Business Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback portion is included in the sales volume calculation with the exception of a Debit and Prepaid card transactions.
               VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE = :visa_business_debit_acceptance_fee
+
+              # The Business Credit Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Credit card transactions.
+              VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE = :visa_business_credit_acceptance_fee
 
               # The Purchasing Card Acceptance Fee is charged to issuers and is based on the monthly sales volume on Commercial and Government Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions.
               VISA_PURCHASING_ACCEPTANCE_FEE = :visa_purchasing_acceptance_fee
@@ -8938,6 +8965,9 @@ module Increase
 
               # The Business Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback portion is included in the sales volume calculation with the exception of a Debit and Prepaid card transactions.
               VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE = :visa_business_debit_acceptance_fee
+
+              # The Business Credit Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Credit card transactions.
+              VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE = :visa_business_credit_acceptance_fee
 
               # The Purchasing Card Acceptance Fee is charged to issuers and is based on the monthly sales volume on Commercial and Government Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions.
               VISA_PURCHASING_ACCEPTANCE_FEE = :visa_purchasing_acceptance_fee
@@ -9883,6 +9913,16 @@ module Increase
               #   @return [String, nil]
               required :net_non_fuel_price_currency, String, nil?: true
 
+              # @!attribute non_fuel_product_codes
+              #   The non-fuel products and services purchased, as reported by the merchant.
+              #
+              #   @return [Array<Symbol, Increase::Models::CardPayment::Element::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode>, nil]
+              required :non_fuel_product_codes,
+                       -> {
+                         Increase::Internal::Type::ArrayOf[enum: Increase::CardPayment::Element::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode]
+                       },
+                       nil?: true
+
               # @!attribute odometer_reading
               #   The odometer reading reported by the merchant.
               #
@@ -9915,7 +9955,7 @@ module Increase
               #   @return [String, nil]
               required :trailer_number, String, nil?: true
 
-              # @!method initialize(employee_number:, fuel_quantity:, fuel_type:, fuel_unit_cost_amount:, fuel_unit_cost_currency:, fuel_unit_of_measure:, gross_fuel_price_amount:, gross_fuel_price_currency:, gross_non_fuel_price_amount:, gross_non_fuel_price_currency:, net_fuel_price_amount:, net_fuel_price_currency:, net_non_fuel_price_amount:, net_non_fuel_price_currency:, odometer_reading:, purchase_type:, service_type:, trailer_number:)
+              # @!method initialize(employee_number:, fuel_quantity:, fuel_type:, fuel_unit_cost_amount:, fuel_unit_cost_currency:, fuel_unit_of_measure:, gross_fuel_price_amount:, gross_fuel_price_currency:, gross_non_fuel_price_amount:, gross_non_fuel_price_currency:, net_fuel_price_amount:, net_fuel_price_currency:, net_non_fuel_price_amount:, net_non_fuel_price_currency:, non_fuel_product_codes:, odometer_reading:, purchase_type:, service_type:, trailer_number:)
               #   Fields specific to fleet purchases.
               #
               #   @param employee_number [String, nil] The fleet employee number.
@@ -9959,6 +9999,9 @@ module Increase
               #   @param net_non_fuel_price_currency [String, nil]
               #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the net non-fuel
               #     price.
+              #
+              #   @param non_fuel_product_codes [Array<Symbol, Increase::Models::CardPayment::Element::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode>, nil]
+              #     The non-fuel products and services purchased, as reported by the merchant.
               #
               #   @param odometer_reading [Integer, nil] The odometer reading reported by the merchant.
               #
@@ -10385,6 +10428,672 @@ module Increase
 
                 # Kilowatt hour
                 KILOWATT_HOUR = :kilowatt_hour
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
+              end
+
+              module NonFuelProductCode
+                extend Increase::Internal::Type::Enum
+
+                # Motor oil
+                MOTOR_OIL = :motor_oil
+
+                # Oil change
+                OIL_CHANGE = :oil_change
+
+                # Engine service
+                ENGINE_SERVICE = :engine_service
+
+                # Transmission service
+                TRANSMISSION_SERVICE = :transmission_service
+
+                # Brake service
+                BRAKE_SERVICE = :brake_service
+
+                # Repairs
+                REPAIRS = :repairs
+
+                # Tires, batteries, and accessories
+                TIRES_BATTERIES_AND_ACCESSORIES = :tires_batteries_and_accessories
+
+                # Tires
+                TIRES = :tires
+
+                # Batteries
+                BATTERIES = :batteries
+
+                # Vehicle accessories
+                VEHICLE_ACCESSORIES = :vehicle_accessories
+
+                # Vehicle glass
+                VEHICLE_GLASS = :vehicle_glass
+
+                # Car wash
+                CAR_WASH = :car_wash
+
+                # De-icing
+                DE_ICING = :de_icing
+
+                # Auxiliary power unit or aircraft jump seat
+                AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT = :auxiliary_power_unit_or_aircraft_jump_seat
+
+                # Hangar fee
+                HANGAR_FEE = :hangar_fee
+
+                # Landing fee
+                LANDING_FEE = :landing_fee
+
+                # Ramp fees
+                RAMP_FEES = :ramp_fees
+
+                # Call out fee
+                CALL_OUT_FEE = :call_out_fee
+
+                # Aircraft rental
+                AIRCRAFT_RENTAL = :aircraft_rental
+
+                # Instruction fee
+                INSTRUCTION_FEE = :instruction_fee
+
+                # Miscellaneous aviation products and services
+                MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES = :miscellaneous_aviation_products_services
+
+                # Flight planning fees
+                FLIGHT_PLANNING_FEES = :flight_planning_fees
+
+                # Weather fees
+                WEATHER_FEES = :weather_fees
+
+                # Charter fee
+                CHARTER_FEE = :charter_fee
+
+                # Aircraft ground hauling
+                AIRCRAFT_GROUND_HAULING = :aircraft_ground_hauling
+
+                # Communication fee
+                COMMUNICATION_FEE = :communication_fee
+
+                # Aircraft cleaning
+                AIRCRAFT_CLEANING = :aircraft_cleaning
+
+                # Cargo handling
+                CARGO_HANDLING = :cargo_handling
+
+                # Aircraft accessories
+                AIRCRAFT_ACCESSORIES = :aircraft_accessories
+
+                # Avionics
+                AVIONICS = :avionics
+
+                # Aircraft maintenance
+                AIRCRAFT_MAINTENANCE = :aircraft_maintenance
+
+                # Aircraft fuel additive
+                AIRCRAFT_FUEL_ADDITIVE = :aircraft_fuel_additive
+
+                # Catering
+                CATERING = :catering
+
+                # General health and beauty care
+                GENERAL_HEALTH_BEAUTY_CARE = :general_health_beauty_care
+
+                # General grocery
+                GENERAL_GROCERY = :general_grocery
+
+                # Soda
+                SODA = :soda
+
+                # Alcoholic beer
+                BEER_ALCOHOLIC = :beer_alcoholic
+
+                # General dairy
+                GENERAL_DAIRY = :general_dairy
+
+                # Miscellaneous
+                MISCELLANEOUS = :miscellaneous
+
+                # Sales tax
+                SALES_TAX = :sales_tax
+
+                # Storage
+                STORAGE = :storage
+
+                # Aircraft ground power unit
+                AIRCRAFT_GROUND_POWER_UNIT = :aircraft_ground_power_unit
+
+                # Aircraft labor
+                AIRCRAFT_LABOR = :aircraft_labor
+
+                # Aircraft work order
+                AIRCRAFT_WORK_ORDER = :aircraft_work_order
+
+                # Aircraft service
+                AIRCRAFT_SERVICE = :aircraft_service
+
+                # Transportation
+                TRANSPORTATION = :transportation
+
+                # Flight plans and weather brief
+                FLIGHT_PLANS_WEATHER_BRIEF = :flight_plans_weather_brief
+
+                # Pilot supplies
+                PILOT_SUPPLIES = :pilot_supplies
+
+                # Aircraft parking fees
+                AIRCRAFT_PARKING_FEES = :aircraft_parking_fees
+
+                # Aircraft tie down fees
+                AIRCRAFT_TIE_DOWN_FEES = :aircraft_tie_down_fees
+
+                # Aircraft sanitation fees
+                AIRCRAFT_SANITATION_FEES = :aircraft_sanitation_fees
+
+                # Aircraft parts
+                AIRCRAFT_PARTS = :aircraft_parts
+
+                # Oxygen
+                OXYGEN = :oxygen
+
+                # De-fuel
+                DE_FUEL = :de_fuel
+
+                # Re-service
+                RE_SERVICE = :re_service
+
+                # Static dissipater additive
+                STATIC_DISSIPATER_ADDITIVE = :static_dissipater_additive
+
+                # Corrosion inhibitor
+                CORROSION_INHIBITOR = :corrosion_inhibitor
+
+                # Airport fees
+                AIRPORT_FEES = :airport_fees
+
+                # Overtime fees
+                OVERTIME_FEES = :overtime_fees
+
+                # IT bladder
+                IT_BLADDER = :it_bladder
+
+                # Ground equipment service fees
+                GROUND_EQUIPMENT_SERVICE_FEES = :ground_equipment_service_fees
+
+                # Secure fees
+                SECURE_FEES = :secure_fees
+
+                # Flow fee
+                FLOW_FEE = :flow_fee
+
+                # General automotive merchandise
+                GENERAL_AUTOMOTIVE_MERCHANDISE = :general_automotive_merchandise
+
+                # Oil filter
+                OIL_FILTER = :oil_filter
+
+                # Work order
+                WORK_ORDER = :work_order
+
+                # Antifreeze
+                ANTI_FREEZE = :anti_freeze
+
+                # Washer fluid
+                WASHER_FLUID = :washer_fluid
+
+                # Brake fluid
+                BRAKE_FLUID = :brake_fluid
+
+                # Federal excise tax on tires
+                FEDERAL_EXCISE_TAX_TIRES = :federal_excise_tax_tires
+
+                # Tire rotation
+                TIRE_ROTATION = :tire_rotation
+
+                # Lube
+                LUBE = :lube
+
+                # Inspection
+                INSPECTION = :inspection
+
+                # Labor
+                LABOR = :labor
+
+                # Towing
+                TOWING = :towing
+
+                # Road service
+                ROAD_SERVICE = :road_service
+
+                # Vehicle parts
+                VEHICLE_PARTS = :vehicle_parts
+
+                # Preventative maintenance
+                PREVENTATIVE_MAINTENANCE = :preventative_maintenance
+
+                # Air conditioning service
+                AIR_CONDITIONING_SERVICE = :air_conditioning_service
+
+                # Exhaust service
+                EXHAUST_SERVICE = :exhaust_service
+
+                # Body work
+                BODY_WORK = :body_work
+
+                # Synthetic oil
+                SYNTHETIC_OIL = :synthetic_oil
+
+                # Lamps
+                LAMPS = :lamps
+
+                # Wipers
+                WIPERS = :wipers
+
+                # Hoses
+                HOSES = :hoses
+
+                # Tire-related services, such as wheel balancing and valve stems
+                TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM = :tire_related_wheel_balance_valve_stem
+
+                # Service package
+                SERVICE_PACKAGE = :service_package
+
+                # Vehicle parking
+                VEHICLE_PARKING = :vehicle_parking
+
+                # Truck tank cleaning
+                TRUCK_TANK_CLEANING = :truck_tank_cleaning
+
+                # Other lubricants
+                OTHER_LUBRICANTS = :other_lubricants
+
+                # Injected vehicle fuel additives or treatment
+                VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED = :vehicle_fuel_additives_treatment_injected
+
+                # Vehicle rental
+                VEHICLE_RENTAL = :vehicle_rental
+
+                # Air filter
+                AIR_FILTER = :air_filter
+
+                # Vehicle preparation
+                VEHICLE_PREPARATION = :vehicle_preparation
+
+                # Fuel system
+                FUEL_SYSTEM = :fuel_system
+
+                # Miscellaneous vehicle products and services
+                MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES = :miscellaneous_vehicle_products_services
+
+                # General dispensed beverage
+                GENERAL_DISPENSED_BEVERAGE = :general_dispensed_beverage
+
+                # Hot dispensed beverages
+                HOT_DISPENSED_BEVERAGES = :hot_dispensed_beverages
+
+                # Cold dispensed beverages
+                COLD_DISPENSED_BEVERAGES = :cold_dispensed_beverages
+
+                # Frozen dispensed beverages
+                FROZEN_DISPENSED_BEVERAGES = :frozen_dispensed_beverages
+
+                # Other dispensed beverages
+                OTHER_DISPENSED_BEVERAGES = :other_dispensed_beverages
+
+                # General snacks
+                GENERAL_SNACKS = :general_snacks
+
+                # Salty snacks
+                SALTY_SNACKS = :salty_snacks
+
+                # Alternative snacks
+                ALTERNATIVE_SNACKS = :alternative_snacks
+
+                # Packaged sweet snacks
+                SWEET_SNACKS_PACKAGED = :sweet_snacks_packaged
+
+                # General candy
+                GENERAL_CANDY = :general_candy
+
+                # Fluid milk products
+                FLUID_MILK_PRODUCTS = :fluid_milk_products
+
+                # Packaged ice cream and novelties
+                PACKAGED_ICE_CREAM_NOVELTIES = :packaged_ice_cream_novelties
+
+                # Other dairy
+                OTHER_DAIRY = :other_dairy
+
+                # Edible groceries
+                GROCERIES_EDIBLE = :groceries_edible
+
+                # Non-edible groceries
+                GROCERIES_NON_EDIBLE = :groceries_non_edible
+
+                # Perishable groceries
+                GROCERIES_PERISHABLE = :groceries_perishable
+
+                # Packaged bread
+                BREAD_PACKAGED = :bread_packaged
+
+                # Frozen foods
+                FROZEN_FOODS = :frozen_foods
+
+                # General alcohol
+                GENERAL_ALCOHOL = :general_alcohol
+
+                # Non-alcoholic beer
+                BEER_NON_ALCOHOLIC = :beer_non_alcoholic
+
+                # Wine
+                WINE = :wine
+
+                # Liquor
+                LIQUOR = :liquor
+
+                # General deli
+                GENERAL_DELI = :general_deli
+
+                # Packaged sandwiches and deli products
+                PACKAGED_SANDWICHES_DELI_PRODUCTS = :packaged_sandwiches_deli_products
+
+                # Prepared foods
+                PREPARED_FOODS = :prepared_foods
+
+                # Deli items
+                DELI_ITEMS = :deli_items
+
+                # General food service
+                GENERAL_FOODSERVICE = :general_foodservice
+
+                # General lottery
+                GENERAL_LOTTERY = :general_lottery
+
+                # Instant lottery
+                LOTTERY_INSTANT = :lottery_instant
+
+                # Online lottery
+                LOTTERY_ONLINE = :lottery_online
+
+                # Other lottery
+                LOTTERY_OTHER = :lottery_other
+
+                # General money order
+                GENERAL_MONEY_ORDER = :general_money_order
+
+                # Vendor payment money order
+                MONEY_ORDER_VENDOR_PAYMENT = :money_order_vendor_payment
+
+                # Payroll check money order
+                MONEY_ORDER_PAYROLL_CHECK = :money_order_payroll_check
+
+                # Gift certificate money order
+                MONEY_ORDER_GIFT_CERTIFICATE = :money_order_gift_certificate
+
+                # Refund check money order
+                MONEY_ORDER_REFUND_CHECK = :money_order_refund_check
+
+                # Official check money order
+                MONEY_ORDER_OFFICIAL_CHECK = :money_order_official_check
+
+                # Rebate check money order
+                MONEY_ORDER_REBATE_CHECK = :money_order_rebate_check
+
+                # Dividend check money order
+                MONEY_ORDER_DIVIDEND_CHECK = :money_order_dividend_check
+
+                # Utility check money order
+                MONEY_ORDER_UTILITY_CHECK = :money_order_utility_check
+
+                # General store service
+                GENERAL_STORE_SERVICE = :general_store_service
+
+                # Home delivery
+                HOME_DELIVERY = :home_delivery
+
+                # Prepaid card purchase
+                PREPAID_CARDS_PURCHASE = :prepaid_cards_purchase
+
+                # Prepaid card activation or recharge
+                PREPAID_CARDS_ACTIVATION_RECHARGE = :prepaid_cards_activation_recharge
+
+                # Membership or loyalty
+                MEMBERSHIP_LOYALTY = :membership_loyalty
+
+                # General publications
+                GENERAL_PUBLICATIONS = :general_publications
+
+                # PIN activation of a prepaid card
+                PIN_ACTIVATE_PREPAID_CARD = :pin_activate_prepaid_card
+
+                # PIN return of a prepaid card
+                PIN_RETURN_PREPAID_CARD = :pin_return_prepaid_card
+
+                # Enable device or handset unlock
+                ENABLE_DEVICE_HANDSET_UNLOCK = :enable_device_handset_unlock
+
+                # Disable device or handset lock
+                DISABLE_DEVICE_HANDSET_LOCK = :disable_device_handset_lock
+
+                # Third-party prepaid card activation
+                THIRD_PARTY_PREPAID_CARD_ACTIVATE = :third_party_prepaid_card_activate
+
+                # Third-party prepaid card reload
+                THIRD_PARTY_PREPAID_CARD_RELOAD = :third_party_prepaid_card_reload
+
+                # Financial prepaid card activation
+                FINANCIAL_PREPAID_CARD_ACTIVATE = :financial_prepaid_card_activate
+
+                # Financial prepaid card reload
+                FINANCIAL_PREPAID_CARD_RELOAD = :financial_prepaid_card_reload
+
+                # Proprietary prepaid card activation
+                PROPRIETARY_PREPAID_CARD_ACTIVATE = :proprietary_prepaid_card_activate
+
+                # Proprietary prepaid card reload
+                PROPRIETARY_PREPAID_CARD_RELOAD = :proprietary_prepaid_card_reload
+
+                # General purpose card activation
+                GENERAL_PURPOSE_ACTIVATE = :general_purpose_activate
+
+                # General purpose card reload
+                GENERAL_PURPOSE_RELOAD = :general_purpose_reload
+
+                # Real-time recharge
+                REAL_TIME_RECHARGE = :real_time_recharge
+
+                # Wireless real-time recharge
+                WIRELESS_REAL_TIME_RECHARGE = :wireless_real_time_recharge
+
+                # Single payee bill pay
+                SINGLE_PAYEE_BILL_PAY = :single_payee_bill_pay
+
+                # Multiple payee bill pay
+                MULTIPLE_PAYEE_BILL_PAY = :multiple_payee_bill_pay
+
+                # Packaged diesel exhaust fluid
+                PACKAGED_DIESEL_EXHAUST_FLUID = :packaged_diesel_exhaust_fluid
+
+                # Packaged B99 biodiesel
+                PACKAGED_B99 = :packaged_b99
+
+                # Packaged B100 biodiesel
+                PACKAGED_B100 = :packaged_b100
+
+                # Packaged additive
+                PACKAGED_ADDITIVE = :packaged_additive
+
+                # Packaged kerosene
+                PACKAGED_KEROSENE = :packaged_kerosene
+
+                # Packaged propane
+                PACKAGED_PROPANE = :packaged_propane
+
+                # Miscellaneous packaged fuels
+                MISCELLANEOUS_PACKAGED_FUELS = :miscellaneous_packaged_fuels
+
+                # Marine service
+                MARINE_SERVICE = :marine_service
+
+                # Marine labor
+                MARINE_LABOR = :marine_labor
+
+                # Marine work order
+                MARINE_WORK_ORDER = :marine_work_order
+
+                # Launch fee
+                LAUNCH_FEE = :launch_fee
+
+                # Slip rental
+                SLIP_RENTAL = :slip_rental
+
+                # Miscellaneous marine products and services
+                MISCELLANEOUS_MARINE_PRODUCTS_SERVICES = :miscellaneous_marine_products_services
+
+                # Scales
+                SCALES = :scales
+
+                # Shower
+                SHOWER = :shower
+
+                # Tire repair
+                TIRE_REPAIR = :tire_repair
+
+                # Lodging
+                LODGING = :lodging
+
+                # Wash out
+                WASH_OUT = :wash_out
+
+                # Trailer wash
+                TRAILER_WASH = :trailer_wash
+
+                # Recreational vehicle dump fee
+                RECREATIONAL_VEHICLE_DUMP_FEE = :recreational_vehicle_dump_fee
+
+                # Electric vehicle charging fee
+                ELECTRIC_VEHICLE_CHARGING_FEE = :electric_vehicle_charging_fee
+
+                # Electric vehicle battery exchanges
+                ELECTRIC_VEHICLE_BATTERY_EXCHANGES = :electric_vehicle_battery_exchanges
+
+                # Toll payments
+                TOLL_PAYMENTS = :toll_payments
+
+                # Self service car wash
+                SELF_SERVICE_CAR_WASH = :self_service_car_wash
+
+                # Car care and detailing
+                CAR_CARE_DETAILING = :car_care_detailing
+
+                # Cannabidiol
+                CANNABIDIOL = :cannabidiol
+
+                # Discount
+                DISCOUNT = :discount
+
+                # Coupon
+                COUPON = :coupon
+
+                # Instant lottery pay out
+                LOTTERY_PAY_OUT_INSTANT = :lottery_pay_out_instant
+
+                # Online lottery pay out
+                LOTTERY_PAY_OUT_ONLINE = :lottery_pay_out_online
+
+                # Other lottery pay out
+                LOTTERY_PAY_OUT_OTHER = :lottery_pay_out_other
+
+                # Split tender
+                SPLIT_TENDER = :split_tender
+
+                # Tax discount or forgiven tax
+                TAX_DISCOUNT_FORGIVEN = :tax_discount_forgiven
+
+                # Local discount
+                LOCAL_DISCOUNT = :local_discount
+
+                # Point-of-sale loyalty reserved discount
+                POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT = :point_of_sale_loyalty_reserved_discount
+
+                # Bottle deposit refund
+                BOTTLE_DEPOSIT_REFUND = :bottle_deposit_refund
+
+                # Miscellaneous negative administrative item
+                MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE = :miscellaneous_negative_administrative
+
+                # Tax
+                TAX = :tax
+
+                # Cash back
+                CASH_BACK = :cash_back
+
+                # Cash back fee
+                CASH_BACK_FEE = :cash_back_fee
+
+                # Fee
+                FEE = :fee
+
+                # Miscellaneous aviation tax
+                MISCELLANEOUS_AVIATION_TAX = :miscellaneous_aviation_tax
+
+                # Canadian Goods and Services Tax, Harmonized Sales Tax, or value-added tax
+                CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX =
+                  :canadian_goods_and_services_tax_or_harmonized_sales_tax_or_value_added_tax
+
+                # Canadian Provincial Sales Tax, Quebec Sales Tax, or value-added tax
+                CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX =
+                  :canadian_provincial_sales_tax_or_quebec_sales_tax_or_value_added_tax
+
+                # Canadian SWT rate
+                SWT_RATE_CANADIAN = :swt_rate_canadian
+
+                # Jet fuel federal excise tax
+                JET_FEDERAL_EXCISE_TAX = :jet_federal_excise_tax
+
+                # Aviation gasoline federal excise tax
+                AVIATION_GASOLINE_FEDERAL_EXCISE_TAX = :aviation_gasoline_federal_excise_tax
+
+                # Charity
+                CHARITY = :charity
+
+                # Gratuity
+                GRATUITY = :gratuity
+
+                # Bottle deposit
+                BOTTLE_DEPOSIT = :bottle_deposit
+
+                # Miscellaneous administrative item
+                MISCELLANEOUS_ADMINISTRATIVE = :miscellaneous_administrative
+
+                # General merchandise
+                GENERAL_MERCHANDISE = :general_merchandise
+
+                # General ice
+                GENERAL_ICE = :general_ice
+
+                # General tobacco
+                GENERAL_TOBACCO = :general_tobacco
+
+                # Cigarettes
+                CIGARETTES = :cigarettes
+
+                # Other tobacco
+                TOBACCO_OTHER = :tobacco_other
+
+                # General packaged beverage
+                GENERAL_PACKAGED_BEVERAGE = :general_packaged_beverage
+
+                # Non-alcoholic packaged beverages
+                PACKAGED_BEVERAGES_NON_ALCOHOLIC = :packaged_beverages_non_alcoholic
+
+                # Packaged juice
+                PACKAGED_JUICE = :packaged_juice
+
+                # Other packaged beverages
+                OTHER_PACKAGED_BEVERAGES = :other_packaged_beverages
+
+                # Unknown
+                UNKNOWN = :unknown
 
                 # @!method self.values
                 #   @return [Array<Symbol>]
@@ -11264,6 +11973,9 @@ module Increase
               # The Business Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback portion is included in the sales volume calculation with the exception of a Debit and Prepaid card transactions.
               VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE = :visa_business_debit_acceptance_fee
 
+              # The Business Credit Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Credit card transactions.
+              VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE = :visa_business_credit_acceptance_fee
+
               # The Purchasing Card Acceptance Fee is charged to issuers and is based on the monthly sales volume on Commercial and Government Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions.
               VISA_PURCHASING_ACCEPTANCE_FEE = :visa_purchasing_acceptance_fee
 
@@ -11798,6 +12510,9 @@ module Increase
 
               # The Business Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback portion is included in the sales volume calculation with the exception of a Debit and Prepaid card transactions.
               VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE = :visa_business_debit_acceptance_fee
+
+              # The Business Credit Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Credit card transactions.
+              VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE = :visa_business_credit_acceptance_fee
 
               # The Purchasing Card Acceptance Fee is charged to issuers and is based on the monthly sales volume on Commercial and Government Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions.
               VISA_PURCHASING_ACCEPTANCE_FEE = :visa_purchasing_acceptance_fee
@@ -12774,6 +13489,16 @@ module Increase
               #   @return [String, nil]
               required :net_non_fuel_price_currency, String, nil?: true
 
+              # @!attribute non_fuel_product_codes
+              #   The non-fuel products and services purchased, as reported by the merchant.
+              #
+              #   @return [Array<Symbol, Increase::Models::CardPayment::Element::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode>, nil]
+              required :non_fuel_product_codes,
+                       -> {
+                         Increase::Internal::Type::ArrayOf[enum: Increase::CardPayment::Element::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode]
+                       },
+                       nil?: true
+
               # @!attribute odometer_reading
               #   The odometer reading reported by the merchant.
               #
@@ -12806,7 +13531,7 @@ module Increase
               #   @return [String, nil]
               required :trailer_number, String, nil?: true
 
-              # @!method initialize(employee_number:, fuel_quantity:, fuel_type:, fuel_unit_cost_amount:, fuel_unit_cost_currency:, fuel_unit_of_measure:, gross_fuel_price_amount:, gross_fuel_price_currency:, gross_non_fuel_price_amount:, gross_non_fuel_price_currency:, net_fuel_price_amount:, net_fuel_price_currency:, net_non_fuel_price_amount:, net_non_fuel_price_currency:, odometer_reading:, purchase_type:, service_type:, trailer_number:)
+              # @!method initialize(employee_number:, fuel_quantity:, fuel_type:, fuel_unit_cost_amount:, fuel_unit_cost_currency:, fuel_unit_of_measure:, gross_fuel_price_amount:, gross_fuel_price_currency:, gross_non_fuel_price_amount:, gross_non_fuel_price_currency:, net_fuel_price_amount:, net_fuel_price_currency:, net_non_fuel_price_amount:, net_non_fuel_price_currency:, non_fuel_product_codes:, odometer_reading:, purchase_type:, service_type:, trailer_number:)
               #   Fields specific to fleet purchases.
               #
               #   @param employee_number [String, nil] The fleet employee number.
@@ -12850,6 +13575,9 @@ module Increase
               #   @param net_non_fuel_price_currency [String, nil]
               #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the net non-fuel
               #     price.
+              #
+              #   @param non_fuel_product_codes [Array<Symbol, Increase::Models::CardPayment::Element::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode>, nil]
+              #     The non-fuel products and services purchased, as reported by the merchant.
               #
               #   @param odometer_reading [Integer, nil] The odometer reading reported by the merchant.
               #
@@ -13276,6 +14004,672 @@ module Increase
 
                 # Kilowatt hour
                 KILOWATT_HOUR = :kilowatt_hour
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
+              end
+
+              module NonFuelProductCode
+                extend Increase::Internal::Type::Enum
+
+                # Motor oil
+                MOTOR_OIL = :motor_oil
+
+                # Oil change
+                OIL_CHANGE = :oil_change
+
+                # Engine service
+                ENGINE_SERVICE = :engine_service
+
+                # Transmission service
+                TRANSMISSION_SERVICE = :transmission_service
+
+                # Brake service
+                BRAKE_SERVICE = :brake_service
+
+                # Repairs
+                REPAIRS = :repairs
+
+                # Tires, batteries, and accessories
+                TIRES_BATTERIES_AND_ACCESSORIES = :tires_batteries_and_accessories
+
+                # Tires
+                TIRES = :tires
+
+                # Batteries
+                BATTERIES = :batteries
+
+                # Vehicle accessories
+                VEHICLE_ACCESSORIES = :vehicle_accessories
+
+                # Vehicle glass
+                VEHICLE_GLASS = :vehicle_glass
+
+                # Car wash
+                CAR_WASH = :car_wash
+
+                # De-icing
+                DE_ICING = :de_icing
+
+                # Auxiliary power unit or aircraft jump seat
+                AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT = :auxiliary_power_unit_or_aircraft_jump_seat
+
+                # Hangar fee
+                HANGAR_FEE = :hangar_fee
+
+                # Landing fee
+                LANDING_FEE = :landing_fee
+
+                # Ramp fees
+                RAMP_FEES = :ramp_fees
+
+                # Call out fee
+                CALL_OUT_FEE = :call_out_fee
+
+                # Aircraft rental
+                AIRCRAFT_RENTAL = :aircraft_rental
+
+                # Instruction fee
+                INSTRUCTION_FEE = :instruction_fee
+
+                # Miscellaneous aviation products and services
+                MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES = :miscellaneous_aviation_products_services
+
+                # Flight planning fees
+                FLIGHT_PLANNING_FEES = :flight_planning_fees
+
+                # Weather fees
+                WEATHER_FEES = :weather_fees
+
+                # Charter fee
+                CHARTER_FEE = :charter_fee
+
+                # Aircraft ground hauling
+                AIRCRAFT_GROUND_HAULING = :aircraft_ground_hauling
+
+                # Communication fee
+                COMMUNICATION_FEE = :communication_fee
+
+                # Aircraft cleaning
+                AIRCRAFT_CLEANING = :aircraft_cleaning
+
+                # Cargo handling
+                CARGO_HANDLING = :cargo_handling
+
+                # Aircraft accessories
+                AIRCRAFT_ACCESSORIES = :aircraft_accessories
+
+                # Avionics
+                AVIONICS = :avionics
+
+                # Aircraft maintenance
+                AIRCRAFT_MAINTENANCE = :aircraft_maintenance
+
+                # Aircraft fuel additive
+                AIRCRAFT_FUEL_ADDITIVE = :aircraft_fuel_additive
+
+                # Catering
+                CATERING = :catering
+
+                # General health and beauty care
+                GENERAL_HEALTH_BEAUTY_CARE = :general_health_beauty_care
+
+                # General grocery
+                GENERAL_GROCERY = :general_grocery
+
+                # Soda
+                SODA = :soda
+
+                # Alcoholic beer
+                BEER_ALCOHOLIC = :beer_alcoholic
+
+                # General dairy
+                GENERAL_DAIRY = :general_dairy
+
+                # Miscellaneous
+                MISCELLANEOUS = :miscellaneous
+
+                # Sales tax
+                SALES_TAX = :sales_tax
+
+                # Storage
+                STORAGE = :storage
+
+                # Aircraft ground power unit
+                AIRCRAFT_GROUND_POWER_UNIT = :aircraft_ground_power_unit
+
+                # Aircraft labor
+                AIRCRAFT_LABOR = :aircraft_labor
+
+                # Aircraft work order
+                AIRCRAFT_WORK_ORDER = :aircraft_work_order
+
+                # Aircraft service
+                AIRCRAFT_SERVICE = :aircraft_service
+
+                # Transportation
+                TRANSPORTATION = :transportation
+
+                # Flight plans and weather brief
+                FLIGHT_PLANS_WEATHER_BRIEF = :flight_plans_weather_brief
+
+                # Pilot supplies
+                PILOT_SUPPLIES = :pilot_supplies
+
+                # Aircraft parking fees
+                AIRCRAFT_PARKING_FEES = :aircraft_parking_fees
+
+                # Aircraft tie down fees
+                AIRCRAFT_TIE_DOWN_FEES = :aircraft_tie_down_fees
+
+                # Aircraft sanitation fees
+                AIRCRAFT_SANITATION_FEES = :aircraft_sanitation_fees
+
+                # Aircraft parts
+                AIRCRAFT_PARTS = :aircraft_parts
+
+                # Oxygen
+                OXYGEN = :oxygen
+
+                # De-fuel
+                DE_FUEL = :de_fuel
+
+                # Re-service
+                RE_SERVICE = :re_service
+
+                # Static dissipater additive
+                STATIC_DISSIPATER_ADDITIVE = :static_dissipater_additive
+
+                # Corrosion inhibitor
+                CORROSION_INHIBITOR = :corrosion_inhibitor
+
+                # Airport fees
+                AIRPORT_FEES = :airport_fees
+
+                # Overtime fees
+                OVERTIME_FEES = :overtime_fees
+
+                # IT bladder
+                IT_BLADDER = :it_bladder
+
+                # Ground equipment service fees
+                GROUND_EQUIPMENT_SERVICE_FEES = :ground_equipment_service_fees
+
+                # Secure fees
+                SECURE_FEES = :secure_fees
+
+                # Flow fee
+                FLOW_FEE = :flow_fee
+
+                # General automotive merchandise
+                GENERAL_AUTOMOTIVE_MERCHANDISE = :general_automotive_merchandise
+
+                # Oil filter
+                OIL_FILTER = :oil_filter
+
+                # Work order
+                WORK_ORDER = :work_order
+
+                # Antifreeze
+                ANTI_FREEZE = :anti_freeze
+
+                # Washer fluid
+                WASHER_FLUID = :washer_fluid
+
+                # Brake fluid
+                BRAKE_FLUID = :brake_fluid
+
+                # Federal excise tax on tires
+                FEDERAL_EXCISE_TAX_TIRES = :federal_excise_tax_tires
+
+                # Tire rotation
+                TIRE_ROTATION = :tire_rotation
+
+                # Lube
+                LUBE = :lube
+
+                # Inspection
+                INSPECTION = :inspection
+
+                # Labor
+                LABOR = :labor
+
+                # Towing
+                TOWING = :towing
+
+                # Road service
+                ROAD_SERVICE = :road_service
+
+                # Vehicle parts
+                VEHICLE_PARTS = :vehicle_parts
+
+                # Preventative maintenance
+                PREVENTATIVE_MAINTENANCE = :preventative_maintenance
+
+                # Air conditioning service
+                AIR_CONDITIONING_SERVICE = :air_conditioning_service
+
+                # Exhaust service
+                EXHAUST_SERVICE = :exhaust_service
+
+                # Body work
+                BODY_WORK = :body_work
+
+                # Synthetic oil
+                SYNTHETIC_OIL = :synthetic_oil
+
+                # Lamps
+                LAMPS = :lamps
+
+                # Wipers
+                WIPERS = :wipers
+
+                # Hoses
+                HOSES = :hoses
+
+                # Tire-related services, such as wheel balancing and valve stems
+                TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM = :tire_related_wheel_balance_valve_stem
+
+                # Service package
+                SERVICE_PACKAGE = :service_package
+
+                # Vehicle parking
+                VEHICLE_PARKING = :vehicle_parking
+
+                # Truck tank cleaning
+                TRUCK_TANK_CLEANING = :truck_tank_cleaning
+
+                # Other lubricants
+                OTHER_LUBRICANTS = :other_lubricants
+
+                # Injected vehicle fuel additives or treatment
+                VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED = :vehicle_fuel_additives_treatment_injected
+
+                # Vehicle rental
+                VEHICLE_RENTAL = :vehicle_rental
+
+                # Air filter
+                AIR_FILTER = :air_filter
+
+                # Vehicle preparation
+                VEHICLE_PREPARATION = :vehicle_preparation
+
+                # Fuel system
+                FUEL_SYSTEM = :fuel_system
+
+                # Miscellaneous vehicle products and services
+                MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES = :miscellaneous_vehicle_products_services
+
+                # General dispensed beverage
+                GENERAL_DISPENSED_BEVERAGE = :general_dispensed_beverage
+
+                # Hot dispensed beverages
+                HOT_DISPENSED_BEVERAGES = :hot_dispensed_beverages
+
+                # Cold dispensed beverages
+                COLD_DISPENSED_BEVERAGES = :cold_dispensed_beverages
+
+                # Frozen dispensed beverages
+                FROZEN_DISPENSED_BEVERAGES = :frozen_dispensed_beverages
+
+                # Other dispensed beverages
+                OTHER_DISPENSED_BEVERAGES = :other_dispensed_beverages
+
+                # General snacks
+                GENERAL_SNACKS = :general_snacks
+
+                # Salty snacks
+                SALTY_SNACKS = :salty_snacks
+
+                # Alternative snacks
+                ALTERNATIVE_SNACKS = :alternative_snacks
+
+                # Packaged sweet snacks
+                SWEET_SNACKS_PACKAGED = :sweet_snacks_packaged
+
+                # General candy
+                GENERAL_CANDY = :general_candy
+
+                # Fluid milk products
+                FLUID_MILK_PRODUCTS = :fluid_milk_products
+
+                # Packaged ice cream and novelties
+                PACKAGED_ICE_CREAM_NOVELTIES = :packaged_ice_cream_novelties
+
+                # Other dairy
+                OTHER_DAIRY = :other_dairy
+
+                # Edible groceries
+                GROCERIES_EDIBLE = :groceries_edible
+
+                # Non-edible groceries
+                GROCERIES_NON_EDIBLE = :groceries_non_edible
+
+                # Perishable groceries
+                GROCERIES_PERISHABLE = :groceries_perishable
+
+                # Packaged bread
+                BREAD_PACKAGED = :bread_packaged
+
+                # Frozen foods
+                FROZEN_FOODS = :frozen_foods
+
+                # General alcohol
+                GENERAL_ALCOHOL = :general_alcohol
+
+                # Non-alcoholic beer
+                BEER_NON_ALCOHOLIC = :beer_non_alcoholic
+
+                # Wine
+                WINE = :wine
+
+                # Liquor
+                LIQUOR = :liquor
+
+                # General deli
+                GENERAL_DELI = :general_deli
+
+                # Packaged sandwiches and deli products
+                PACKAGED_SANDWICHES_DELI_PRODUCTS = :packaged_sandwiches_deli_products
+
+                # Prepared foods
+                PREPARED_FOODS = :prepared_foods
+
+                # Deli items
+                DELI_ITEMS = :deli_items
+
+                # General food service
+                GENERAL_FOODSERVICE = :general_foodservice
+
+                # General lottery
+                GENERAL_LOTTERY = :general_lottery
+
+                # Instant lottery
+                LOTTERY_INSTANT = :lottery_instant
+
+                # Online lottery
+                LOTTERY_ONLINE = :lottery_online
+
+                # Other lottery
+                LOTTERY_OTHER = :lottery_other
+
+                # General money order
+                GENERAL_MONEY_ORDER = :general_money_order
+
+                # Vendor payment money order
+                MONEY_ORDER_VENDOR_PAYMENT = :money_order_vendor_payment
+
+                # Payroll check money order
+                MONEY_ORDER_PAYROLL_CHECK = :money_order_payroll_check
+
+                # Gift certificate money order
+                MONEY_ORDER_GIFT_CERTIFICATE = :money_order_gift_certificate
+
+                # Refund check money order
+                MONEY_ORDER_REFUND_CHECK = :money_order_refund_check
+
+                # Official check money order
+                MONEY_ORDER_OFFICIAL_CHECK = :money_order_official_check
+
+                # Rebate check money order
+                MONEY_ORDER_REBATE_CHECK = :money_order_rebate_check
+
+                # Dividend check money order
+                MONEY_ORDER_DIVIDEND_CHECK = :money_order_dividend_check
+
+                # Utility check money order
+                MONEY_ORDER_UTILITY_CHECK = :money_order_utility_check
+
+                # General store service
+                GENERAL_STORE_SERVICE = :general_store_service
+
+                # Home delivery
+                HOME_DELIVERY = :home_delivery
+
+                # Prepaid card purchase
+                PREPAID_CARDS_PURCHASE = :prepaid_cards_purchase
+
+                # Prepaid card activation or recharge
+                PREPAID_CARDS_ACTIVATION_RECHARGE = :prepaid_cards_activation_recharge
+
+                # Membership or loyalty
+                MEMBERSHIP_LOYALTY = :membership_loyalty
+
+                # General publications
+                GENERAL_PUBLICATIONS = :general_publications
+
+                # PIN activation of a prepaid card
+                PIN_ACTIVATE_PREPAID_CARD = :pin_activate_prepaid_card
+
+                # PIN return of a prepaid card
+                PIN_RETURN_PREPAID_CARD = :pin_return_prepaid_card
+
+                # Enable device or handset unlock
+                ENABLE_DEVICE_HANDSET_UNLOCK = :enable_device_handset_unlock
+
+                # Disable device or handset lock
+                DISABLE_DEVICE_HANDSET_LOCK = :disable_device_handset_lock
+
+                # Third-party prepaid card activation
+                THIRD_PARTY_PREPAID_CARD_ACTIVATE = :third_party_prepaid_card_activate
+
+                # Third-party prepaid card reload
+                THIRD_PARTY_PREPAID_CARD_RELOAD = :third_party_prepaid_card_reload
+
+                # Financial prepaid card activation
+                FINANCIAL_PREPAID_CARD_ACTIVATE = :financial_prepaid_card_activate
+
+                # Financial prepaid card reload
+                FINANCIAL_PREPAID_CARD_RELOAD = :financial_prepaid_card_reload
+
+                # Proprietary prepaid card activation
+                PROPRIETARY_PREPAID_CARD_ACTIVATE = :proprietary_prepaid_card_activate
+
+                # Proprietary prepaid card reload
+                PROPRIETARY_PREPAID_CARD_RELOAD = :proprietary_prepaid_card_reload
+
+                # General purpose card activation
+                GENERAL_PURPOSE_ACTIVATE = :general_purpose_activate
+
+                # General purpose card reload
+                GENERAL_PURPOSE_RELOAD = :general_purpose_reload
+
+                # Real-time recharge
+                REAL_TIME_RECHARGE = :real_time_recharge
+
+                # Wireless real-time recharge
+                WIRELESS_REAL_TIME_RECHARGE = :wireless_real_time_recharge
+
+                # Single payee bill pay
+                SINGLE_PAYEE_BILL_PAY = :single_payee_bill_pay
+
+                # Multiple payee bill pay
+                MULTIPLE_PAYEE_BILL_PAY = :multiple_payee_bill_pay
+
+                # Packaged diesel exhaust fluid
+                PACKAGED_DIESEL_EXHAUST_FLUID = :packaged_diesel_exhaust_fluid
+
+                # Packaged B99 biodiesel
+                PACKAGED_B99 = :packaged_b99
+
+                # Packaged B100 biodiesel
+                PACKAGED_B100 = :packaged_b100
+
+                # Packaged additive
+                PACKAGED_ADDITIVE = :packaged_additive
+
+                # Packaged kerosene
+                PACKAGED_KEROSENE = :packaged_kerosene
+
+                # Packaged propane
+                PACKAGED_PROPANE = :packaged_propane
+
+                # Miscellaneous packaged fuels
+                MISCELLANEOUS_PACKAGED_FUELS = :miscellaneous_packaged_fuels
+
+                # Marine service
+                MARINE_SERVICE = :marine_service
+
+                # Marine labor
+                MARINE_LABOR = :marine_labor
+
+                # Marine work order
+                MARINE_WORK_ORDER = :marine_work_order
+
+                # Launch fee
+                LAUNCH_FEE = :launch_fee
+
+                # Slip rental
+                SLIP_RENTAL = :slip_rental
+
+                # Miscellaneous marine products and services
+                MISCELLANEOUS_MARINE_PRODUCTS_SERVICES = :miscellaneous_marine_products_services
+
+                # Scales
+                SCALES = :scales
+
+                # Shower
+                SHOWER = :shower
+
+                # Tire repair
+                TIRE_REPAIR = :tire_repair
+
+                # Lodging
+                LODGING = :lodging
+
+                # Wash out
+                WASH_OUT = :wash_out
+
+                # Trailer wash
+                TRAILER_WASH = :trailer_wash
+
+                # Recreational vehicle dump fee
+                RECREATIONAL_VEHICLE_DUMP_FEE = :recreational_vehicle_dump_fee
+
+                # Electric vehicle charging fee
+                ELECTRIC_VEHICLE_CHARGING_FEE = :electric_vehicle_charging_fee
+
+                # Electric vehicle battery exchanges
+                ELECTRIC_VEHICLE_BATTERY_EXCHANGES = :electric_vehicle_battery_exchanges
+
+                # Toll payments
+                TOLL_PAYMENTS = :toll_payments
+
+                # Self service car wash
+                SELF_SERVICE_CAR_WASH = :self_service_car_wash
+
+                # Car care and detailing
+                CAR_CARE_DETAILING = :car_care_detailing
+
+                # Cannabidiol
+                CANNABIDIOL = :cannabidiol
+
+                # Discount
+                DISCOUNT = :discount
+
+                # Coupon
+                COUPON = :coupon
+
+                # Instant lottery pay out
+                LOTTERY_PAY_OUT_INSTANT = :lottery_pay_out_instant
+
+                # Online lottery pay out
+                LOTTERY_PAY_OUT_ONLINE = :lottery_pay_out_online
+
+                # Other lottery pay out
+                LOTTERY_PAY_OUT_OTHER = :lottery_pay_out_other
+
+                # Split tender
+                SPLIT_TENDER = :split_tender
+
+                # Tax discount or forgiven tax
+                TAX_DISCOUNT_FORGIVEN = :tax_discount_forgiven
+
+                # Local discount
+                LOCAL_DISCOUNT = :local_discount
+
+                # Point-of-sale loyalty reserved discount
+                POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT = :point_of_sale_loyalty_reserved_discount
+
+                # Bottle deposit refund
+                BOTTLE_DEPOSIT_REFUND = :bottle_deposit_refund
+
+                # Miscellaneous negative administrative item
+                MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE = :miscellaneous_negative_administrative
+
+                # Tax
+                TAX = :tax
+
+                # Cash back
+                CASH_BACK = :cash_back
+
+                # Cash back fee
+                CASH_BACK_FEE = :cash_back_fee
+
+                # Fee
+                FEE = :fee
+
+                # Miscellaneous aviation tax
+                MISCELLANEOUS_AVIATION_TAX = :miscellaneous_aviation_tax
+
+                # Canadian Goods and Services Tax, Harmonized Sales Tax, or value-added tax
+                CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX =
+                  :canadian_goods_and_services_tax_or_harmonized_sales_tax_or_value_added_tax
+
+                # Canadian Provincial Sales Tax, Quebec Sales Tax, or value-added tax
+                CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX =
+                  :canadian_provincial_sales_tax_or_quebec_sales_tax_or_value_added_tax
+
+                # Canadian SWT rate
+                SWT_RATE_CANADIAN = :swt_rate_canadian
+
+                # Jet fuel federal excise tax
+                JET_FEDERAL_EXCISE_TAX = :jet_federal_excise_tax
+
+                # Aviation gasoline federal excise tax
+                AVIATION_GASOLINE_FEDERAL_EXCISE_TAX = :aviation_gasoline_federal_excise_tax
+
+                # Charity
+                CHARITY = :charity
+
+                # Gratuity
+                GRATUITY = :gratuity
+
+                # Bottle deposit
+                BOTTLE_DEPOSIT = :bottle_deposit
+
+                # Miscellaneous administrative item
+                MISCELLANEOUS_ADMINISTRATIVE = :miscellaneous_administrative
+
+                # General merchandise
+                GENERAL_MERCHANDISE = :general_merchandise
+
+                # General ice
+                GENERAL_ICE = :general_ice
+
+                # General tobacco
+                GENERAL_TOBACCO = :general_tobacco
+
+                # Cigarettes
+                CIGARETTES = :cigarettes
+
+                # Other tobacco
+                TOBACCO_OTHER = :tobacco_other
+
+                # General packaged beverage
+                GENERAL_PACKAGED_BEVERAGE = :general_packaged_beverage
+
+                # Non-alcoholic packaged beverages
+                PACKAGED_BEVERAGES_NON_ALCOHOLIC = :packaged_beverages_non_alcoholic
+
+                # Packaged juice
+                PACKAGED_JUICE = :packaged_juice
+
+                # Other packaged beverages
+                OTHER_PACKAGED_BEVERAGES = :other_packaged_beverages
+
+                # Unknown
+                UNKNOWN = :unknown
 
                 # @!method self.values
                 #   @return [Array<Symbol>]
@@ -14156,6 +15550,9 @@ module Increase
 
               # The Business Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback portion is included in the sales volume calculation with the exception of a Debit and Prepaid card transactions.
               VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE = :visa_business_debit_acceptance_fee
+
+              # The Business Credit Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Credit card transactions.
+              VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE = :visa_business_credit_acceptance_fee
 
               # The Purchasing Card Acceptance Fee is charged to issuers and is based on the monthly sales volume on Commercial and Government Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions.
               VISA_PURCHASING_ACCEPTANCE_FEE = :visa_purchasing_acceptance_fee
@@ -15417,6 +16814,9 @@ module Increase
 
               # The Business Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback portion is included in the sales volume calculation with the exception of a Debit and Prepaid card transactions.
               VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE = :visa_business_debit_acceptance_fee
+
+              # The Business Credit Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Credit card transactions.
+              VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE = :visa_business_credit_acceptance_fee
 
               # The Purchasing Card Acceptance Fee is charged to issuers and is based on the monthly sales volume on Commercial and Government Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions.
               VISA_PURCHASING_ACCEPTANCE_FEE = :visa_purchasing_acceptance_fee
