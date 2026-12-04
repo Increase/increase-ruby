@@ -10,12 +10,18 @@ module Increase
       sig do
         params(
           description: String,
+          state: Increase::LockboxAddressCreateParams::State::OrSymbol,
           request_options: Increase::RequestOptions::OrHash
         ).returns(Increase::LockboxAddress)
       end
       def create(
         # The description you choose for the Lockbox Address.
         description: nil,
+        # The two-letter United States Postal Service (USPS) abbreviation for the state
+        # the Lockbox Address should be located in.
+        #
+        # Defaults to `TX`.
+        state: nil,
         request_options: {}
       )
       end

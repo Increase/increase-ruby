@@ -429,8 +429,11 @@ module Increase
         # A Card Financial object. This field will be present in the JSON response if and
         # only if `category` is equal to `card_financial`. Card Financials are card
         # transactions that have cleared and settled. Unlike a Card Settlement, which
-        # clears a previous authorization, a Card Financial is authorized and cleared in a
-        # single message.
+        # clears a previous authorization, a Card Financial is usually authorized and
+        # cleared in a single message. On single-message networks, an acquirer can instead
+        # send an authorization followed by a non-declinable advice to complete it. In
+        # that case, the Card Financial has an `actioner` of `network` and completes the
+        # earlier Card Authorization on the same Card Payment.
         sig { returns(T.nilable(Increase::Transaction::Source::CardFinancial)) }
         attr_reader :card_financial
 
@@ -1288,8 +1291,11 @@ module Increase
           # A Card Financial object. This field will be present in the JSON response if and
           # only if `category` is equal to `card_financial`. Card Financials are card
           # transactions that have cleared and settled. Unlike a Card Settlement, which
-          # clears a previous authorization, a Card Financial is authorized and cleared in a
-          # single message.
+          # clears a previous authorization, a Card Financial is usually authorized and
+          # cleared in a single message. On single-message networks, an acquirer can instead
+          # send an authorization followed by a non-declinable advice to complete it. In
+          # that case, the Card Financial has an `actioner` of `network` and completes the
+          # earlier Card Authorization on the same Card Payment.
           card_financial: nil,
           # A Card Push Transfer Acceptance object. This field will be present in the JSON
           # response if and only if `category` is equal to `card_push_transfer_acceptance`.
@@ -3450,8 +3456,9 @@ module Increase
           sig { returns(String) }
           attr_accessor :id
 
-          # Whether this financial was approved by Increase, the card network through
-          # stand-in processing, or the user through a real-time decision.
+          # Whether this financial was approved by Increase, the card network through a
+          # completion advice or through stand-in processing, or the user through a
+          # real-time decision.
           sig do
             returns(
               Increase::Transaction::Source::CardFinancial::Actioner::TaggedSymbol
@@ -3649,8 +3656,11 @@ module Increase
           # A Card Financial object. This field will be present in the JSON response if and
           # only if `category` is equal to `card_financial`. Card Financials are card
           # transactions that have cleared and settled. Unlike a Card Settlement, which
-          # clears a previous authorization, a Card Financial is authorized and cleared in a
-          # single message.
+          # clears a previous authorization, a Card Financial is usually authorized and
+          # cleared in a single message. On single-message networks, an acquirer can instead
+          # send an authorization followed by a non-declinable advice to complete it. In
+          # that case, the Card Financial has an `actioner` of `network` and completes the
+          # earlier Card Authorization on the same Card Payment.
           sig do
             params(
               id: String,
@@ -3698,8 +3708,9 @@ module Increase
           def self.new(
             # The Card Financial identifier.
             id:,
-            # Whether this financial was approved by Increase, the card network through
-            # stand-in processing, or the user through a real-time decision.
+            # Whether this financial was approved by Increase, the card network through a
+            # completion advice or through stand-in processing, or the user through a
+            # real-time decision.
             actioner:,
             # Additional amounts associated with the card authorization, such as ATM surcharge
             # fees. These are usually a subset of the `amount` field and are used to provide
@@ -3822,8 +3833,9 @@ module Increase
           def to_hash
           end
 
-          # Whether this financial was approved by Increase, the card network through
-          # stand-in processing, or the user through a real-time decision.
+          # Whether this financial was approved by Increase, the card network through a
+          # completion advice or through stand-in processing, or the user through a
+          # real-time decision.
           module Actioner
             extend Increase::Internal::Type::Enum
 
@@ -5734,6 +5746,13 @@ module Increase
               VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE =
                 T.let(
                   :visa_business_debit_acceptance_fee,
+                  Increase::Transaction::Source::CardFinancial::SchemeFee::FeeType::TaggedSymbol
+                )
+
+              # The Business Credit Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Credit card transactions.
+              VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE =
+                T.let(
+                  :visa_business_credit_acceptance_fee,
                   Increase::Transaction::Source::CardFinancial::SchemeFee::FeeType::TaggedSymbol
                 )
 
@@ -7664,6 +7683,18 @@ module Increase
               sig { returns(T.nilable(String)) }
               attr_accessor :net_non_fuel_price_currency
 
+              # The non-fuel products and services purchased, as reported by the merchant.
+              sig do
+                returns(
+                  T.nilable(
+                    T::Array[
+                      Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                    ]
+                  )
+                )
+              end
+              attr_accessor :non_fuel_product_codes
+
               # The odometer reading reported by the merchant.
               sig { returns(T.nilable(Integer)) }
               attr_accessor :odometer_reading
@@ -7715,6 +7746,12 @@ module Increase
                   net_fuel_price_currency: T.nilable(String),
                   net_non_fuel_price_amount: T.nilable(Integer),
                   net_non_fuel_price_currency: T.nilable(String),
+                  non_fuel_product_codes:
+                    T.nilable(
+                      T::Array[
+                        Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::OrSymbol
+                      ]
+                    ),
                   odometer_reading: T.nilable(Integer),
                   purchase_type:
                     T.nilable(
@@ -7762,6 +7799,8 @@ module Increase
                 # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the net non-fuel
                 # price.
                 net_non_fuel_price_currency:,
+                # The non-fuel products and services purchased, as reported by the merchant.
+                non_fuel_product_codes:,
                 # The odometer reading reported by the merchant.
                 odometer_reading:,
                 # The type of fleet purchase.
@@ -7796,6 +7835,12 @@ module Increase
                     net_fuel_price_currency: T.nilable(String),
                     net_non_fuel_price_amount: T.nilable(Integer),
                     net_non_fuel_price_currency: T.nilable(String),
+                    non_fuel_product_codes:
+                      T.nilable(
+                        T::Array[
+                          Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                        ]
+                      ),
                     odometer_reading: T.nilable(Integer),
                     purchase_type:
                       T.nilable(
@@ -8777,6 +8822,1562 @@ module Increase
                   override.returns(
                     T::Array[
                       Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::FuelUnitOfMeasure::TaggedSymbol
+                    ]
+                  )
+                end
+                def self.values
+                end
+              end
+
+              module NonFuelProductCode
+                extend Increase::Internal::Type::Enum
+
+                TaggedSymbol =
+                  T.type_alias do
+                    T.all(
+                      Symbol,
+                      Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode
+                    )
+                  end
+                OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                # Motor oil
+                MOTOR_OIL =
+                  T.let(
+                    :motor_oil,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Oil change
+                OIL_CHANGE =
+                  T.let(
+                    :oil_change,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Engine service
+                ENGINE_SERVICE =
+                  T.let(
+                    :engine_service,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Transmission service
+                TRANSMISSION_SERVICE =
+                  T.let(
+                    :transmission_service,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Brake service
+                BRAKE_SERVICE =
+                  T.let(
+                    :brake_service,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Repairs
+                REPAIRS =
+                  T.let(
+                    :repairs,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Tires, batteries, and accessories
+                TIRES_BATTERIES_AND_ACCESSORIES =
+                  T.let(
+                    :tires_batteries_and_accessories,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Tires
+                TIRES =
+                  T.let(
+                    :tires,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Batteries
+                BATTERIES =
+                  T.let(
+                    :batteries,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Vehicle accessories
+                VEHICLE_ACCESSORIES =
+                  T.let(
+                    :vehicle_accessories,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Vehicle glass
+                VEHICLE_GLASS =
+                  T.let(
+                    :vehicle_glass,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Car wash
+                CAR_WASH =
+                  T.let(
+                    :car_wash,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # De-icing
+                DE_ICING =
+                  T.let(
+                    :de_icing,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Auxiliary power unit or aircraft jump seat
+                AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT =
+                  T.let(
+                    :auxiliary_power_unit_or_aircraft_jump_seat,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Hangar fee
+                HANGAR_FEE =
+                  T.let(
+                    :hangar_fee,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Landing fee
+                LANDING_FEE =
+                  T.let(
+                    :landing_fee,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Ramp fees
+                RAMP_FEES =
+                  T.let(
+                    :ramp_fees,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Call out fee
+                CALL_OUT_FEE =
+                  T.let(
+                    :call_out_fee,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft rental
+                AIRCRAFT_RENTAL =
+                  T.let(
+                    :aircraft_rental,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Instruction fee
+                INSTRUCTION_FEE =
+                  T.let(
+                    :instruction_fee,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous aviation products and services
+                MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES =
+                  T.let(
+                    :miscellaneous_aviation_products_services,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Flight planning fees
+                FLIGHT_PLANNING_FEES =
+                  T.let(
+                    :flight_planning_fees,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Weather fees
+                WEATHER_FEES =
+                  T.let(
+                    :weather_fees,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Charter fee
+                CHARTER_FEE =
+                  T.let(
+                    :charter_fee,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft ground hauling
+                AIRCRAFT_GROUND_HAULING =
+                  T.let(
+                    :aircraft_ground_hauling,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Communication fee
+                COMMUNICATION_FEE =
+                  T.let(
+                    :communication_fee,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft cleaning
+                AIRCRAFT_CLEANING =
+                  T.let(
+                    :aircraft_cleaning,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Cargo handling
+                CARGO_HANDLING =
+                  T.let(
+                    :cargo_handling,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft accessories
+                AIRCRAFT_ACCESSORIES =
+                  T.let(
+                    :aircraft_accessories,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Avionics
+                AVIONICS =
+                  T.let(
+                    :avionics,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft maintenance
+                AIRCRAFT_MAINTENANCE =
+                  T.let(
+                    :aircraft_maintenance,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft fuel additive
+                AIRCRAFT_FUEL_ADDITIVE =
+                  T.let(
+                    :aircraft_fuel_additive,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Catering
+                CATERING =
+                  T.let(
+                    :catering,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General health and beauty care
+                GENERAL_HEALTH_BEAUTY_CARE =
+                  T.let(
+                    :general_health_beauty_care,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General grocery
+                GENERAL_GROCERY =
+                  T.let(
+                    :general_grocery,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Soda
+                SODA =
+                  T.let(
+                    :soda,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Alcoholic beer
+                BEER_ALCOHOLIC =
+                  T.let(
+                    :beer_alcoholic,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General dairy
+                GENERAL_DAIRY =
+                  T.let(
+                    :general_dairy,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous
+                MISCELLANEOUS =
+                  T.let(
+                    :miscellaneous,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Sales tax
+                SALES_TAX =
+                  T.let(
+                    :sales_tax,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Storage
+                STORAGE =
+                  T.let(
+                    :storage,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft ground power unit
+                AIRCRAFT_GROUND_POWER_UNIT =
+                  T.let(
+                    :aircraft_ground_power_unit,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft labor
+                AIRCRAFT_LABOR =
+                  T.let(
+                    :aircraft_labor,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft work order
+                AIRCRAFT_WORK_ORDER =
+                  T.let(
+                    :aircraft_work_order,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft service
+                AIRCRAFT_SERVICE =
+                  T.let(
+                    :aircraft_service,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Transportation
+                TRANSPORTATION =
+                  T.let(
+                    :transportation,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Flight plans and weather brief
+                FLIGHT_PLANS_WEATHER_BRIEF =
+                  T.let(
+                    :flight_plans_weather_brief,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Pilot supplies
+                PILOT_SUPPLIES =
+                  T.let(
+                    :pilot_supplies,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft parking fees
+                AIRCRAFT_PARKING_FEES =
+                  T.let(
+                    :aircraft_parking_fees,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft tie down fees
+                AIRCRAFT_TIE_DOWN_FEES =
+                  T.let(
+                    :aircraft_tie_down_fees,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft sanitation fees
+                AIRCRAFT_SANITATION_FEES =
+                  T.let(
+                    :aircraft_sanitation_fees,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft parts
+                AIRCRAFT_PARTS =
+                  T.let(
+                    :aircraft_parts,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Oxygen
+                OXYGEN =
+                  T.let(
+                    :oxygen,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # De-fuel
+                DE_FUEL =
+                  T.let(
+                    :de_fuel,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Re-service
+                RE_SERVICE =
+                  T.let(
+                    :re_service,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Static dissipater additive
+                STATIC_DISSIPATER_ADDITIVE =
+                  T.let(
+                    :static_dissipater_additive,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Corrosion inhibitor
+                CORROSION_INHIBITOR =
+                  T.let(
+                    :corrosion_inhibitor,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Airport fees
+                AIRPORT_FEES =
+                  T.let(
+                    :airport_fees,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Overtime fees
+                OVERTIME_FEES =
+                  T.let(
+                    :overtime_fees,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # IT bladder
+                IT_BLADDER =
+                  T.let(
+                    :it_bladder,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Ground equipment service fees
+                GROUND_EQUIPMENT_SERVICE_FEES =
+                  T.let(
+                    :ground_equipment_service_fees,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Secure fees
+                SECURE_FEES =
+                  T.let(
+                    :secure_fees,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Flow fee
+                FLOW_FEE =
+                  T.let(
+                    :flow_fee,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General automotive merchandise
+                GENERAL_AUTOMOTIVE_MERCHANDISE =
+                  T.let(
+                    :general_automotive_merchandise,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Oil filter
+                OIL_FILTER =
+                  T.let(
+                    :oil_filter,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Work order
+                WORK_ORDER =
+                  T.let(
+                    :work_order,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Antifreeze
+                ANTI_FREEZE =
+                  T.let(
+                    :anti_freeze,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Washer fluid
+                WASHER_FLUID =
+                  T.let(
+                    :washer_fluid,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Brake fluid
+                BRAKE_FLUID =
+                  T.let(
+                    :brake_fluid,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Federal excise tax on tires
+                FEDERAL_EXCISE_TAX_TIRES =
+                  T.let(
+                    :federal_excise_tax_tires,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Tire rotation
+                TIRE_ROTATION =
+                  T.let(
+                    :tire_rotation,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Lube
+                LUBE =
+                  T.let(
+                    :lube,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Inspection
+                INSPECTION =
+                  T.let(
+                    :inspection,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Labor
+                LABOR =
+                  T.let(
+                    :labor,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Towing
+                TOWING =
+                  T.let(
+                    :towing,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Road service
+                ROAD_SERVICE =
+                  T.let(
+                    :road_service,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Vehicle parts
+                VEHICLE_PARTS =
+                  T.let(
+                    :vehicle_parts,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Preventative maintenance
+                PREVENTATIVE_MAINTENANCE =
+                  T.let(
+                    :preventative_maintenance,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Air conditioning service
+                AIR_CONDITIONING_SERVICE =
+                  T.let(
+                    :air_conditioning_service,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Exhaust service
+                EXHAUST_SERVICE =
+                  T.let(
+                    :exhaust_service,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Body work
+                BODY_WORK =
+                  T.let(
+                    :body_work,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Synthetic oil
+                SYNTHETIC_OIL =
+                  T.let(
+                    :synthetic_oil,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Lamps
+                LAMPS =
+                  T.let(
+                    :lamps,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Wipers
+                WIPERS =
+                  T.let(
+                    :wipers,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Hoses
+                HOSES =
+                  T.let(
+                    :hoses,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Tire-related services, such as wheel balancing and valve stems
+                TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM =
+                  T.let(
+                    :tire_related_wheel_balance_valve_stem,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Service package
+                SERVICE_PACKAGE =
+                  T.let(
+                    :service_package,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Vehicle parking
+                VEHICLE_PARKING =
+                  T.let(
+                    :vehicle_parking,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Truck tank cleaning
+                TRUCK_TANK_CLEANING =
+                  T.let(
+                    :truck_tank_cleaning,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Other lubricants
+                OTHER_LUBRICANTS =
+                  T.let(
+                    :other_lubricants,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Injected vehicle fuel additives or treatment
+                VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED =
+                  T.let(
+                    :vehicle_fuel_additives_treatment_injected,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Vehicle rental
+                VEHICLE_RENTAL =
+                  T.let(
+                    :vehicle_rental,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Air filter
+                AIR_FILTER =
+                  T.let(
+                    :air_filter,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Vehicle preparation
+                VEHICLE_PREPARATION =
+                  T.let(
+                    :vehicle_preparation,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Fuel system
+                FUEL_SYSTEM =
+                  T.let(
+                    :fuel_system,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous vehicle products and services
+                MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES =
+                  T.let(
+                    :miscellaneous_vehicle_products_services,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General dispensed beverage
+                GENERAL_DISPENSED_BEVERAGE =
+                  T.let(
+                    :general_dispensed_beverage,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Hot dispensed beverages
+                HOT_DISPENSED_BEVERAGES =
+                  T.let(
+                    :hot_dispensed_beverages,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Cold dispensed beverages
+                COLD_DISPENSED_BEVERAGES =
+                  T.let(
+                    :cold_dispensed_beverages,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Frozen dispensed beverages
+                FROZEN_DISPENSED_BEVERAGES =
+                  T.let(
+                    :frozen_dispensed_beverages,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Other dispensed beverages
+                OTHER_DISPENSED_BEVERAGES =
+                  T.let(
+                    :other_dispensed_beverages,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General snacks
+                GENERAL_SNACKS =
+                  T.let(
+                    :general_snacks,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Salty snacks
+                SALTY_SNACKS =
+                  T.let(
+                    :salty_snacks,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Alternative snacks
+                ALTERNATIVE_SNACKS =
+                  T.let(
+                    :alternative_snacks,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged sweet snacks
+                SWEET_SNACKS_PACKAGED =
+                  T.let(
+                    :sweet_snacks_packaged,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General candy
+                GENERAL_CANDY =
+                  T.let(
+                    :general_candy,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Fluid milk products
+                FLUID_MILK_PRODUCTS =
+                  T.let(
+                    :fluid_milk_products,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged ice cream and novelties
+                PACKAGED_ICE_CREAM_NOVELTIES =
+                  T.let(
+                    :packaged_ice_cream_novelties,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Other dairy
+                OTHER_DAIRY =
+                  T.let(
+                    :other_dairy,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Edible groceries
+                GROCERIES_EDIBLE =
+                  T.let(
+                    :groceries_edible,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Non-edible groceries
+                GROCERIES_NON_EDIBLE =
+                  T.let(
+                    :groceries_non_edible,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Perishable groceries
+                GROCERIES_PERISHABLE =
+                  T.let(
+                    :groceries_perishable,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged bread
+                BREAD_PACKAGED =
+                  T.let(
+                    :bread_packaged,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Frozen foods
+                FROZEN_FOODS =
+                  T.let(
+                    :frozen_foods,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General alcohol
+                GENERAL_ALCOHOL =
+                  T.let(
+                    :general_alcohol,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Non-alcoholic beer
+                BEER_NON_ALCOHOLIC =
+                  T.let(
+                    :beer_non_alcoholic,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Wine
+                WINE =
+                  T.let(
+                    :wine,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Liquor
+                LIQUOR =
+                  T.let(
+                    :liquor,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General deli
+                GENERAL_DELI =
+                  T.let(
+                    :general_deli,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged sandwiches and deli products
+                PACKAGED_SANDWICHES_DELI_PRODUCTS =
+                  T.let(
+                    :packaged_sandwiches_deli_products,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Prepared foods
+                PREPARED_FOODS =
+                  T.let(
+                    :prepared_foods,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Deli items
+                DELI_ITEMS =
+                  T.let(
+                    :deli_items,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General food service
+                GENERAL_FOODSERVICE =
+                  T.let(
+                    :general_foodservice,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General lottery
+                GENERAL_LOTTERY =
+                  T.let(
+                    :general_lottery,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Instant lottery
+                LOTTERY_INSTANT =
+                  T.let(
+                    :lottery_instant,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Online lottery
+                LOTTERY_ONLINE =
+                  T.let(
+                    :lottery_online,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Other lottery
+                LOTTERY_OTHER =
+                  T.let(
+                    :lottery_other,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General money order
+                GENERAL_MONEY_ORDER =
+                  T.let(
+                    :general_money_order,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Vendor payment money order
+                MONEY_ORDER_VENDOR_PAYMENT =
+                  T.let(
+                    :money_order_vendor_payment,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Payroll check money order
+                MONEY_ORDER_PAYROLL_CHECK =
+                  T.let(
+                    :money_order_payroll_check,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Gift certificate money order
+                MONEY_ORDER_GIFT_CERTIFICATE =
+                  T.let(
+                    :money_order_gift_certificate,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Refund check money order
+                MONEY_ORDER_REFUND_CHECK =
+                  T.let(
+                    :money_order_refund_check,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Official check money order
+                MONEY_ORDER_OFFICIAL_CHECK =
+                  T.let(
+                    :money_order_official_check,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Rebate check money order
+                MONEY_ORDER_REBATE_CHECK =
+                  T.let(
+                    :money_order_rebate_check,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Dividend check money order
+                MONEY_ORDER_DIVIDEND_CHECK =
+                  T.let(
+                    :money_order_dividend_check,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Utility check money order
+                MONEY_ORDER_UTILITY_CHECK =
+                  T.let(
+                    :money_order_utility_check,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General store service
+                GENERAL_STORE_SERVICE =
+                  T.let(
+                    :general_store_service,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Home delivery
+                HOME_DELIVERY =
+                  T.let(
+                    :home_delivery,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Prepaid card purchase
+                PREPAID_CARDS_PURCHASE =
+                  T.let(
+                    :prepaid_cards_purchase,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Prepaid card activation or recharge
+                PREPAID_CARDS_ACTIVATION_RECHARGE =
+                  T.let(
+                    :prepaid_cards_activation_recharge,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Membership or loyalty
+                MEMBERSHIP_LOYALTY =
+                  T.let(
+                    :membership_loyalty,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General publications
+                GENERAL_PUBLICATIONS =
+                  T.let(
+                    :general_publications,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # PIN activation of a prepaid card
+                PIN_ACTIVATE_PREPAID_CARD =
+                  T.let(
+                    :pin_activate_prepaid_card,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # PIN return of a prepaid card
+                PIN_RETURN_PREPAID_CARD =
+                  T.let(
+                    :pin_return_prepaid_card,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Enable device or handset unlock
+                ENABLE_DEVICE_HANDSET_UNLOCK =
+                  T.let(
+                    :enable_device_handset_unlock,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Disable device or handset lock
+                DISABLE_DEVICE_HANDSET_LOCK =
+                  T.let(
+                    :disable_device_handset_lock,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Third-party prepaid card activation
+                THIRD_PARTY_PREPAID_CARD_ACTIVATE =
+                  T.let(
+                    :third_party_prepaid_card_activate,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Third-party prepaid card reload
+                THIRD_PARTY_PREPAID_CARD_RELOAD =
+                  T.let(
+                    :third_party_prepaid_card_reload,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Financial prepaid card activation
+                FINANCIAL_PREPAID_CARD_ACTIVATE =
+                  T.let(
+                    :financial_prepaid_card_activate,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Financial prepaid card reload
+                FINANCIAL_PREPAID_CARD_RELOAD =
+                  T.let(
+                    :financial_prepaid_card_reload,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Proprietary prepaid card activation
+                PROPRIETARY_PREPAID_CARD_ACTIVATE =
+                  T.let(
+                    :proprietary_prepaid_card_activate,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Proprietary prepaid card reload
+                PROPRIETARY_PREPAID_CARD_RELOAD =
+                  T.let(
+                    :proprietary_prepaid_card_reload,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General purpose card activation
+                GENERAL_PURPOSE_ACTIVATE =
+                  T.let(
+                    :general_purpose_activate,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General purpose card reload
+                GENERAL_PURPOSE_RELOAD =
+                  T.let(
+                    :general_purpose_reload,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Real-time recharge
+                REAL_TIME_RECHARGE =
+                  T.let(
+                    :real_time_recharge,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Wireless real-time recharge
+                WIRELESS_REAL_TIME_RECHARGE =
+                  T.let(
+                    :wireless_real_time_recharge,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Single payee bill pay
+                SINGLE_PAYEE_BILL_PAY =
+                  T.let(
+                    :single_payee_bill_pay,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Multiple payee bill pay
+                MULTIPLE_PAYEE_BILL_PAY =
+                  T.let(
+                    :multiple_payee_bill_pay,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged diesel exhaust fluid
+                PACKAGED_DIESEL_EXHAUST_FLUID =
+                  T.let(
+                    :packaged_diesel_exhaust_fluid,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged B99 biodiesel
+                PACKAGED_B99 =
+                  T.let(
+                    :packaged_b99,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged B100 biodiesel
+                PACKAGED_B100 =
+                  T.let(
+                    :packaged_b100,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged additive
+                PACKAGED_ADDITIVE =
+                  T.let(
+                    :packaged_additive,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged kerosene
+                PACKAGED_KEROSENE =
+                  T.let(
+                    :packaged_kerosene,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged propane
+                PACKAGED_PROPANE =
+                  T.let(
+                    :packaged_propane,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous packaged fuels
+                MISCELLANEOUS_PACKAGED_FUELS =
+                  T.let(
+                    :miscellaneous_packaged_fuels,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Marine service
+                MARINE_SERVICE =
+                  T.let(
+                    :marine_service,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Marine labor
+                MARINE_LABOR =
+                  T.let(
+                    :marine_labor,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Marine work order
+                MARINE_WORK_ORDER =
+                  T.let(
+                    :marine_work_order,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Launch fee
+                LAUNCH_FEE =
+                  T.let(
+                    :launch_fee,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Slip rental
+                SLIP_RENTAL =
+                  T.let(
+                    :slip_rental,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous marine products and services
+                MISCELLANEOUS_MARINE_PRODUCTS_SERVICES =
+                  T.let(
+                    :miscellaneous_marine_products_services,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Scales
+                SCALES =
+                  T.let(
+                    :scales,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Shower
+                SHOWER =
+                  T.let(
+                    :shower,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Tire repair
+                TIRE_REPAIR =
+                  T.let(
+                    :tire_repair,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Lodging
+                LODGING =
+                  T.let(
+                    :lodging,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Wash out
+                WASH_OUT =
+                  T.let(
+                    :wash_out,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Trailer wash
+                TRAILER_WASH =
+                  T.let(
+                    :trailer_wash,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Recreational vehicle dump fee
+                RECREATIONAL_VEHICLE_DUMP_FEE =
+                  T.let(
+                    :recreational_vehicle_dump_fee,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Electric vehicle charging fee
+                ELECTRIC_VEHICLE_CHARGING_FEE =
+                  T.let(
+                    :electric_vehicle_charging_fee,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Electric vehicle battery exchanges
+                ELECTRIC_VEHICLE_BATTERY_EXCHANGES =
+                  T.let(
+                    :electric_vehicle_battery_exchanges,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Toll payments
+                TOLL_PAYMENTS =
+                  T.let(
+                    :toll_payments,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Self service car wash
+                SELF_SERVICE_CAR_WASH =
+                  T.let(
+                    :self_service_car_wash,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Car care and detailing
+                CAR_CARE_DETAILING =
+                  T.let(
+                    :car_care_detailing,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Cannabidiol
+                CANNABIDIOL =
+                  T.let(
+                    :cannabidiol,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Discount
+                DISCOUNT =
+                  T.let(
+                    :discount,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Coupon
+                COUPON =
+                  T.let(
+                    :coupon,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Instant lottery pay out
+                LOTTERY_PAY_OUT_INSTANT =
+                  T.let(
+                    :lottery_pay_out_instant,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Online lottery pay out
+                LOTTERY_PAY_OUT_ONLINE =
+                  T.let(
+                    :lottery_pay_out_online,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Other lottery pay out
+                LOTTERY_PAY_OUT_OTHER =
+                  T.let(
+                    :lottery_pay_out_other,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Split tender
+                SPLIT_TENDER =
+                  T.let(
+                    :split_tender,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Tax discount or forgiven tax
+                TAX_DISCOUNT_FORGIVEN =
+                  T.let(
+                    :tax_discount_forgiven,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Local discount
+                LOCAL_DISCOUNT =
+                  T.let(
+                    :local_discount,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Point-of-sale loyalty reserved discount
+                POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT =
+                  T.let(
+                    :point_of_sale_loyalty_reserved_discount,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Bottle deposit refund
+                BOTTLE_DEPOSIT_REFUND =
+                  T.let(
+                    :bottle_deposit_refund,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous negative administrative item
+                MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE =
+                  T.let(
+                    :miscellaneous_negative_administrative,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Tax
+                TAX =
+                  T.let(
+                    :tax,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Cash back
+                CASH_BACK =
+                  T.let(
+                    :cash_back,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Cash back fee
+                CASH_BACK_FEE =
+                  T.let(
+                    :cash_back_fee,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Fee
+                FEE =
+                  T.let(
+                    :fee,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous aviation tax
+                MISCELLANEOUS_AVIATION_TAX =
+                  T.let(
+                    :miscellaneous_aviation_tax,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Canadian Goods and Services Tax, Harmonized Sales Tax, or value-added tax
+                CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX =
+                  T.let(
+                    :canadian_goods_and_services_tax_or_harmonized_sales_tax_or_value_added_tax,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Canadian Provincial Sales Tax, Quebec Sales Tax, or value-added tax
+                CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX =
+                  T.let(
+                    :canadian_provincial_sales_tax_or_quebec_sales_tax_or_value_added_tax,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Canadian SWT rate
+                SWT_RATE_CANADIAN =
+                  T.let(
+                    :swt_rate_canadian,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Jet fuel federal excise tax
+                JET_FEDERAL_EXCISE_TAX =
+                  T.let(
+                    :jet_federal_excise_tax,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aviation gasoline federal excise tax
+                AVIATION_GASOLINE_FEDERAL_EXCISE_TAX =
+                  T.let(
+                    :aviation_gasoline_federal_excise_tax,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Charity
+                CHARITY =
+                  T.let(
+                    :charity,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Gratuity
+                GRATUITY =
+                  T.let(
+                    :gratuity,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Bottle deposit
+                BOTTLE_DEPOSIT =
+                  T.let(
+                    :bottle_deposit,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous administrative item
+                MISCELLANEOUS_ADMINISTRATIVE =
+                  T.let(
+                    :miscellaneous_administrative,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General merchandise
+                GENERAL_MERCHANDISE =
+                  T.let(
+                    :general_merchandise,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General ice
+                GENERAL_ICE =
+                  T.let(
+                    :general_ice,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General tobacco
+                GENERAL_TOBACCO =
+                  T.let(
+                    :general_tobacco,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Cigarettes
+                CIGARETTES =
+                  T.let(
+                    :cigarettes,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Other tobacco
+                TOBACCO_OTHER =
+                  T.let(
+                    :tobacco_other,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General packaged beverage
+                GENERAL_PACKAGED_BEVERAGE =
+                  T.let(
+                    :general_packaged_beverage,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Non-alcoholic packaged beverages
+                PACKAGED_BEVERAGES_NON_ALCOHOLIC =
+                  T.let(
+                    :packaged_beverages_non_alcoholic,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged juice
+                PACKAGED_JUICE =
+                  T.let(
+                    :packaged_juice,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Other packaged beverages
+                OTHER_PACKAGED_BEVERAGES =
+                  T.let(
+                    :other_packaged_beverages,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Unknown
+                UNKNOWN =
+                  T.let(
+                    :unknown,
+                    Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                sig do
+                  override.returns(
+                    T::Array[
+                      Increase::Transaction::Source::CardRefund::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
                     ]
                   )
                 end
@@ -10379,6 +11980,13 @@ module Increase
               VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE =
                 T.let(
                   :visa_business_debit_acceptance_fee,
+                  Increase::Transaction::Source::CardRefund::SchemeFee::FeeType::TaggedSymbol
+                )
+
+              # The Business Credit Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Credit card transactions.
+              VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE =
+                T.let(
+                  :visa_business_credit_acceptance_fee,
                   Increase::Transaction::Source::CardRefund::SchemeFee::FeeType::TaggedSymbol
                 )
 
@@ -12041,6 +13649,18 @@ module Increase
               sig { returns(T.nilable(String)) }
               attr_accessor :net_non_fuel_price_currency
 
+              # The non-fuel products and services purchased, as reported by the merchant.
+              sig do
+                returns(
+                  T.nilable(
+                    T::Array[
+                      Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                    ]
+                  )
+                )
+              end
+              attr_accessor :non_fuel_product_codes
+
               # The odometer reading reported by the merchant.
               sig { returns(T.nilable(Integer)) }
               attr_accessor :odometer_reading
@@ -12092,6 +13712,12 @@ module Increase
                   net_fuel_price_currency: T.nilable(String),
                   net_non_fuel_price_amount: T.nilable(Integer),
                   net_non_fuel_price_currency: T.nilable(String),
+                  non_fuel_product_codes:
+                    T.nilable(
+                      T::Array[
+                        Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::OrSymbol
+                      ]
+                    ),
                   odometer_reading: T.nilable(Integer),
                   purchase_type:
                     T.nilable(
@@ -12139,6 +13765,8 @@ module Increase
                 # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the net non-fuel
                 # price.
                 net_non_fuel_price_currency:,
+                # The non-fuel products and services purchased, as reported by the merchant.
+                non_fuel_product_codes:,
                 # The odometer reading reported by the merchant.
                 odometer_reading:,
                 # The type of fleet purchase.
@@ -12173,6 +13801,12 @@ module Increase
                     net_fuel_price_currency: T.nilable(String),
                     net_non_fuel_price_amount: T.nilable(Integer),
                     net_non_fuel_price_currency: T.nilable(String),
+                    non_fuel_product_codes:
+                      T.nilable(
+                        T::Array[
+                          Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                        ]
+                      ),
                     odometer_reading: T.nilable(Integer),
                     purchase_type:
                       T.nilable(
@@ -13154,6 +14788,1562 @@ module Increase
                   override.returns(
                     T::Array[
                       Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::FuelUnitOfMeasure::TaggedSymbol
+                    ]
+                  )
+                end
+                def self.values
+                end
+              end
+
+              module NonFuelProductCode
+                extend Increase::Internal::Type::Enum
+
+                TaggedSymbol =
+                  T.type_alias do
+                    T.all(
+                      Symbol,
+                      Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode
+                    )
+                  end
+                OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                # Motor oil
+                MOTOR_OIL =
+                  T.let(
+                    :motor_oil,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Oil change
+                OIL_CHANGE =
+                  T.let(
+                    :oil_change,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Engine service
+                ENGINE_SERVICE =
+                  T.let(
+                    :engine_service,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Transmission service
+                TRANSMISSION_SERVICE =
+                  T.let(
+                    :transmission_service,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Brake service
+                BRAKE_SERVICE =
+                  T.let(
+                    :brake_service,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Repairs
+                REPAIRS =
+                  T.let(
+                    :repairs,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Tires, batteries, and accessories
+                TIRES_BATTERIES_AND_ACCESSORIES =
+                  T.let(
+                    :tires_batteries_and_accessories,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Tires
+                TIRES =
+                  T.let(
+                    :tires,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Batteries
+                BATTERIES =
+                  T.let(
+                    :batteries,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Vehicle accessories
+                VEHICLE_ACCESSORIES =
+                  T.let(
+                    :vehicle_accessories,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Vehicle glass
+                VEHICLE_GLASS =
+                  T.let(
+                    :vehicle_glass,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Car wash
+                CAR_WASH =
+                  T.let(
+                    :car_wash,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # De-icing
+                DE_ICING =
+                  T.let(
+                    :de_icing,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Auxiliary power unit or aircraft jump seat
+                AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT =
+                  T.let(
+                    :auxiliary_power_unit_or_aircraft_jump_seat,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Hangar fee
+                HANGAR_FEE =
+                  T.let(
+                    :hangar_fee,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Landing fee
+                LANDING_FEE =
+                  T.let(
+                    :landing_fee,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Ramp fees
+                RAMP_FEES =
+                  T.let(
+                    :ramp_fees,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Call out fee
+                CALL_OUT_FEE =
+                  T.let(
+                    :call_out_fee,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft rental
+                AIRCRAFT_RENTAL =
+                  T.let(
+                    :aircraft_rental,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Instruction fee
+                INSTRUCTION_FEE =
+                  T.let(
+                    :instruction_fee,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous aviation products and services
+                MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES =
+                  T.let(
+                    :miscellaneous_aviation_products_services,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Flight planning fees
+                FLIGHT_PLANNING_FEES =
+                  T.let(
+                    :flight_planning_fees,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Weather fees
+                WEATHER_FEES =
+                  T.let(
+                    :weather_fees,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Charter fee
+                CHARTER_FEE =
+                  T.let(
+                    :charter_fee,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft ground hauling
+                AIRCRAFT_GROUND_HAULING =
+                  T.let(
+                    :aircraft_ground_hauling,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Communication fee
+                COMMUNICATION_FEE =
+                  T.let(
+                    :communication_fee,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft cleaning
+                AIRCRAFT_CLEANING =
+                  T.let(
+                    :aircraft_cleaning,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Cargo handling
+                CARGO_HANDLING =
+                  T.let(
+                    :cargo_handling,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft accessories
+                AIRCRAFT_ACCESSORIES =
+                  T.let(
+                    :aircraft_accessories,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Avionics
+                AVIONICS =
+                  T.let(
+                    :avionics,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft maintenance
+                AIRCRAFT_MAINTENANCE =
+                  T.let(
+                    :aircraft_maintenance,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft fuel additive
+                AIRCRAFT_FUEL_ADDITIVE =
+                  T.let(
+                    :aircraft_fuel_additive,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Catering
+                CATERING =
+                  T.let(
+                    :catering,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General health and beauty care
+                GENERAL_HEALTH_BEAUTY_CARE =
+                  T.let(
+                    :general_health_beauty_care,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General grocery
+                GENERAL_GROCERY =
+                  T.let(
+                    :general_grocery,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Soda
+                SODA =
+                  T.let(
+                    :soda,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Alcoholic beer
+                BEER_ALCOHOLIC =
+                  T.let(
+                    :beer_alcoholic,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General dairy
+                GENERAL_DAIRY =
+                  T.let(
+                    :general_dairy,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous
+                MISCELLANEOUS =
+                  T.let(
+                    :miscellaneous,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Sales tax
+                SALES_TAX =
+                  T.let(
+                    :sales_tax,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Storage
+                STORAGE =
+                  T.let(
+                    :storage,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft ground power unit
+                AIRCRAFT_GROUND_POWER_UNIT =
+                  T.let(
+                    :aircraft_ground_power_unit,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft labor
+                AIRCRAFT_LABOR =
+                  T.let(
+                    :aircraft_labor,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft work order
+                AIRCRAFT_WORK_ORDER =
+                  T.let(
+                    :aircraft_work_order,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft service
+                AIRCRAFT_SERVICE =
+                  T.let(
+                    :aircraft_service,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Transportation
+                TRANSPORTATION =
+                  T.let(
+                    :transportation,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Flight plans and weather brief
+                FLIGHT_PLANS_WEATHER_BRIEF =
+                  T.let(
+                    :flight_plans_weather_brief,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Pilot supplies
+                PILOT_SUPPLIES =
+                  T.let(
+                    :pilot_supplies,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft parking fees
+                AIRCRAFT_PARKING_FEES =
+                  T.let(
+                    :aircraft_parking_fees,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft tie down fees
+                AIRCRAFT_TIE_DOWN_FEES =
+                  T.let(
+                    :aircraft_tie_down_fees,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft sanitation fees
+                AIRCRAFT_SANITATION_FEES =
+                  T.let(
+                    :aircraft_sanitation_fees,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aircraft parts
+                AIRCRAFT_PARTS =
+                  T.let(
+                    :aircraft_parts,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Oxygen
+                OXYGEN =
+                  T.let(
+                    :oxygen,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # De-fuel
+                DE_FUEL =
+                  T.let(
+                    :de_fuel,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Re-service
+                RE_SERVICE =
+                  T.let(
+                    :re_service,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Static dissipater additive
+                STATIC_DISSIPATER_ADDITIVE =
+                  T.let(
+                    :static_dissipater_additive,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Corrosion inhibitor
+                CORROSION_INHIBITOR =
+                  T.let(
+                    :corrosion_inhibitor,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Airport fees
+                AIRPORT_FEES =
+                  T.let(
+                    :airport_fees,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Overtime fees
+                OVERTIME_FEES =
+                  T.let(
+                    :overtime_fees,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # IT bladder
+                IT_BLADDER =
+                  T.let(
+                    :it_bladder,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Ground equipment service fees
+                GROUND_EQUIPMENT_SERVICE_FEES =
+                  T.let(
+                    :ground_equipment_service_fees,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Secure fees
+                SECURE_FEES =
+                  T.let(
+                    :secure_fees,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Flow fee
+                FLOW_FEE =
+                  T.let(
+                    :flow_fee,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General automotive merchandise
+                GENERAL_AUTOMOTIVE_MERCHANDISE =
+                  T.let(
+                    :general_automotive_merchandise,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Oil filter
+                OIL_FILTER =
+                  T.let(
+                    :oil_filter,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Work order
+                WORK_ORDER =
+                  T.let(
+                    :work_order,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Antifreeze
+                ANTI_FREEZE =
+                  T.let(
+                    :anti_freeze,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Washer fluid
+                WASHER_FLUID =
+                  T.let(
+                    :washer_fluid,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Brake fluid
+                BRAKE_FLUID =
+                  T.let(
+                    :brake_fluid,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Federal excise tax on tires
+                FEDERAL_EXCISE_TAX_TIRES =
+                  T.let(
+                    :federal_excise_tax_tires,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Tire rotation
+                TIRE_ROTATION =
+                  T.let(
+                    :tire_rotation,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Lube
+                LUBE =
+                  T.let(
+                    :lube,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Inspection
+                INSPECTION =
+                  T.let(
+                    :inspection,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Labor
+                LABOR =
+                  T.let(
+                    :labor,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Towing
+                TOWING =
+                  T.let(
+                    :towing,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Road service
+                ROAD_SERVICE =
+                  T.let(
+                    :road_service,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Vehicle parts
+                VEHICLE_PARTS =
+                  T.let(
+                    :vehicle_parts,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Preventative maintenance
+                PREVENTATIVE_MAINTENANCE =
+                  T.let(
+                    :preventative_maintenance,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Air conditioning service
+                AIR_CONDITIONING_SERVICE =
+                  T.let(
+                    :air_conditioning_service,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Exhaust service
+                EXHAUST_SERVICE =
+                  T.let(
+                    :exhaust_service,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Body work
+                BODY_WORK =
+                  T.let(
+                    :body_work,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Synthetic oil
+                SYNTHETIC_OIL =
+                  T.let(
+                    :synthetic_oil,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Lamps
+                LAMPS =
+                  T.let(
+                    :lamps,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Wipers
+                WIPERS =
+                  T.let(
+                    :wipers,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Hoses
+                HOSES =
+                  T.let(
+                    :hoses,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Tire-related services, such as wheel balancing and valve stems
+                TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM =
+                  T.let(
+                    :tire_related_wheel_balance_valve_stem,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Service package
+                SERVICE_PACKAGE =
+                  T.let(
+                    :service_package,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Vehicle parking
+                VEHICLE_PARKING =
+                  T.let(
+                    :vehicle_parking,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Truck tank cleaning
+                TRUCK_TANK_CLEANING =
+                  T.let(
+                    :truck_tank_cleaning,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Other lubricants
+                OTHER_LUBRICANTS =
+                  T.let(
+                    :other_lubricants,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Injected vehicle fuel additives or treatment
+                VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED =
+                  T.let(
+                    :vehicle_fuel_additives_treatment_injected,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Vehicle rental
+                VEHICLE_RENTAL =
+                  T.let(
+                    :vehicle_rental,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Air filter
+                AIR_FILTER =
+                  T.let(
+                    :air_filter,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Vehicle preparation
+                VEHICLE_PREPARATION =
+                  T.let(
+                    :vehicle_preparation,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Fuel system
+                FUEL_SYSTEM =
+                  T.let(
+                    :fuel_system,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous vehicle products and services
+                MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES =
+                  T.let(
+                    :miscellaneous_vehicle_products_services,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General dispensed beverage
+                GENERAL_DISPENSED_BEVERAGE =
+                  T.let(
+                    :general_dispensed_beverage,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Hot dispensed beverages
+                HOT_DISPENSED_BEVERAGES =
+                  T.let(
+                    :hot_dispensed_beverages,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Cold dispensed beverages
+                COLD_DISPENSED_BEVERAGES =
+                  T.let(
+                    :cold_dispensed_beverages,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Frozen dispensed beverages
+                FROZEN_DISPENSED_BEVERAGES =
+                  T.let(
+                    :frozen_dispensed_beverages,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Other dispensed beverages
+                OTHER_DISPENSED_BEVERAGES =
+                  T.let(
+                    :other_dispensed_beverages,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General snacks
+                GENERAL_SNACKS =
+                  T.let(
+                    :general_snacks,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Salty snacks
+                SALTY_SNACKS =
+                  T.let(
+                    :salty_snacks,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Alternative snacks
+                ALTERNATIVE_SNACKS =
+                  T.let(
+                    :alternative_snacks,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged sweet snacks
+                SWEET_SNACKS_PACKAGED =
+                  T.let(
+                    :sweet_snacks_packaged,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General candy
+                GENERAL_CANDY =
+                  T.let(
+                    :general_candy,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Fluid milk products
+                FLUID_MILK_PRODUCTS =
+                  T.let(
+                    :fluid_milk_products,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged ice cream and novelties
+                PACKAGED_ICE_CREAM_NOVELTIES =
+                  T.let(
+                    :packaged_ice_cream_novelties,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Other dairy
+                OTHER_DAIRY =
+                  T.let(
+                    :other_dairy,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Edible groceries
+                GROCERIES_EDIBLE =
+                  T.let(
+                    :groceries_edible,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Non-edible groceries
+                GROCERIES_NON_EDIBLE =
+                  T.let(
+                    :groceries_non_edible,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Perishable groceries
+                GROCERIES_PERISHABLE =
+                  T.let(
+                    :groceries_perishable,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged bread
+                BREAD_PACKAGED =
+                  T.let(
+                    :bread_packaged,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Frozen foods
+                FROZEN_FOODS =
+                  T.let(
+                    :frozen_foods,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General alcohol
+                GENERAL_ALCOHOL =
+                  T.let(
+                    :general_alcohol,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Non-alcoholic beer
+                BEER_NON_ALCOHOLIC =
+                  T.let(
+                    :beer_non_alcoholic,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Wine
+                WINE =
+                  T.let(
+                    :wine,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Liquor
+                LIQUOR =
+                  T.let(
+                    :liquor,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General deli
+                GENERAL_DELI =
+                  T.let(
+                    :general_deli,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged sandwiches and deli products
+                PACKAGED_SANDWICHES_DELI_PRODUCTS =
+                  T.let(
+                    :packaged_sandwiches_deli_products,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Prepared foods
+                PREPARED_FOODS =
+                  T.let(
+                    :prepared_foods,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Deli items
+                DELI_ITEMS =
+                  T.let(
+                    :deli_items,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General food service
+                GENERAL_FOODSERVICE =
+                  T.let(
+                    :general_foodservice,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General lottery
+                GENERAL_LOTTERY =
+                  T.let(
+                    :general_lottery,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Instant lottery
+                LOTTERY_INSTANT =
+                  T.let(
+                    :lottery_instant,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Online lottery
+                LOTTERY_ONLINE =
+                  T.let(
+                    :lottery_online,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Other lottery
+                LOTTERY_OTHER =
+                  T.let(
+                    :lottery_other,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General money order
+                GENERAL_MONEY_ORDER =
+                  T.let(
+                    :general_money_order,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Vendor payment money order
+                MONEY_ORDER_VENDOR_PAYMENT =
+                  T.let(
+                    :money_order_vendor_payment,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Payroll check money order
+                MONEY_ORDER_PAYROLL_CHECK =
+                  T.let(
+                    :money_order_payroll_check,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Gift certificate money order
+                MONEY_ORDER_GIFT_CERTIFICATE =
+                  T.let(
+                    :money_order_gift_certificate,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Refund check money order
+                MONEY_ORDER_REFUND_CHECK =
+                  T.let(
+                    :money_order_refund_check,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Official check money order
+                MONEY_ORDER_OFFICIAL_CHECK =
+                  T.let(
+                    :money_order_official_check,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Rebate check money order
+                MONEY_ORDER_REBATE_CHECK =
+                  T.let(
+                    :money_order_rebate_check,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Dividend check money order
+                MONEY_ORDER_DIVIDEND_CHECK =
+                  T.let(
+                    :money_order_dividend_check,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Utility check money order
+                MONEY_ORDER_UTILITY_CHECK =
+                  T.let(
+                    :money_order_utility_check,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General store service
+                GENERAL_STORE_SERVICE =
+                  T.let(
+                    :general_store_service,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Home delivery
+                HOME_DELIVERY =
+                  T.let(
+                    :home_delivery,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Prepaid card purchase
+                PREPAID_CARDS_PURCHASE =
+                  T.let(
+                    :prepaid_cards_purchase,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Prepaid card activation or recharge
+                PREPAID_CARDS_ACTIVATION_RECHARGE =
+                  T.let(
+                    :prepaid_cards_activation_recharge,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Membership or loyalty
+                MEMBERSHIP_LOYALTY =
+                  T.let(
+                    :membership_loyalty,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General publications
+                GENERAL_PUBLICATIONS =
+                  T.let(
+                    :general_publications,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # PIN activation of a prepaid card
+                PIN_ACTIVATE_PREPAID_CARD =
+                  T.let(
+                    :pin_activate_prepaid_card,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # PIN return of a prepaid card
+                PIN_RETURN_PREPAID_CARD =
+                  T.let(
+                    :pin_return_prepaid_card,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Enable device or handset unlock
+                ENABLE_DEVICE_HANDSET_UNLOCK =
+                  T.let(
+                    :enable_device_handset_unlock,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Disable device or handset lock
+                DISABLE_DEVICE_HANDSET_LOCK =
+                  T.let(
+                    :disable_device_handset_lock,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Third-party prepaid card activation
+                THIRD_PARTY_PREPAID_CARD_ACTIVATE =
+                  T.let(
+                    :third_party_prepaid_card_activate,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Third-party prepaid card reload
+                THIRD_PARTY_PREPAID_CARD_RELOAD =
+                  T.let(
+                    :third_party_prepaid_card_reload,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Financial prepaid card activation
+                FINANCIAL_PREPAID_CARD_ACTIVATE =
+                  T.let(
+                    :financial_prepaid_card_activate,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Financial prepaid card reload
+                FINANCIAL_PREPAID_CARD_RELOAD =
+                  T.let(
+                    :financial_prepaid_card_reload,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Proprietary prepaid card activation
+                PROPRIETARY_PREPAID_CARD_ACTIVATE =
+                  T.let(
+                    :proprietary_prepaid_card_activate,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Proprietary prepaid card reload
+                PROPRIETARY_PREPAID_CARD_RELOAD =
+                  T.let(
+                    :proprietary_prepaid_card_reload,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General purpose card activation
+                GENERAL_PURPOSE_ACTIVATE =
+                  T.let(
+                    :general_purpose_activate,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General purpose card reload
+                GENERAL_PURPOSE_RELOAD =
+                  T.let(
+                    :general_purpose_reload,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Real-time recharge
+                REAL_TIME_RECHARGE =
+                  T.let(
+                    :real_time_recharge,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Wireless real-time recharge
+                WIRELESS_REAL_TIME_RECHARGE =
+                  T.let(
+                    :wireless_real_time_recharge,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Single payee bill pay
+                SINGLE_PAYEE_BILL_PAY =
+                  T.let(
+                    :single_payee_bill_pay,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Multiple payee bill pay
+                MULTIPLE_PAYEE_BILL_PAY =
+                  T.let(
+                    :multiple_payee_bill_pay,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged diesel exhaust fluid
+                PACKAGED_DIESEL_EXHAUST_FLUID =
+                  T.let(
+                    :packaged_diesel_exhaust_fluid,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged B99 biodiesel
+                PACKAGED_B99 =
+                  T.let(
+                    :packaged_b99,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged B100 biodiesel
+                PACKAGED_B100 =
+                  T.let(
+                    :packaged_b100,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged additive
+                PACKAGED_ADDITIVE =
+                  T.let(
+                    :packaged_additive,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged kerosene
+                PACKAGED_KEROSENE =
+                  T.let(
+                    :packaged_kerosene,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged propane
+                PACKAGED_PROPANE =
+                  T.let(
+                    :packaged_propane,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous packaged fuels
+                MISCELLANEOUS_PACKAGED_FUELS =
+                  T.let(
+                    :miscellaneous_packaged_fuels,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Marine service
+                MARINE_SERVICE =
+                  T.let(
+                    :marine_service,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Marine labor
+                MARINE_LABOR =
+                  T.let(
+                    :marine_labor,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Marine work order
+                MARINE_WORK_ORDER =
+                  T.let(
+                    :marine_work_order,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Launch fee
+                LAUNCH_FEE =
+                  T.let(
+                    :launch_fee,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Slip rental
+                SLIP_RENTAL =
+                  T.let(
+                    :slip_rental,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous marine products and services
+                MISCELLANEOUS_MARINE_PRODUCTS_SERVICES =
+                  T.let(
+                    :miscellaneous_marine_products_services,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Scales
+                SCALES =
+                  T.let(
+                    :scales,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Shower
+                SHOWER =
+                  T.let(
+                    :shower,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Tire repair
+                TIRE_REPAIR =
+                  T.let(
+                    :tire_repair,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Lodging
+                LODGING =
+                  T.let(
+                    :lodging,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Wash out
+                WASH_OUT =
+                  T.let(
+                    :wash_out,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Trailer wash
+                TRAILER_WASH =
+                  T.let(
+                    :trailer_wash,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Recreational vehicle dump fee
+                RECREATIONAL_VEHICLE_DUMP_FEE =
+                  T.let(
+                    :recreational_vehicle_dump_fee,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Electric vehicle charging fee
+                ELECTRIC_VEHICLE_CHARGING_FEE =
+                  T.let(
+                    :electric_vehicle_charging_fee,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Electric vehicle battery exchanges
+                ELECTRIC_VEHICLE_BATTERY_EXCHANGES =
+                  T.let(
+                    :electric_vehicle_battery_exchanges,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Toll payments
+                TOLL_PAYMENTS =
+                  T.let(
+                    :toll_payments,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Self service car wash
+                SELF_SERVICE_CAR_WASH =
+                  T.let(
+                    :self_service_car_wash,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Car care and detailing
+                CAR_CARE_DETAILING =
+                  T.let(
+                    :car_care_detailing,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Cannabidiol
+                CANNABIDIOL =
+                  T.let(
+                    :cannabidiol,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Discount
+                DISCOUNT =
+                  T.let(
+                    :discount,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Coupon
+                COUPON =
+                  T.let(
+                    :coupon,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Instant lottery pay out
+                LOTTERY_PAY_OUT_INSTANT =
+                  T.let(
+                    :lottery_pay_out_instant,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Online lottery pay out
+                LOTTERY_PAY_OUT_ONLINE =
+                  T.let(
+                    :lottery_pay_out_online,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Other lottery pay out
+                LOTTERY_PAY_OUT_OTHER =
+                  T.let(
+                    :lottery_pay_out_other,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Split tender
+                SPLIT_TENDER =
+                  T.let(
+                    :split_tender,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Tax discount or forgiven tax
+                TAX_DISCOUNT_FORGIVEN =
+                  T.let(
+                    :tax_discount_forgiven,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Local discount
+                LOCAL_DISCOUNT =
+                  T.let(
+                    :local_discount,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Point-of-sale loyalty reserved discount
+                POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT =
+                  T.let(
+                    :point_of_sale_loyalty_reserved_discount,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Bottle deposit refund
+                BOTTLE_DEPOSIT_REFUND =
+                  T.let(
+                    :bottle_deposit_refund,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous negative administrative item
+                MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE =
+                  T.let(
+                    :miscellaneous_negative_administrative,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Tax
+                TAX =
+                  T.let(
+                    :tax,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Cash back
+                CASH_BACK =
+                  T.let(
+                    :cash_back,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Cash back fee
+                CASH_BACK_FEE =
+                  T.let(
+                    :cash_back_fee,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Fee
+                FEE =
+                  T.let(
+                    :fee,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous aviation tax
+                MISCELLANEOUS_AVIATION_TAX =
+                  T.let(
+                    :miscellaneous_aviation_tax,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Canadian Goods and Services Tax, Harmonized Sales Tax, or value-added tax
+                CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX =
+                  T.let(
+                    :canadian_goods_and_services_tax_or_harmonized_sales_tax_or_value_added_tax,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Canadian Provincial Sales Tax, Quebec Sales Tax, or value-added tax
+                CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX =
+                  T.let(
+                    :canadian_provincial_sales_tax_or_quebec_sales_tax_or_value_added_tax,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Canadian SWT rate
+                SWT_RATE_CANADIAN =
+                  T.let(
+                    :swt_rate_canadian,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Jet fuel federal excise tax
+                JET_FEDERAL_EXCISE_TAX =
+                  T.let(
+                    :jet_federal_excise_tax,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Aviation gasoline federal excise tax
+                AVIATION_GASOLINE_FEDERAL_EXCISE_TAX =
+                  T.let(
+                    :aviation_gasoline_federal_excise_tax,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Charity
+                CHARITY =
+                  T.let(
+                    :charity,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Gratuity
+                GRATUITY =
+                  T.let(
+                    :gratuity,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Bottle deposit
+                BOTTLE_DEPOSIT =
+                  T.let(
+                    :bottle_deposit,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Miscellaneous administrative item
+                MISCELLANEOUS_ADMINISTRATIVE =
+                  T.let(
+                    :miscellaneous_administrative,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General merchandise
+                GENERAL_MERCHANDISE =
+                  T.let(
+                    :general_merchandise,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General ice
+                GENERAL_ICE =
+                  T.let(
+                    :general_ice,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General tobacco
+                GENERAL_TOBACCO =
+                  T.let(
+                    :general_tobacco,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Cigarettes
+                CIGARETTES =
+                  T.let(
+                    :cigarettes,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Other tobacco
+                TOBACCO_OTHER =
+                  T.let(
+                    :tobacco_other,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # General packaged beverage
+                GENERAL_PACKAGED_BEVERAGE =
+                  T.let(
+                    :general_packaged_beverage,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Non-alcoholic packaged beverages
+                PACKAGED_BEVERAGES_NON_ALCOHOLIC =
+                  T.let(
+                    :packaged_beverages_non_alcoholic,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Packaged juice
+                PACKAGED_JUICE =
+                  T.let(
+                    :packaged_juice,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Other packaged beverages
+                OTHER_PACKAGED_BEVERAGES =
+                  T.let(
+                    :other_packaged_beverages,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                # Unknown
+                UNKNOWN =
+                  T.let(
+                    :unknown,
+                    Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
+                  )
+
+                sig do
+                  override.returns(
+                    T::Array[
+                      Increase::Transaction::Source::CardSettlement::PurchaseDetails::Fleet::NonFuelProductCode::TaggedSymbol
                     ]
                   )
                 end
@@ -14756,6 +17946,13 @@ module Increase
               VISA_BUSINESS_DEBIT_ACCEPTANCE_FEE =
                 T.let(
                   :visa_business_debit_acceptance_fee,
+                  Increase::Transaction::Source::CardSettlement::SchemeFee::FeeType::TaggedSymbol
+                )
+
+              # The Business Credit Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Credit card transactions.
+              VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE =
+                T.let(
+                  :visa_business_credit_acceptance_fee,
                   Increase::Transaction::Source::CardSettlement::SchemeFee::FeeType::TaggedSymbol
                 )
 
