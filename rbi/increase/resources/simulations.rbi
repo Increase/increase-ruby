@@ -15,6 +15,12 @@ module Increase
       sig { returns(Increase::Resources::Simulations::CardBalanceInquiries) }
       attr_reader :card_balance_inquiries
 
+      sig { returns(Increase::Resources::Simulations::CardValidations) }
+      attr_reader :card_validations
+
+      sig { returns(Increase::Resources::Simulations::CardFinancials) }
+      attr_reader :card_financials
+
       sig do
         returns(Increase::Resources::Simulations::CardAuthorizationExpirations)
       end

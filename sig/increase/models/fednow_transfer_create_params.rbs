@@ -89,10 +89,18 @@ module Increase
       }
 
       type creditor_address =
-        { city: String, postal_code: String, state: String, :line1 => String }
+        {
+          city: String,
+          country: String,
+          postal_code: String,
+          state: String,
+          :line1 => String
+        }
 
       class CreditorAddress < Increase::Internal::Type::BaseModel
         attr_accessor city: String
+
+        attr_accessor country: String
 
         attr_accessor postal_code: String
 
@@ -104,6 +112,7 @@ module Increase
 
         def initialize: (
           city: String,
+          country: String,
           postal_code: String,
           state: String,
           ?line1: String
@@ -111,6 +120,7 @@ module Increase
 
         def to_hash: -> {
           city: String,
+          country: String,
           postal_code: String,
           state: String,
           :line1 => String
@@ -118,10 +128,18 @@ module Increase
       end
 
       type debtor_address =
-        { city: String, postal_code: String, state: String, :line1 => String }
+        {
+          city: String,
+          country: String,
+          postal_code: String,
+          state: String,
+          :line1 => String
+        }
 
       class DebtorAddress < Increase::Internal::Type::BaseModel
         attr_accessor city: String
+
+        attr_accessor country: String
 
         attr_accessor postal_code: String
 
@@ -133,6 +151,7 @@ module Increase
 
         def initialize: (
           city: String,
+          country: String,
           postal_code: String,
           state: String,
           ?line1: String
@@ -140,6 +159,7 @@ module Increase
 
         def to_hash: -> {
           city: String,
+          country: String,
           postal_code: String,
           state: String,
           :line1 => String

@@ -38,6 +38,13 @@ module Increase
       end
       attr_writer :shipment
 
+      # The company name to print on the back of the physical card.
+      sig { returns(T.nilable(String)) }
+      attr_reader :company_name
+
+      sig { params(company_name: String).void }
+      attr_writer :company_name
+
       # The physical card profile to use for this physical card. The latest default
       # physical card profile will be used if not provided.
       sig { returns(T.nilable(String)) }
@@ -51,6 +58,7 @@ module Increase
           card_id: String,
           cardholder: Increase::PhysicalCardCreateParams::Cardholder::OrHash,
           shipment: Increase::PhysicalCardCreateParams::Shipment::OrHash,
+          company_name: String,
           physical_card_profile_id: String,
           request_options: Increase::RequestOptions::OrHash
         ).returns(T.attached_class)
@@ -63,6 +71,8 @@ module Increase
         cardholder:,
         # The details used to ship this physical card.
         shipment:,
+        # The company name to print on the back of the physical card.
+        company_name: nil,
         # The physical card profile to use for this physical card. The latest default
         # physical card profile will be used if not provided.
         physical_card_profile_id: nil,
@@ -76,6 +86,7 @@ module Increase
             card_id: String,
             cardholder: Increase::PhysicalCardCreateParams::Cardholder,
             shipment: Increase::PhysicalCardCreateParams::Shipment,
+            company_name: String,
             physical_card_profile_id: String,
             request_options: Increase::RequestOptions
           }
@@ -151,9 +162,9 @@ module Increase
         attr_accessor :method_
 
         # When this physical card should be produced by the card printer. The default
-        # timeline is the day after the card printer receives the order, except for
-        # `FEDEX_PRIORITY_OVERNIGHT` cards, which default to `SAME_DAY`. To use faster
-        # production methods, please reach out to
+        # timeline is the day after the card printer receives the order for `usps` cards,
+        # and the same day for all other shipping methods. To use faster production
+        # methods, please reach out to
         # [support@increase.com](mailto:support@increase.com).
         sig do
           returns(
@@ -189,9 +200,9 @@ module Increase
           # The shipping method to use.
           method_:,
           # When this physical card should be produced by the card printer. The default
-          # timeline is the day after the card printer receives the order, except for
-          # `FEDEX_PRIORITY_OVERNIGHT` cards, which default to `SAME_DAY`. To use faster
-          # production methods, please reach out to
+          # timeline is the day after the card printer receives the order for `usps` cards,
+          # and the same day for all other shipping methods. To use faster production
+          # methods, please reach out to
           # [support@increase.com](mailto:support@increase.com).
           schedule: nil
         )
@@ -382,9 +393,9 @@ module Increase
         end
 
         # When this physical card should be produced by the card printer. The default
-        # timeline is the day after the card printer receives the order, except for
-        # `FEDEX_PRIORITY_OVERNIGHT` cards, which default to `SAME_DAY`. To use faster
-        # production methods, please reach out to
+        # timeline is the day after the card printer receives the order for `usps` cards,
+        # and the same day for all other shipping methods. To use faster production
+        # methods, please reach out to
         # [support@increase.com](mailto:support@increase.com).
         module Schedule
           extend Increase::Internal::Type::Enum
