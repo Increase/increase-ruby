@@ -3434,6 +3434,13 @@ module Increase
                   Increase::DeclinedTransaction::Source::CardDecline::SchemeFee::FeeType::TaggedSymbol
                 )
 
+              # The Business Credit Acceptance Fee is charged to issuers and is based on the monthly sales volume on Business Credit card transactions.
+              VISA_BUSINESS_CREDIT_ACCEPTANCE_FEE =
+                T.let(
+                  :visa_business_credit_acceptance_fee,
+                  Increase::DeclinedTransaction::Source::CardDecline::SchemeFee::FeeType::TaggedSymbol
+                )
+
               # The Purchasing Card Acceptance Fee is charged to issuers and is based on the monthly sales volume on Commercial and Government Debit, Prepaid, Credit, Charge, or Deferred Debit card transactions.
               VISA_PURCHASING_ACCEPTANCE_FEE =
                 T.let(

@@ -1,7 +1,11 @@
 module Increase
   module Models
     type lockbox_address_create_params =
-      { description: String } & Increase::Internal::Type::request_parameters
+      {
+        description: String,
+        state: Increase::Models::LockboxAddressCreateParams::state
+      }
+      & Increase::Internal::Type::request_parameters
 
     class LockboxAddressCreateParams < Increase::Internal::Type::BaseModel
       extend Increase::Internal::Type::RequestParameters::Converter
@@ -11,15 +15,49 @@ module Increase
 
       def description=: (String) -> String
 
+      attr_reader state: Increase::Models::LockboxAddressCreateParams::state?
+
+      def state=: (
+        Increase::Models::LockboxAddressCreateParams::state
+      ) -> Increase::Models::LockboxAddressCreateParams::state
+
       def initialize: (
         ?description: String,
+        ?state: Increase::Models::LockboxAddressCreateParams::state,
         ?request_options: Increase::request_opts
       ) -> void
 
       def to_hash: -> {
         description: String,
+        state: Increase::Models::LockboxAddressCreateParams::state,
         request_options: Increase::RequestOptions
       }
+
+      type state = :TX | :CA | :GA | :FL | :DC | :IN
+
+      module State
+        extend Increase::Internal::Type::Enum
+
+        # Texas
+        TX: :TX
+
+        # California
+        CA: :CA
+
+        # Georgia
+        GA: :GA
+
+        # Florida
+        FL: :FL
+
+        # District of Columbia
+        DC: :DC
+
+        # Indiana
+        IN: :IN
+
+        def self?.values: -> ::Array[Increase::Models::LockboxAddressCreateParams::state]
+      end
     end
   end
 end
