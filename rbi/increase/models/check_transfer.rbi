@@ -128,6 +128,19 @@ module Increase
       end
       attr_writer :physical_check
 
+      # If the check cannot be delivered and is returned to an Increase-managed return
+      # address, this will contain additional details.
+      sig { returns(T.nilable(Increase::CheckTransfer::ReturnedToSender)) }
+      attr_reader :returned_to_sender
+
+      sig do
+        params(
+          returned_to_sender:
+            T.nilable(Increase::CheckTransfer::ReturnedToSender::OrHash)
+        ).void
+      end
+      attr_writer :returned_to_sender
+
       # The routing number printed on the check.
       sig { returns(String) }
       attr_accessor :routing_number
@@ -216,6 +229,8 @@ module Increase
           pending_transaction_id: T.nilable(String),
           physical_check:
             T.nilable(Increase::CheckTransfer::PhysicalCheck::OrHash),
+          returned_to_sender:
+            T.nilable(Increase::CheckTransfer::ReturnedToSender::OrHash),
           routing_number: String,
           source_account_number_id: T.nilable(String),
           status: Increase::CheckTransfer::Status::OrSymbol,
@@ -276,6 +291,9 @@ module Increase
         # Details relating to the physical check that Increase will print and mail. Will
         # be present if and only if `fulfillment_method` is equal to `physical_check`.
         physical_check:,
+        # If the check cannot be delivered and is returned to an Increase-managed return
+        # address, this will contain additional details.
+        returned_to_sender:,
         # The routing number printed on the check.
         routing_number:,
         # The identifier of the Account Number from which to send the transfer and print
@@ -326,6 +344,8 @@ module Increase
             mailing: T.nilable(Increase::CheckTransfer::Mailing),
             pending_transaction_id: T.nilable(String),
             physical_check: T.nilable(Increase::CheckTransfer::PhysicalCheck),
+            returned_to_sender:
+              T.nilable(Increase::CheckTransfer::ReturnedToSender),
             routing_number: String,
             source_account_number_id: T.nilable(String),
             status: Increase::CheckTransfer::Status::TaggedSymbol,
@@ -1377,6 +1397,37 @@ module Increase
             def self.values
             end
           end
+        end
+      end
+
+      class ReturnedToSender < Increase::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              Increase::CheckTransfer::ReturnedToSender,
+              Increase::Internal::AnyHash
+            )
+          end
+
+        # A scan of the returned check and its envelope. Occasionally, this will include
+        # information related to a forwarding address or alternate instructions to process
+        # the payment.
+        sig { returns(String) }
+        attr_accessor :scan_file_id
+
+        # If the check cannot be delivered and is returned to an Increase-managed return
+        # address, this will contain additional details.
+        sig { params(scan_file_id: String).returns(T.attached_class) }
+        def self.new(
+          # A scan of the returned check and its envelope. Occasionally, this will include
+          # information related to a forwarding address or alternate instructions to process
+          # the payment.
+          scan_file_id:
+        )
+        end
+
+        sig { override.returns({ scan_file_id: String }) }
+        def to_hash
         end
       end
 
