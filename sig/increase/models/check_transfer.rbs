@@ -19,6 +19,7 @@ module Increase
         mailing: Increase::CheckTransfer::Mailing?,
         pending_transaction_id: String?,
         physical_check: Increase::CheckTransfer::PhysicalCheck?,
+        returned_to_sender: Increase::CheckTransfer::ReturnedToSender?,
         routing_number: String,
         source_account_number_id: String?,
         status: Increase::Models::CheckTransfer::status,
@@ -64,6 +65,8 @@ module Increase
 
       attr_accessor physical_check: Increase::CheckTransfer::PhysicalCheck?
 
+      attr_accessor returned_to_sender: Increase::CheckTransfer::ReturnedToSender?
+
       attr_accessor routing_number: String
 
       attr_accessor source_account_number_id: String?
@@ -98,6 +101,7 @@ module Increase
         mailing: Increase::CheckTransfer::Mailing?,
         pending_transaction_id: String?,
         physical_check: Increase::CheckTransfer::PhysicalCheck?,
+        returned_to_sender: Increase::CheckTransfer::ReturnedToSender?,
         routing_number: String,
         source_account_number_id: String?,
         status: Increase::Models::CheckTransfer::status,
@@ -126,6 +130,7 @@ module Increase
         mailing: Increase::CheckTransfer::Mailing?,
         pending_transaction_id: String?,
         physical_check: Increase::CheckTransfer::PhysicalCheck?,
+        returned_to_sender: Increase::CheckTransfer::ReturnedToSender?,
         routing_number: String,
         source_account_number_id: String?,
         status: Increase::Models::CheckTransfer::status,
@@ -572,6 +577,16 @@ module Increase
             def self?.values: -> ::Array[Increase::Models::CheckTransfer::PhysicalCheck::TrackingUpdate::category]
           end
         end
+      end
+
+      type returned_to_sender = { scan_file_id: String }
+
+      class ReturnedToSender < Increase::Internal::Type::BaseModel
+        attr_accessor scan_file_id: String
+
+        def initialize: (scan_file_id: String) -> void
+
+        def to_hash: -> { scan_file_id: String }
       end
 
       type status =
