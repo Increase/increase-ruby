@@ -173,16 +173,13 @@ module Increase
           statement_payment_type: Increase::Models::Account::Loan::statement_payment_type
         }
 
-        type statement_payment_type = :balance | :interest_until_maturity
+        type statement_payment_type = :balance
 
         module StatementPaymentType
           extend Increase::Internal::Type::Enum
 
           # The borrower must pay the full balance of the loan at the end of the statement period.
           BALANCE: :balance
-
-          # The borrower must pay the accrued interest at the end of the statement period.
-          INTEREST_UNTIL_MATURITY: :interest_until_maturity
 
           def self?.values: -> ::Array[Increase::Models::Account::Loan::statement_payment_type]
         end
