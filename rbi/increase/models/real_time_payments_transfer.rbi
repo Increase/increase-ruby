@@ -1075,6 +1075,13 @@ module Increase
               Increase::RealTimePaymentsTransfer::Rejection::RejectReasonCode::TaggedSymbol
             )
 
+          # The destination financial institution is currently suspended from Real-Time Payments. Corresponds to the Real-Time Payments reason code "9947".
+          INSTRUCTED_AGENT_SUSPENDED =
+            T.let(
+              :instructed_agent_suspended,
+              Increase::RealTimePaymentsTransfer::Rejection::RejectReasonCode::TaggedSymbol
+            )
+
           # The transfer was rejected due to an internal Increase issue. We have been notified.
           PROCESSING_ERROR =
             T.let(
