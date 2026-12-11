@@ -338,13 +338,6 @@ module Increase
               Increase::Account::Loan::StatementPaymentType::TaggedSymbol
             )
 
-          # The borrower must pay the accrued interest at the end of the statement period.
-          INTEREST_UNTIL_MATURITY =
-            T.let(
-              :interest_until_maturity,
-              Increase::Account::Loan::StatementPaymentType::TaggedSymbol
-            )
-
           sig do
             override.returns(
               T::Array[

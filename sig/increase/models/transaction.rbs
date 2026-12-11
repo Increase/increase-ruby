@@ -127,6 +127,8 @@ module Increase
           inbound_wire_transfer_reversal: Increase::Transaction::Source::InboundWireTransferReversal?,
           interest_payment: Increase::Transaction::Source::InterestPayment?,
           internal_source: Increase::Transaction::Source::InternalSource?,
+          loan_distribution: Increase::Transaction::Source::LoanDistribution?,
+          loan_purchase: Increase::Transaction::Source::LoanPurchase?,
           other: Increase::Transaction::Source::Other?,
           real_time_payments_transfer_acknowledgement: Increase::Transaction::Source::RealTimePaymentsTransferAcknowledgement?,
           sample_funds: Increase::Transaction::Source::SampleFunds?,
@@ -210,6 +212,10 @@ module Increase
 
         attr_accessor internal_source: Increase::Transaction::Source::InternalSource?
 
+        attr_accessor loan_distribution: Increase::Transaction::Source::LoanDistribution?
+
+        attr_accessor loan_purchase: Increase::Transaction::Source::LoanPurchase?
+
         attr_accessor other: Increase::Transaction::Source::Other?
 
         attr_accessor real_time_payments_transfer_acknowledgement: Increase::Transaction::Source::RealTimePaymentsTransferAcknowledgement?
@@ -263,6 +269,8 @@ module Increase
           ?inbound_wire_transfer_reversal: Increase::Transaction::Source::InboundWireTransferReversal?,
           ?interest_payment: Increase::Transaction::Source::InterestPayment?,
           ?internal_source: Increase::Transaction::Source::InternalSource?,
+          ?loan_distribution: Increase::Transaction::Source::LoanDistribution?,
+          ?loan_purchase: Increase::Transaction::Source::LoanPurchase?,
           ?other: Increase::Transaction::Source::Other?,
           ?real_time_payments_transfer_acknowledgement: Increase::Transaction::Source::RealTimePaymentsTransferAcknowledgement?,
           ?sample_funds: Increase::Transaction::Source::SampleFunds?,
@@ -310,6 +318,8 @@ module Increase
           inbound_wire_transfer_reversal: Increase::Transaction::Source::InboundWireTransferReversal?,
           interest_payment: Increase::Transaction::Source::InterestPayment?,
           internal_source: Increase::Transaction::Source::InternalSource?,
+          loan_distribution: Increase::Transaction::Source::LoanDistribution?,
+          loan_purchase: Increase::Transaction::Source::LoanPurchase?,
           other: Increase::Transaction::Source::Other?,
           real_time_payments_transfer_acknowledgement: Increase::Transaction::Source::RealTimePaymentsTransferAcknowledgement?,
           sample_funds: Increase::Transaction::Source::SampleFunds?,
@@ -363,6 +373,8 @@ module Increase
           | :blockchain_offramp_transfer_settlement
           | :uk_faster_payment_system_transfer_acceptance
           | :sepa_instant_transfer_acceptance
+          | :loan_purchase
+          | :loan_distribution
           | :other
 
         module Category
@@ -493,6 +505,12 @@ module Increase
 
           # SEPA Instant Transfer Acceptance: details will be under the `sepa_instant_transfer_acceptance` object.
           SEPA_INSTANT_TRANSFER_ACCEPTANCE: :sepa_instant_transfer_acceptance
+
+          # Loan Purchase Offer Purchase: details will be under the `loan_purchase` object.
+          LOAN_PURCHASE: :loan_purchase
+
+          # Loan Distribution: details will be under the `loan_distribution` object.
+          LOAN_DISTRIBUTION: :loan_distribution
 
           # The Transaction was made for an undocumented or deprecated reason.
           OTHER: :other
@@ -9242,6 +9260,95 @@ module Increase
 
             def self?.values: -> ::Array[Increase::Models::Transaction::Source::InternalSource::reason]
           end
+        end
+
+        type loan_distribution =
+          {
+            id: String,
+            amount: Integer,
+            created_at: Time,
+            destination_account_id: String,
+            loan_account_id: String,
+            transaction_id: String?,
+            type: Increase::Models::Transaction::Source::LoanDistribution::type_
+          }
+
+        class LoanDistribution < Increase::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor amount: Integer
+
+          attr_accessor created_at: Time
+
+          attr_accessor destination_account_id: String
+
+          attr_accessor loan_account_id: String
+
+          attr_accessor transaction_id: String?
+
+          attr_accessor type: Increase::Models::Transaction::Source::LoanDistribution::type_
+
+          def initialize: (
+            id: String,
+            amount: Integer,
+            created_at: Time,
+            destination_account_id: String,
+            loan_account_id: String,
+            transaction_id: String?,
+            type: Increase::Models::Transaction::Source::LoanDistribution::type_
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            amount: Integer,
+            created_at: Time,
+            destination_account_id: String,
+            loan_account_id: String,
+            transaction_id: String?,
+            type: Increase::Models::Transaction::Source::LoanDistribution::type_
+          }
+
+          type type_ = :loan_distribution
+
+          module Type
+            extend Increase::Internal::Type::Enum
+
+            LOAN_DISTRIBUTION: :loan_distribution
+
+            def self?.values: -> ::Array[Increase::Models::Transaction::Source::LoanDistribution::type_]
+          end
+        end
+
+        type loan_purchase =
+          {
+            loan_purchase_offer_id: String,
+            purchased_at: Time,
+            source_account_id: String,
+            transaction_id: String
+          }
+
+        class LoanPurchase < Increase::Internal::Type::BaseModel
+          attr_accessor loan_purchase_offer_id: String
+
+          attr_accessor purchased_at: Time
+
+          attr_accessor source_account_id: String
+
+          attr_accessor transaction_id: String
+
+          def initialize: (
+            loan_purchase_offer_id: String,
+            purchased_at: Time,
+            source_account_id: String,
+            transaction_id: String
+          ) -> void
+
+          def to_hash: -> {
+            loan_purchase_offer_id: String,
+            purchased_at: Time,
+            source_account_id: String,
+            transaction_id: String
+          }
         end
 
         type other = {  }
