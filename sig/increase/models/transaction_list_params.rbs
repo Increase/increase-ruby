@@ -124,6 +124,8 @@ module Increase
           | :blockchain_offramp_transfer_settlement
           | :uk_faster_payment_system_transfer_acceptance
           | :sepa_instant_transfer_acceptance
+          | :loan_purchase
+          | :loan_distribution
           | :other
 
         module In
@@ -254,6 +256,12 @@ module Increase
 
           # SEPA Instant Transfer Acceptance: details will be under the `sepa_instant_transfer_acceptance` object.
           SEPA_INSTANT_TRANSFER_ACCEPTANCE: :sepa_instant_transfer_acceptance
+
+          # Loan Purchase Offer Purchase: details will be under the `loan_purchase` object.
+          LOAN_PURCHASE: :loan_purchase
+
+          # Loan Distribution: details will be under the `loan_distribution` object.
+          LOAN_DISTRIBUTION: :loan_distribution
 
           # The Transaction was made for an undocumented or deprecated reason.
           OTHER: :other

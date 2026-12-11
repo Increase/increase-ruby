@@ -29,6 +29,7 @@ class Increase::Test::Resources::Simulations::CheckTransfersTest < Increase::Tes
         mailing: Increase::CheckTransfer::Mailing | nil,
         pending_transaction_id: String | nil,
         physical_check: Increase::CheckTransfer::PhysicalCheck | nil,
+        returned_to_sender: Increase::CheckTransfer::ReturnedToSender | nil,
         routing_number: String,
         source_account_number_id: String | nil,
         status: Increase::CheckTransfer::Status,

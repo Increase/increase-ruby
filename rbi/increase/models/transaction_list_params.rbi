@@ -464,6 +464,20 @@ module Increase
               Increase::TransactionListParams::Category::In::TaggedSymbol
             )
 
+          # Loan Purchase Offer Purchase: details will be under the `loan_purchase` object.
+          LOAN_PURCHASE =
+            T.let(
+              :loan_purchase,
+              Increase::TransactionListParams::Category::In::TaggedSymbol
+            )
+
+          # Loan Distribution: details will be under the `loan_distribution` object.
+          LOAN_DISTRIBUTION =
+            T.let(
+              :loan_distribution,
+              Increase::TransactionListParams::Category::In::TaggedSymbol
+            )
+
           # The Transaction was made for an undocumented or deprecated reason.
           OTHER =
             T.let(
