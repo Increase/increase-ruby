@@ -33,7 +33,7 @@ module Increase
         request_options: Increase::RequestOptions
       }
 
-      type state = :TX | :CA | :GA | :FL | :DC | :IN
+      type state = :TX | :CA | :GA | :FL | :DC | :IN | :NC
 
       module State
         extend Increase::Internal::Type::Enum
@@ -55,6 +55,9 @@ module Increase
 
         # Indiana
         IN: :IN
+
+        # North Carolina
+        NC: :NC
 
         def self?.values: -> ::Array[Increase::Models::LockboxAddressCreateParams::state]
       end

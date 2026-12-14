@@ -546,6 +546,24 @@ module Increase
         #   @return [Increase::Models::Transaction::Source::InternalSource, nil]
         optional :internal_source, -> { Increase::Transaction::Source::InternalSource }, nil?: true
 
+        # @!attribute loan_distribution
+        #   A Loan Distribution object. This field will be present in the JSON response if
+        #   and only if `category` is equal to `loan_distribution`. A Loan Distribution
+        #   returns collected funds on purchased receivables to the owner of those
+        #   receivables.
+        #
+        #   @return [Increase::Models::Transaction::Source::LoanDistribution, nil]
+        optional :loan_distribution, -> { Increase::Transaction::Source::LoanDistribution }, nil?: true
+
+        # @!attribute loan_purchase
+        #   A Loan Purchase Offer Purchase object. This field will be present in the JSON
+        #   response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
+        #   Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
+        #   moves the funds out of the source Account.
+        #
+        #   @return [Increase::Models::Transaction::Source::LoanPurchase, nil]
+        optional :loan_purchase, -> { Increase::Transaction::Source::LoanPurchase }, nil?: true
+
         # @!attribute other
         #   If the category of this Transaction source is equal to `other`, this field will
         #   contain an empty object, otherwise it will contain null.
@@ -627,7 +645,7 @@ module Increase
                  },
                  nil?: true
 
-        # @!method initialize(category:, account_revenue_payment: nil, account_transfer_intention: nil, ach_transfer_intention: nil, ach_transfer_rejection: nil, ach_transfer_return: nil, blockchain_offramp_transfer_settlement: nil, blockchain_onramp_transfer_intention: nil, card_dispute_acceptance: nil, card_dispute_financial: nil, card_dispute_loss: nil, card_dispute_provisional_credit: nil, card_financial: nil, card_push_transfer_acceptance: nil, card_refund: nil, card_revenue_payment: nil, card_settlement: nil, cashback_payment: nil, check_deposit_acceptance: nil, check_deposit_return: nil, check_transfer_deposit: nil, fednow_transfer_acknowledgement: nil, fednow_transfer_return: nil, fee_payment: nil, inbound_ach_transfer: nil, inbound_ach_transfer_return_intention: nil, inbound_check_adjustment: nil, inbound_check_deposit_return_intention: nil, inbound_fednow_transfer_confirmation: nil, inbound_fednow_transfer_return_acknowledgement: nil, inbound_real_time_payments_transfer_confirmation: nil, inbound_wire_reversal: nil, inbound_wire_transfer: nil, inbound_wire_transfer_reversal: nil, interest_payment: nil, internal_source: nil, other: nil, real_time_payments_transfer_acknowledgement: nil, sample_funds: nil, sepa_instant_transfer_acceptance: nil, swift_transfer_intention: nil, swift_transfer_return: nil, uk_faster_payment_system_transfer_acceptance: nil, wire_transfer_intention: nil)
+        # @!method initialize(category:, account_revenue_payment: nil, account_transfer_intention: nil, ach_transfer_intention: nil, ach_transfer_rejection: nil, ach_transfer_return: nil, blockchain_offramp_transfer_settlement: nil, blockchain_onramp_transfer_intention: nil, card_dispute_acceptance: nil, card_dispute_financial: nil, card_dispute_loss: nil, card_dispute_provisional_credit: nil, card_financial: nil, card_push_transfer_acceptance: nil, card_refund: nil, card_revenue_payment: nil, card_settlement: nil, cashback_payment: nil, check_deposit_acceptance: nil, check_deposit_return: nil, check_transfer_deposit: nil, fednow_transfer_acknowledgement: nil, fednow_transfer_return: nil, fee_payment: nil, inbound_ach_transfer: nil, inbound_ach_transfer_return_intention: nil, inbound_check_adjustment: nil, inbound_check_deposit_return_intention: nil, inbound_fednow_transfer_confirmation: nil, inbound_fednow_transfer_return_acknowledgement: nil, inbound_real_time_payments_transfer_confirmation: nil, inbound_wire_reversal: nil, inbound_wire_transfer: nil, inbound_wire_transfer_reversal: nil, interest_payment: nil, internal_source: nil, loan_distribution: nil, loan_purchase: nil, other: nil, real_time_payments_transfer_acknowledgement: nil, sample_funds: nil, sepa_instant_transfer_acceptance: nil, swift_transfer_intention: nil, swift_transfer_return: nil, uk_faster_payment_system_transfer_acceptance: nil, wire_transfer_intention: nil)
         #   This is an object giving more details on the network-level event that caused the
         #   Transaction. Note that for backwards compatibility reasons, additional
         #   undocumented keys may appear in this object. These should be treated as
@@ -860,6 +878,18 @@ module Increase
         #     and only if `category` is equal to `internal_source`. A transaction between the
         #     user and Increase. See the `reason` attribute for more information.
         #
+        #   @param loan_distribution [Increase::Models::Transaction::Source::LoanDistribution, nil]
+        #     A Loan Distribution object. This field will be present in the JSON response if
+        #     and only if `category` is equal to `loan_distribution`. A Loan Distribution
+        #     returns collected funds on purchased receivables to the owner of those
+        #     receivables.
+        #
+        #   @param loan_purchase [Increase::Models::Transaction::Source::LoanPurchase, nil]
+        #     A Loan Purchase Offer Purchase object. This field will be present in the JSON
+        #     response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
+        #     Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
+        #     moves the funds out of the source Account.
+        #
         #   @param other [Increase::Models::Transaction::Source::Other, nil]
         #     If the category of this Transaction source is equal to `other`, this field will
         #     contain an empty object, otherwise it will contain null.
@@ -1037,6 +1067,12 @@ module Increase
 
           # SEPA Instant Transfer Acceptance: details will be under the `sepa_instant_transfer_acceptance` object.
           SEPA_INSTANT_TRANSFER_ACCEPTANCE = :sepa_instant_transfer_acceptance
+
+          # Loan Purchase Offer Purchase: details will be under the `loan_purchase` object.
+          LOAN_PURCHASE = :loan_purchase
+
+          # Loan Distribution: details will be under the `loan_distribution` object.
+          LOAN_DISTRIBUTION = :loan_distribution
 
           # The Transaction was made for an undocumented or deprecated reason.
           OTHER = :other
@@ -11231,6 +11267,137 @@ module Increase
             # @!method self.values
             #   @return [Array<Symbol>]
           end
+        end
+
+        # @see Increase::Models::Transaction::Source#loan_distribution
+        class LoanDistribution < Increase::Internal::Type::BaseModel
+          # @!attribute id
+          #   The Loan Distribution identifier.
+          #
+          #   @return [String]
+          required :id, String
+
+          # @!attribute amount
+          #   The amount of the distribution in the minor unit of the currency. For dollars,
+          #   this is cents.
+          #
+          #   @return [Integer]
+          required :amount, Integer
+
+          # @!attribute created_at
+          #   The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+          #   the Loan Distribution was created.
+          #
+          #   @return [Time]
+          required :created_at, Time
+
+          # @!attribute destination_account_id
+          #   The identifier of the Account the funds were distributed to.
+          #
+          #   @return [String]
+          required :destination_account_id, String
+
+          # @!attribute loan_account_id
+          #   The identifier of the loan Account the distribution relates to.
+          #
+          #   @return [String]
+          required :loan_account_id, String
+
+          # @!attribute transaction_id
+          #   The identifier of the Transaction created on the destination Account.
+          #
+          #   @return [String, nil]
+          required :transaction_id, String, nil?: true
+
+          # @!attribute type
+          #   A constant representing the object's type. For this resource it will always be
+          #   `loan_distribution`.
+          #
+          #   @return [Symbol, Increase::Models::Transaction::Source::LoanDistribution::Type]
+          required :type, enum: -> { Increase::Transaction::Source::LoanDistribution::Type }
+
+          # @!method initialize(id:, amount:, created_at:, destination_account_id:, loan_account_id:, transaction_id:, type:)
+          #   A Loan Distribution object. This field will be present in the JSON response if
+          #   and only if `category` is equal to `loan_distribution`. A Loan Distribution
+          #   returns collected funds on purchased receivables to the owner of those
+          #   receivables.
+          #
+          #   @param id [String] The Loan Distribution identifier.
+          #
+          #   @param amount [Integer]
+          #     The amount of the distribution in the minor unit of the currency. For dollars,
+          #     this is cents.
+          #
+          #   @param created_at [Time]
+          #     The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+          #     the Loan Distribution was created.
+          #
+          #   @param destination_account_id [String] The identifier of the Account the funds were distributed to.
+          #
+          #   @param loan_account_id [String] The identifier of the loan Account the distribution relates to.
+          #
+          #   @param transaction_id [String, nil] The identifier of the Transaction created on the destination Account.
+          #
+          #   @param type [Symbol, Increase::Models::Transaction::Source::LoanDistribution::Type]
+          #     A constant representing the object's type. For this resource it will always be
+          #     `loan_distribution`.
+
+          # A constant representing the object's type. For this resource it will always be
+          # `loan_distribution`.
+          #
+          # @see Increase::Models::Transaction::Source::LoanDistribution#type
+          module Type
+            extend Increase::Internal::Type::Enum
+
+            LOAN_DISTRIBUTION = :loan_distribution
+
+            # @!method self.values
+            #   @return [Array<Symbol>]
+          end
+        end
+
+        # @see Increase::Models::Transaction::Source#loan_purchase
+        class LoanPurchase < Increase::Internal::Type::BaseModel
+          # @!attribute loan_purchase_offer_id
+          #   The identifier of the Loan Purchase Offer that was purchased.
+          #
+          #   @return [String]
+          required :loan_purchase_offer_id, String
+
+          # @!attribute purchased_at
+          #   The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+          #   the Loan Purchase Offer was purchased.
+          #
+          #   @return [Time]
+          required :purchased_at, Time
+
+          # @!attribute source_account_id
+          #   The identifier of the Account that funded the purchase.
+          #
+          #   @return [String]
+          required :source_account_id, String
+
+          # @!attribute transaction_id
+          #   The identifier of the Transaction created on the source Account.
+          #
+          #   @return [String]
+          required :transaction_id, String
+
+          # @!method initialize(loan_purchase_offer_id:, purchased_at:, source_account_id:, transaction_id:)
+          #   A Loan Purchase Offer Purchase object. This field will be present in the JSON
+          #   response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
+          #   Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
+          #   moves the funds out of the source Account.
+          #
+          #   @param loan_purchase_offer_id [String] The identifier of the Loan Purchase Offer that was purchased.
+          #
+          #   @param purchased_at [Time]
+          #     The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+          #     the Loan Purchase Offer was purchased.
+          #
+          #   @param source_account_id [String] The identifier of the Account that funded the purchase.
+          #
+          #   @param transaction_id [String] The identifier of the Transaction created on the source Account.
         end
 
         # @see Increase::Models::Transaction::Source#other
