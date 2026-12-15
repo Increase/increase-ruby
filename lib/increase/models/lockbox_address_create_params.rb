@@ -58,6 +58,9 @@ module Increase
         # Indiana
         IN = :IN
 
+        # North Carolina
+        NC = :NC
+
         # @!method self.values
         #   @return [Array<Symbol>]
       end

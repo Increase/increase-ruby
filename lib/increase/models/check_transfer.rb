@@ -120,6 +120,13 @@ module Increase
       #   @return [Increase::Models::CheckTransfer::PhysicalCheck, nil]
       required :physical_check, -> { Increase::CheckTransfer::PhysicalCheck }, nil?: true
 
+      # @!attribute returned_to_sender
+      #   If the check cannot be delivered and is returned to an Increase-managed return
+      #   address, this will contain additional details.
+      #
+      #   @return [Increase::Models::CheckTransfer::ReturnedToSender, nil]
+      required :returned_to_sender, -> { Increase::CheckTransfer::ReturnedToSender }, nil?: true
+
       # @!attribute routing_number
       #   The routing number printed on the check.
       #
@@ -177,7 +184,7 @@ module Increase
       #   @return [Date, nil]
       required :valid_until_date, Date, nil?: true
 
-      # @!method initialize(id:, account_id:, account_number:, amount:, approval:, approved_inbound_check_deposit_id:, balance_check:, cancellation:, check_number:, created_at:, created_by:, currency:, fulfillment_method:, idempotency_key:, mailing:, pending_transaction_id:, physical_check:, routing_number:, source_account_number_id:, status:, stop_payment_request:, submission:, third_party:, type:, valid_until_date:)
+      # @!method initialize(id:, account_id:, account_number:, amount:, approval:, approved_inbound_check_deposit_id:, balance_check:, cancellation:, check_number:, created_at:, created_by:, currency:, fulfillment_method:, idempotency_key:, mailing:, pending_transaction_id:, physical_check:, returned_to_sender:, routing_number:, source_account_number_id:, status:, stop_payment_request:, submission:, third_party:, type:, valid_until_date:)
       #   Check Transfers move funds from your Increase account by mailing a physical
       #   check.
       #
@@ -240,6 +247,10 @@ module Increase
       #   @param physical_check [Increase::Models::CheckTransfer::PhysicalCheck, nil]
       #     Details relating to the physical check that Increase will print and mail. Will
       #     be present if and only if `fulfillment_method` is equal to `physical_check`.
+      #
+      #   @param returned_to_sender [Increase::Models::CheckTransfer::ReturnedToSender, nil]
+      #     If the check cannot be delivered and is returned to an Increase-managed return
+      #     address, this will contain additional details.
       #
       #   @param routing_number [String] The routing number printed on the check.
       #
@@ -889,6 +900,26 @@ module Increase
             #   @return [Array<Symbol>]
           end
         end
+      end
+
+      # @see Increase::Models::CheckTransfer#returned_to_sender
+      class ReturnedToSender < Increase::Internal::Type::BaseModel
+        # @!attribute scan_file_id
+        #   A scan of the returned check and its envelope. Occasionally, this will include
+        #   information related to a forwarding address or alternate instructions to process
+        #   the payment.
+        #
+        #   @return [String]
+        required :scan_file_id, String
+
+        # @!method initialize(scan_file_id:)
+        #   If the check cannot be delivered and is returned to an Increase-managed return
+        #   address, this will contain additional details.
+        #
+        #   @param scan_file_id [String]
+        #     A scan of the returned check and its envelope. Occasionally, this will include
+        #     information related to a forwarding address or alternate instructions to process
+        #     the payment.
       end
 
       # The lifecycle status of the transfer.

@@ -913,6 +913,38 @@ module Increase
         end
         attr_writer :internal_source
 
+        # A Loan Distribution object. This field will be present in the JSON response if
+        # and only if `category` is equal to `loan_distribution`. A Loan Distribution
+        # returns collected funds on purchased receivables to the owner of those
+        # receivables.
+        sig do
+          returns(T.nilable(Increase::Transaction::Source::LoanDistribution))
+        end
+        attr_reader :loan_distribution
+
+        sig do
+          params(
+            loan_distribution:
+              T.nilable(Increase::Transaction::Source::LoanDistribution::OrHash)
+          ).void
+        end
+        attr_writer :loan_distribution
+
+        # A Loan Purchase Offer Purchase object. This field will be present in the JSON
+        # response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
+        # Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
+        # moves the funds out of the source Account.
+        sig { returns(T.nilable(Increase::Transaction::Source::LoanPurchase)) }
+        attr_reader :loan_purchase
+
+        sig do
+          params(
+            loan_purchase:
+              T.nilable(Increase::Transaction::Source::LoanPurchase::OrHash)
+          ).void
+        end
+        attr_writer :loan_purchase
+
         # If the category of this Transaction source is equal to `other`, this field will
         # contain an empty object, otherwise it will contain null.
         sig { returns(T.nilable(Increase::Transaction::Source::Other)) }
@@ -1200,6 +1232,12 @@ module Increase
               T.nilable(Increase::Transaction::Source::InterestPayment::OrHash),
             internal_source:
               T.nilable(Increase::Transaction::Source::InternalSource::OrHash),
+            loan_distribution:
+              T.nilable(
+                Increase::Transaction::Source::LoanDistribution::OrHash
+              ),
+            loan_purchase:
+              T.nilable(Increase::Transaction::Source::LoanPurchase::OrHash),
             other: T.nilable(Increase::Transaction::Source::Other::OrHash),
             real_time_payments_transfer_acknowledgement:
               T.nilable(
@@ -1421,6 +1459,16 @@ module Increase
           # and only if `category` is equal to `internal_source`. A transaction between the
           # user and Increase. See the `reason` attribute for more information.
           internal_source: nil,
+          # A Loan Distribution object. This field will be present in the JSON response if
+          # and only if `category` is equal to `loan_distribution`. A Loan Distribution
+          # returns collected funds on purchased receivables to the owner of those
+          # receivables.
+          loan_distribution: nil,
+          # A Loan Purchase Offer Purchase object. This field will be present in the JSON
+          # response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
+          # Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
+          # moves the funds out of the source Account.
+          loan_purchase: nil,
           # If the category of this Transaction source is equal to `other`, this field will
           # contain an empty object, otherwise it will contain null.
           other: nil,
@@ -1561,6 +1609,10 @@ module Increase
                 T.nilable(Increase::Transaction::Source::InterestPayment),
               internal_source:
                 T.nilable(Increase::Transaction::Source::InternalSource),
+              loan_distribution:
+                T.nilable(Increase::Transaction::Source::LoanDistribution),
+              loan_purchase:
+                T.nilable(Increase::Transaction::Source::LoanPurchase),
               other: T.nilable(Increase::Transaction::Source::Other),
               real_time_payments_transfer_acknowledgement:
                 T.nilable(
@@ -1895,6 +1947,20 @@ module Increase
               Increase::Transaction::Source::Category::TaggedSymbol
             )
 
+          # Loan Purchase Offer Purchase: details will be under the `loan_purchase` object.
+          LOAN_PURCHASE =
+            T.let(
+              :loan_purchase,
+              Increase::Transaction::Source::Category::TaggedSymbol
+            )
+
+          # Loan Distribution: details will be under the `loan_distribution` object.
+          LOAN_DISTRIBUTION =
+            T.let(
+              :loan_distribution,
+              Increase::Transaction::Source::Category::TaggedSymbol
+            )
+
           # The Transaction was made for an undocumented or deprecated reason.
           OTHER =
             T.let(:other, Increase::Transaction::Source::Category::TaggedSymbol)
@@ -1921,11 +1987,15 @@ module Increase
           sig { returns(String) }
           attr_accessor :accrued_on_account_id
 
-          # The end of the period for which this transaction paid account revenue.
+          # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the end of the
+          # period this payment covers. This is the last second of the month, 23:59:59 UTC,
+          # and the period includes it.
           sig { returns(Time) }
           attr_accessor :period_end
 
-          # The start of the period for which this transaction paid account revenue.
+          # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the start of the
+          # period this payment covers. Periods are calendar months in UTC, so this is
+          # midnight UTC on the first of the month.
           sig { returns(Time) }
           attr_accessor :period_start
 
@@ -1943,9 +2013,13 @@ module Increase
           def self.new(
             # The account on which the account revenue was accrued.
             accrued_on_account_id:,
-            # The end of the period for which this transaction paid account revenue.
+            # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the end of the
+            # period this payment covers. This is the last second of the month, 23:59:59 UTC,
+            # and the period includes it.
             period_end:,
-            # The start of the period for which this transaction paid account revenue.
+            # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the start of the
+            # period this payment covers. Periods are calendar months in UTC, so this is
+            # midnight UTC on the first of the month.
             period_start:
           )
           end
@@ -12180,11 +12254,15 @@ module Increase
           end
           attr_accessor :currency
 
-          # The end of the period for which this transaction paid interest.
+          # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the end of the
+          # period this payment covers. The period runs up to, but not including, this time,
+          # which is midnight UTC on the first of the following month.
           sig { returns(Time) }
           attr_accessor :period_end
 
-          # The start of the period for which this transaction paid interest.
+          # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the start of the
+          # period this payment covers. Periods are calendar months in UTC, so this is
+          # midnight UTC on the first of the month.
           sig { returns(Time) }
           attr_accessor :period_start
 
@@ -12212,9 +12290,13 @@ module Increase
             # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the transaction
             # currency.
             currency:,
-            # The end of the period for which this transaction paid interest.
+            # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the end of the
+            # period this payment covers. The period runs up to, but not including, this time,
+            # which is midnight UTC on the first of the following month.
             period_end:,
-            # The start of the period for which this transaction paid interest.
+            # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the start of the
+            # period this payment covers. Periods are calendar months in UTC, so this is
+            # midnight UTC on the first of the month.
             period_start:,
             # The account the card belonged to.
             transacted_on_account_id:
@@ -18195,11 +18277,15 @@ module Increase
           end
           attr_accessor :currency
 
-          # The end of the period for which this transaction paid cashback.
+          # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the end of the
+          # period this payment covers. This is the last second of the month, 23:59:59 UTC,
+          # and the period includes it.
           sig { returns(Time) }
           attr_accessor :period_end
 
-          # The start of the period for which this transaction paid cashback.
+          # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the start of the
+          # period this payment covers. Periods are calendar months in UTC, so this is
+          # midnight UTC on the first of the month.
           sig { returns(Time) }
           attr_accessor :period_start
 
@@ -18226,9 +18312,13 @@ module Increase
             # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the transaction
             # currency.
             currency:,
-            # The end of the period for which this transaction paid cashback.
+            # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the end of the
+            # period this payment covers. This is the last second of the month, 23:59:59 UTC,
+            # and the period includes it.
             period_end:,
-            # The start of the period for which this transaction paid cashback.
+            # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the start of the
+            # period this payment covers. Periods are calendar months in UTC, so this is
+            # midnight UTC on the first of the month.
             period_start:
           )
           end
@@ -20494,11 +20584,15 @@ module Increase
           end
           attr_accessor :currency
 
-          # The end of the period for which this transaction paid interest.
+          # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the end of the
+          # period this payment covers. This is the last second of the month, 23:59:59 UTC,
+          # and the period includes it.
           sig { returns(Time) }
           attr_accessor :period_end
 
-          # The start of the period for which this transaction paid interest.
+          # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the start of the
+          # period this payment covers. Periods are calendar months in UTC, so this is
+          # midnight UTC on the first of the month.
           sig { returns(Time) }
           attr_accessor :period_start
 
@@ -20525,9 +20619,13 @@ module Increase
             # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the transaction
             # currency.
             currency:,
-            # The end of the period for which this transaction paid interest.
+            # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the end of the
+            # period this payment covers. This is the last second of the month, 23:59:59 UTC,
+            # and the period includes it.
             period_end:,
-            # The start of the period for which this transaction paid interest.
+            # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the start of the
+            # period this payment covers. Periods are calendar months in UTC, so this is
+            # midnight UTC on the first of the month.
             period_start:
           )
           end
@@ -20832,6 +20930,201 @@ module Increase
             end
             def self.values
             end
+          end
+        end
+
+        class LoanDistribution < Increase::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Increase::Transaction::Source::LoanDistribution,
+                Increase::Internal::AnyHash
+              )
+            end
+
+          # The Loan Distribution identifier.
+          sig { returns(String) }
+          attr_accessor :id
+
+          # The amount of the distribution in the minor unit of the currency. For dollars,
+          # this is cents.
+          sig { returns(Integer) }
+          attr_accessor :amount
+
+          # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+          # the Loan Distribution was created.
+          sig { returns(Time) }
+          attr_accessor :created_at
+
+          # The identifier of the Account the funds were distributed to.
+          sig { returns(String) }
+          attr_accessor :destination_account_id
+
+          # The identifier of the loan Account the distribution relates to.
+          sig { returns(String) }
+          attr_accessor :loan_account_id
+
+          # The identifier of the Transaction created on the destination Account.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :transaction_id
+
+          # A constant representing the object's type. For this resource it will always be
+          # `loan_distribution`.
+          sig do
+            returns(
+              Increase::Transaction::Source::LoanDistribution::Type::TaggedSymbol
+            )
+          end
+          attr_accessor :type
+
+          # A Loan Distribution object. This field will be present in the JSON response if
+          # and only if `category` is equal to `loan_distribution`. A Loan Distribution
+          # returns collected funds on purchased receivables to the owner of those
+          # receivables.
+          sig do
+            params(
+              id: String,
+              amount: Integer,
+              created_at: Time,
+              destination_account_id: String,
+              loan_account_id: String,
+              transaction_id: T.nilable(String),
+              type:
+                Increase::Transaction::Source::LoanDistribution::Type::OrSymbol
+            ).returns(T.attached_class)
+          end
+          def self.new(
+            # The Loan Distribution identifier.
+            id:,
+            # The amount of the distribution in the minor unit of the currency. For dollars,
+            # this is cents.
+            amount:,
+            # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+            # the Loan Distribution was created.
+            created_at:,
+            # The identifier of the Account the funds were distributed to.
+            destination_account_id:,
+            # The identifier of the loan Account the distribution relates to.
+            loan_account_id:,
+            # The identifier of the Transaction created on the destination Account.
+            transaction_id:,
+            # A constant representing the object's type. For this resource it will always be
+            # `loan_distribution`.
+            type:
+          )
+          end
+
+          sig do
+            override.returns(
+              {
+                id: String,
+                amount: Integer,
+                created_at: Time,
+                destination_account_id: String,
+                loan_account_id: String,
+                transaction_id: T.nilable(String),
+                type:
+                  Increase::Transaction::Source::LoanDistribution::Type::TaggedSymbol
+              }
+            )
+          end
+          def to_hash
+          end
+
+          # A constant representing the object's type. For this resource it will always be
+          # `loan_distribution`.
+          module Type
+            extend Increase::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  Increase::Transaction::Source::LoanDistribution::Type
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            LOAN_DISTRIBUTION =
+              T.let(
+                :loan_distribution,
+                Increase::Transaction::Source::LoanDistribution::Type::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  Increase::Transaction::Source::LoanDistribution::Type::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
+          end
+        end
+
+        class LoanPurchase < Increase::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Increase::Transaction::Source::LoanPurchase,
+                Increase::Internal::AnyHash
+              )
+            end
+
+          # The identifier of the Loan Purchase Offer that was purchased.
+          sig { returns(String) }
+          attr_accessor :loan_purchase_offer_id
+
+          # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+          # the Loan Purchase Offer was purchased.
+          sig { returns(Time) }
+          attr_accessor :purchased_at
+
+          # The identifier of the Account that funded the purchase.
+          sig { returns(String) }
+          attr_accessor :source_account_id
+
+          # The identifier of the Transaction created on the source Account.
+          sig { returns(String) }
+          attr_accessor :transaction_id
+
+          # A Loan Purchase Offer Purchase object. This field will be present in the JSON
+          # response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
+          # Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
+          # moves the funds out of the source Account.
+          sig do
+            params(
+              loan_purchase_offer_id: String,
+              purchased_at: Time,
+              source_account_id: String,
+              transaction_id: String
+            ).returns(T.attached_class)
+          end
+          def self.new(
+            # The identifier of the Loan Purchase Offer that was purchased.
+            loan_purchase_offer_id:,
+            # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+            # the Loan Purchase Offer was purchased.
+            purchased_at:,
+            # The identifier of the Account that funded the purchase.
+            source_account_id:,
+            # The identifier of the Transaction created on the source Account.
+            transaction_id:
+          )
+          end
+
+          sig do
+            override.returns(
+              {
+                loan_purchase_offer_id: String,
+                purchased_at: Time,
+                source_account_id: String,
+                transaction_id: String
+              }
+            )
+          end
+          def to_hash
           end
         end
 

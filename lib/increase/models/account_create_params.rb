@@ -138,9 +138,6 @@ module Increase
           # The borrower must pay the full balance of the loan at the end of the statement period.
           BALANCE = :balance
 
-          # The borrower must pay the accrued interest at the end of the statement period.
-          INTEREST_UNTIL_MATURITY = :interest_until_maturity
-
           # @!method self.values
           #   @return [Array<Symbol>]
         end
