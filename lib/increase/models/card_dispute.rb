@@ -4025,6 +4025,16 @@ module Increase
               required :merchant_resolution_attempted,
                        enum: -> { Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::MerchantResolutionAttempted }
 
+              # @!attribute never_delivered
+              #   Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
+              #
+              #   @return [Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered, nil]
+              required :never_delivered,
+                       -> {
+                         Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered
+                       },
+                       nil?: true
+
               # @!attribute no_cancellation
               #   No cancellation. Present if and only if `cancellation_outcome` is
               #   `no_cancellation`.
@@ -4042,7 +4052,7 @@ module Increase
               #   @return [String]
               required :purchase_info_and_explanation, String
 
-              # @!method initialize(cancellation_outcome:, cardholder_cancellation_prior_to_expected_receipt:, delayed:, delivered_to_wrong_location:, delivery_issue:, last_expected_receipt_at:, merchant_cancellation:, merchant_resolution_attempted:, no_cancellation:, purchase_info_and_explanation:)
+              # @!method initialize(cancellation_outcome:, cardholder_cancellation_prior_to_expected_receipt:, delayed:, delivered_to_wrong_location:, delivery_issue:, last_expected_receipt_at:, merchant_cancellation:, merchant_resolution_attempted:, never_delivered:, no_cancellation:, purchase_info_and_explanation:)
               #   Merchandise not received. Present if and only if `category` is
               #   `consumer_merchandise_not_received`.
               #
@@ -4071,6 +4081,9 @@ module Increase
               #
               #   @param merchant_resolution_attempted [Symbol, Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::MerchantResolutionAttempted]
               #     Merchant resolution attempted.
+              #
+              #   @param never_delivered [Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered, nil]
+              #     Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
               #
               #   @param no_cancellation [Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NoCancellation, nil]
               #     No cancellation. Present if and only if `cancellation_outcome` is
@@ -4265,11 +4278,14 @@ module Increase
               module DeliveryIssue
                 extend Increase::Internal::Type::Enum
 
-                # Delayed.
+                # The merchandise was delivered, but after the last expected receipt date.
                 DELAYED = :delayed
 
-                # Delivered to wrong location.
+                # The merchandise was delivered to a location other than the one agreed with the merchant.
                 DELIVERED_TO_WRONG_LOCATION = :delivered_to_wrong_location
+
+                # The merchandise was not delivered by the last expected receipt date.
+                NEVER_DELIVERED = :never_delivered
 
                 # @!method self.values
                 #   @return [Array<Symbol>]
@@ -4304,6 +4320,12 @@ module Increase
 
                 # @!method self.values
                 #   @return [Array<Symbol>]
+              end
+
+              # @see Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived#never_delivered
+              class NeverDelivered < Increase::Internal::Type::BaseModel
+                # @!method initialize
+                #   Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
               end
 
               # @see Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived#no_cancellation

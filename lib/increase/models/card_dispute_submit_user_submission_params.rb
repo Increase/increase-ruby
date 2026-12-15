@@ -2070,6 +2070,13 @@ module Increase
             optional :merchant_cancellation,
                      -> { Increase::CardDisputeSubmitUserSubmissionParams::Visa::Chargeback::ConsumerMerchandiseNotReceived::MerchantCancellation }
 
+            # @!attribute never_delivered
+            #   Never delivered. Required if and only if `delivery_issue` is `never_delivered`.
+            #
+            #   @return [Increase::Models::CardDisputeSubmitUserSubmissionParams::Visa::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered, nil]
+            optional :never_delivered,
+                     -> { Increase::CardDisputeSubmitUserSubmissionParams::Visa::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered }
+
             # @!attribute no_cancellation
             #   No cancellation. Required if and only if `cancellation_outcome` is
             #   `no_cancellation`.
@@ -2078,7 +2085,7 @@ module Increase
             optional :no_cancellation,
                      -> { Increase::CardDisputeSubmitUserSubmissionParams::Visa::Chargeback::ConsumerMerchandiseNotReceived::NoCancellation }
 
-            # @!method initialize(cancellation_outcome:, delivery_issue:, last_expected_receipt_at:, merchant_resolution_attempted:, purchase_info_and_explanation:, cardholder_cancellation_prior_to_expected_receipt: nil, delayed: nil, delivered_to_wrong_location: nil, merchant_cancellation: nil, no_cancellation: nil)
+            # @!method initialize(cancellation_outcome:, delivery_issue:, last_expected_receipt_at:, merchant_resolution_attempted:, purchase_info_and_explanation:, cardholder_cancellation_prior_to_expected_receipt: nil, delayed: nil, delivered_to_wrong_location: nil, merchant_cancellation: nil, never_delivered: nil, no_cancellation: nil)
             #   Merchandise not received. Required if and only if `category` is
             #   `consumer_merchandise_not_received`.
             #
@@ -2110,6 +2117,9 @@ module Increase
             #     Merchant cancellation. Required if and only if `cancellation_outcome` is
             #     `merchant_cancellation`.
             #
+            #   @param never_delivered [Increase::Models::CardDisputeSubmitUserSubmissionParams::Visa::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered]
+            #     Never delivered. Required if and only if `delivery_issue` is `never_delivered`.
+            #
             #   @param no_cancellation [Increase::Models::CardDisputeSubmitUserSubmissionParams::Visa::Chargeback::ConsumerMerchandiseNotReceived::NoCancellation]
             #     No cancellation. Required if and only if `cancellation_outcome` is
             #     `no_cancellation`.
@@ -2139,11 +2149,14 @@ module Increase
             module DeliveryIssue
               extend Increase::Internal::Type::Enum
 
-              # Delayed.
+              # The merchandise was delivered, but after the last expected receipt date.
               DELAYED = :delayed
 
-              # Delivered to wrong location.
+              # The merchandise was delivered to a location other than the one agreed with the merchant.
               DELIVERED_TO_WRONG_LOCATION = :delivered_to_wrong_location
+
+              # The merchandise was not delivered by the last expected receipt date.
+              NEVER_DELIVERED = :never_delivered
 
               # @!method self.values
               #   @return [Array<Symbol>]
@@ -2334,6 +2347,12 @@ module Increase
               #   `merchant_cancellation`.
               #
               #   @param canceled_at [Date] Canceled at.
+            end
+
+            # @see Increase::Models::CardDisputeSubmitUserSubmissionParams::Visa::Chargeback::ConsumerMerchandiseNotReceived#never_delivered
+            class NeverDelivered < Increase::Internal::Type::BaseModel
+              # @!method initialize
+              #   Never delivered. Required if and only if `delivery_issue` is `never_delivered`.
             end
 
             # @see Increase::Models::CardDisputeSubmitUserSubmissionParams::Visa::Chargeback::ConsumerMerchandiseNotReceived#no_cancellation
