@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.372.0](https://github.com/Increase/increase-ruby/compare/v1.371.0...v1.372.0) (2026-12-15)
+
+
+### Features
+
+* **api:** api update ([#774](https://github.com/Increase/increase-ruby/issues/774)) ([21fde8c](https://github.com/Increase/increase-ruby/commit/21fde8c82c0bc2e031cbf0b36da09586c9f96e60))
+
 ## [1.371.0](https://github.com/Increase/increase-ruby/compare/v1.370.0...v1.371.0) (2026-12-08)
 
 
