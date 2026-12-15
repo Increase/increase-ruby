@@ -107,6 +107,10 @@ module Increase
         IN =
           T.let(:IN, Increase::LockboxAddressCreateParams::State::TaggedSymbol)
 
+        # North Carolina
+        NC =
+          T.let(:NC, Increase::LockboxAddressCreateParams::State::TaggedSymbol)
+
         sig do
           override.returns(
             T::Array[Increase::LockboxAddressCreateParams::State::TaggedSymbol]
