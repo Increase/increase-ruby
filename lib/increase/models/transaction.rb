@@ -555,6 +555,24 @@ module Increase
         #   @return [Increase::Models::Transaction::Source::LoanDistribution, nil]
         optional :loan_distribution, -> { Increase::Transaction::Source::LoanDistribution }, nil?: true
 
+        # @!attribute loan_draw
+        #   A Loan Draw Account Settlement object. This field will be present in the JSON
+        #   response if and only if `category` is equal to `loan_draw`. A Loan Draw Account
+        #   Settlement is created when a Loan Draw deposits funds into an Account.
+        #
+        #   @return [Hash{Symbol=>Object}, nil]
+        optional :loan_draw, Increase::Internal::Type::HashOf[Increase::Internal::Type::Unknown], nil?: true
+
+        # @!attribute loan_payment
+        #   A Loan Payment Account Settlement object. This field will be present in the JSON
+        #   response if and only if `category` is equal to `loan_payment`. A Loan Payment
+        #   Account Settlement is created when a Loan Payment moves funds out of an Account.
+        #
+        #   @return [Hash{Symbol=>Object}, nil]
+        optional :loan_payment,
+                 Increase::Internal::Type::HashOf[Increase::Internal::Type::Unknown],
+                 nil?: true
+
         # @!attribute loan_purchase
         #   A Loan Purchase Offer Purchase object. This field will be present in the JSON
         #   response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
@@ -645,7 +663,7 @@ module Increase
                  },
                  nil?: true
 
-        # @!method initialize(category:, account_revenue_payment: nil, account_transfer_intention: nil, ach_transfer_intention: nil, ach_transfer_rejection: nil, ach_transfer_return: nil, blockchain_offramp_transfer_settlement: nil, blockchain_onramp_transfer_intention: nil, card_dispute_acceptance: nil, card_dispute_financial: nil, card_dispute_loss: nil, card_dispute_provisional_credit: nil, card_financial: nil, card_push_transfer_acceptance: nil, card_refund: nil, card_revenue_payment: nil, card_settlement: nil, cashback_payment: nil, check_deposit_acceptance: nil, check_deposit_return: nil, check_transfer_deposit: nil, fednow_transfer_acknowledgement: nil, fednow_transfer_return: nil, fee_payment: nil, inbound_ach_transfer: nil, inbound_ach_transfer_return_intention: nil, inbound_check_adjustment: nil, inbound_check_deposit_return_intention: nil, inbound_fednow_transfer_confirmation: nil, inbound_fednow_transfer_return_acknowledgement: nil, inbound_real_time_payments_transfer_confirmation: nil, inbound_wire_reversal: nil, inbound_wire_transfer: nil, inbound_wire_transfer_reversal: nil, interest_payment: nil, internal_source: nil, loan_distribution: nil, loan_purchase: nil, other: nil, real_time_payments_transfer_acknowledgement: nil, sample_funds: nil, sepa_instant_transfer_acceptance: nil, swift_transfer_intention: nil, swift_transfer_return: nil, uk_faster_payment_system_transfer_acceptance: nil, wire_transfer_intention: nil)
+        # @!method initialize(category:, account_revenue_payment: nil, account_transfer_intention: nil, ach_transfer_intention: nil, ach_transfer_rejection: nil, ach_transfer_return: nil, blockchain_offramp_transfer_settlement: nil, blockchain_onramp_transfer_intention: nil, card_dispute_acceptance: nil, card_dispute_financial: nil, card_dispute_loss: nil, card_dispute_provisional_credit: nil, card_financial: nil, card_push_transfer_acceptance: nil, card_refund: nil, card_revenue_payment: nil, card_settlement: nil, cashback_payment: nil, check_deposit_acceptance: nil, check_deposit_return: nil, check_transfer_deposit: nil, fednow_transfer_acknowledgement: nil, fednow_transfer_return: nil, fee_payment: nil, inbound_ach_transfer: nil, inbound_ach_transfer_return_intention: nil, inbound_check_adjustment: nil, inbound_check_deposit_return_intention: nil, inbound_fednow_transfer_confirmation: nil, inbound_fednow_transfer_return_acknowledgement: nil, inbound_real_time_payments_transfer_confirmation: nil, inbound_wire_reversal: nil, inbound_wire_transfer: nil, inbound_wire_transfer_reversal: nil, interest_payment: nil, internal_source: nil, loan_distribution: nil, loan_draw: nil, loan_payment: nil, loan_purchase: nil, other: nil, real_time_payments_transfer_acknowledgement: nil, sample_funds: nil, sepa_instant_transfer_acceptance: nil, swift_transfer_intention: nil, swift_transfer_return: nil, uk_faster_payment_system_transfer_acceptance: nil, wire_transfer_intention: nil)
         #   This is an object giving more details on the network-level event that caused the
         #   Transaction. Note that for backwards compatibility reasons, additional
         #   undocumented keys may appear in this object. These should be treated as
@@ -884,6 +902,16 @@ module Increase
         #     returns collected funds on purchased receivables to the owner of those
         #     receivables.
         #
+        #   @param loan_draw [Hash{Symbol=>Object}, nil]
+        #     A Loan Draw Account Settlement object. This field will be present in the JSON
+        #     response if and only if `category` is equal to `loan_draw`. A Loan Draw Account
+        #     Settlement is created when a Loan Draw deposits funds into an Account.
+        #
+        #   @param loan_payment [Hash{Symbol=>Object}, nil]
+        #     A Loan Payment Account Settlement object. This field will be present in the JSON
+        #     response if and only if `category` is equal to `loan_payment`. A Loan Payment
+        #     Account Settlement is created when a Loan Payment moves funds out of an Account.
+        #
         #   @param loan_purchase [Increase::Models::Transaction::Source::LoanPurchase, nil]
         #     A Loan Purchase Offer Purchase object. This field will be present in the JSON
         #     response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
@@ -1073,6 +1101,12 @@ module Increase
 
           # Loan Distribution: details will be under the `loan_distribution` object.
           LOAN_DISTRIBUTION = :loan_distribution
+
+          # Loan Draw Account Settlement: details will be under the `loan_draw` object.
+          LOAN_DRAW = :loan_draw
+
+          # Loan Payment Account Settlement: details will be under the `loan_payment` object.
+          LOAN_PAYMENT = :loan_payment
 
           # The Transaction was made for an undocumented or deprecated reason.
           OTHER = :other
