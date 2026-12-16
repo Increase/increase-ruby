@@ -1349,6 +1349,16 @@ module Increase
                        },
                        nil?: true
 
+              # @!attribute fleet
+              #   Fleet details reported by the merchant with the authorization request. The
+              #   quantity and type of fuel are not known until fueling completes and are reported
+              #   on the Card Fuel Confirmation and Card Settlement.
+              #
+              #   @return [Increase::Models::DeclinedTransaction::Source::CardDecline::NetworkDetails::Visa::Fleet, nil]
+              required :fleet,
+                       -> { Increase::DeclinedTransaction::Source::CardDecline::NetworkDetails::Visa::Fleet },
+                       nil?: true
+
               # @!attribute point_of_service_entry_mode
               #   The method used to enter the cardholder's primary account number and card
               #   expiration date.
@@ -1385,13 +1395,18 @@ module Increase
                        },
                        nil?: true
 
-              # @!method initialize(electronic_commerce_indicator:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
+              # @!method initialize(electronic_commerce_indicator:, fleet:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
               #   Fields specific to the `visa` network.
               #
               #   @param electronic_commerce_indicator [Symbol, Increase::Models::DeclinedTransaction::Source::CardDecline::NetworkDetails::Visa::ElectronicCommerceIndicator, nil]
               #     For electronic commerce transactions, this identifies the level of security used
               #     in obtaining the customer's payment credential. For mail or telephone order
               #     transactions, identifies the type of mail or telephone order.
+              #
+              #   @param fleet [Increase::Models::DeclinedTransaction::Source::CardDecline::NetworkDetails::Visa::Fleet, nil]
+              #     Fleet details reported by the merchant with the authorization request. The
+              #     quantity and type of fuel are not known until fueling completes and are reported
+              #     on the Card Fuel Confirmation and Card Settlement.
               #
               #   @param point_of_service_entry_mode [Symbol, Increase::Models::DeclinedTransaction::Source::CardDecline::NetworkDetails::Visa::PointOfServiceEntryMode, nil]
               #     The method used to enter the cardholder's primary account number and card
@@ -1443,6 +1458,31 @@ module Increase
 
                 # @!method self.values
                 #   @return [Array<Symbol>]
+              end
+
+              # @see Increase::Models::DeclinedTransaction::Source::CardDecline::NetworkDetails::Visa#fleet
+              class Fleet < Increase::Internal::Type::BaseModel
+                # @!attribute driver_or_vehicle_identifier
+                #   The driver or vehicle identifier entered at the terminal.
+                #
+                #   @return [String, nil]
+                required :driver_or_vehicle_identifier, String, nil?: true
+
+                # @!attribute odometer_reading
+                #   The odometer reading entered at the terminal.
+                #
+                #   @return [Integer, nil]
+                required :odometer_reading, Integer, nil?: true
+
+                # @!method initialize(driver_or_vehicle_identifier:, odometer_reading:)
+                #   Fleet details reported by the merchant with the authorization request. The
+                #   quantity and type of fuel are not known until fueling completes and are reported
+                #   on the Card Fuel Confirmation and Card Settlement.
+                #
+                #   @param driver_or_vehicle_identifier [String, nil]
+                #     The driver or vehicle identifier entered at the terminal.
+                #
+                #   @param odometer_reading [Integer, nil] The odometer reading entered at the terminal.
               end
 
               # The method used to enter the cardholder's primary account number and card

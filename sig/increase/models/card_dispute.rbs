@@ -2856,6 +2856,7 @@ module Increase
                 last_expected_receipt_at: Date,
                 merchant_cancellation: Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::MerchantCancellation?,
                 merchant_resolution_attempted: Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::merchant_resolution_attempted,
+                never_delivered: Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered?,
                 no_cancellation: Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NoCancellation?,
                 purchase_info_and_explanation: String
               }
@@ -2877,6 +2878,8 @@ module Increase
 
               attr_accessor merchant_resolution_attempted: Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::merchant_resolution_attempted
 
+              attr_accessor never_delivered: Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered?
+
               attr_accessor no_cancellation: Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NoCancellation?
 
               attr_accessor purchase_info_and_explanation: String
@@ -2890,6 +2893,7 @@ module Increase
                 last_expected_receipt_at: Date,
                 merchant_cancellation: Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::MerchantCancellation?,
                 merchant_resolution_attempted: Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::merchant_resolution_attempted,
+                never_delivered: Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered?,
                 no_cancellation: Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NoCancellation?,
                 purchase_info_and_explanation: String
               ) -> void
@@ -2903,6 +2907,7 @@ module Increase
                 last_expected_receipt_at: Date,
                 merchant_cancellation: Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::MerchantCancellation?,
                 merchant_resolution_attempted: Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::merchant_resolution_attempted,
+                never_delivered: Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered?,
                 no_cancellation: Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NoCancellation?,
                 purchase_info_and_explanation: String
               }
@@ -3042,16 +3047,20 @@ module Increase
                 def to_hash: -> { agreed_location: String }
               end
 
-              type delivery_issue = :delayed | :delivered_to_wrong_location
+              type delivery_issue =
+                :delayed | :delivered_to_wrong_location | :never_delivered
 
               module DeliveryIssue
                 extend Increase::Internal::Type::Enum
 
-                # Delayed.
+                # The merchandise was delivered, but after the last expected receipt date.
                 DELAYED: :delayed
 
-                # Delivered to wrong location.
+                # The merchandise was delivered to a location other than the one agreed with the merchant.
                 DELIVERED_TO_WRONG_LOCATION: :delivered_to_wrong_location
+
+                # The merchandise was not delivered by the last expected receipt date.
+                NEVER_DELIVERED: :never_delivered
 
                 def self?.values: -> ::Array[Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::delivery_issue]
               end
@@ -3079,6 +3088,14 @@ module Increase
                 PROHIBITED_BY_LOCAL_LAW: :prohibited_by_local_law
 
                 def self?.values: -> ::Array[Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::merchant_resolution_attempted]
+              end
+
+              type never_delivered = {  }
+
+              class NeverDelivered < Increase::Internal::Type::BaseModel
+                def initialize: -> void
+
+                def to_hash: -> {  }
               end
 
               type no_cancellation = {  }

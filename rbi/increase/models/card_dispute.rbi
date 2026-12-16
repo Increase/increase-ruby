@@ -7888,6 +7888,26 @@ module Increase
               end
               attr_accessor :merchant_resolution_attempted
 
+              # Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
+              sig do
+                returns(
+                  T.nilable(
+                    Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered
+                  )
+                )
+              end
+              attr_reader :never_delivered
+
+              sig do
+                params(
+                  never_delivered:
+                    T.nilable(
+                      Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered::OrHash
+                    )
+                ).void
+              end
+              attr_writer :never_delivered
+
               # No cancellation. Present if and only if `cancellation_outcome` is
               # `no_cancellation`.
               sig do
@@ -7940,6 +7960,10 @@ module Increase
                     ),
                   merchant_resolution_attempted:
                     Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::MerchantResolutionAttempted::OrSymbol,
+                  never_delivered:
+                    T.nilable(
+                      Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered::OrHash
+                    ),
                   no_cancellation:
                     T.nilable(
                       Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NoCancellation::OrHash
@@ -7967,6 +7991,8 @@ module Increase
                 merchant_cancellation:,
                 # Merchant resolution attempted.
                 merchant_resolution_attempted:,
+                # Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
+                never_delivered:,
                 # No cancellation. Present if and only if `cancellation_outcome` is
                 # `no_cancellation`.
                 no_cancellation:,
@@ -8001,6 +8027,10 @@ module Increase
                       ),
                     merchant_resolution_attempted:
                       Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::MerchantResolutionAttempted::TaggedSymbol,
+                    never_delivered:
+                      T.nilable(
+                        Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered
+                      ),
                     no_cancellation:
                       T.nilable(
                         Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NoCancellation
@@ -8411,17 +8441,24 @@ module Increase
                   end
                 OrSymbol = T.type_alias { T.any(Symbol, String) }
 
-                # Delayed.
+                # The merchandise was delivered, but after the last expected receipt date.
                 DELAYED =
                   T.let(
                     :delayed,
                     Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::DeliveryIssue::TaggedSymbol
                   )
 
-                # Delivered to wrong location.
+                # The merchandise was delivered to a location other than the one agreed with the merchant.
                 DELIVERED_TO_WRONG_LOCATION =
                   T.let(
                     :delivered_to_wrong_location,
+                    Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::DeliveryIssue::TaggedSymbol
+                  )
+
+                # The merchandise was not delivered by the last expected receipt date.
+                NEVER_DELIVERED =
+                  T.let(
+                    :never_delivered,
                     Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::DeliveryIssue::TaggedSymbol
                   )
 
@@ -8498,6 +8535,25 @@ module Increase
                   )
                 end
                 def self.values
+                end
+              end
+
+              class NeverDelivered < Increase::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered,
+                      Increase::Internal::AnyHash
+                    )
+                  end
+
+                # Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
+                sig { returns(T.attached_class) }
+                def self.new
+                end
+
+                sig { override.returns({}) }
+                def to_hash
                 end
               end
 

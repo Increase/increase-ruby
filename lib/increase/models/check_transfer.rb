@@ -541,15 +541,15 @@ module Increase
         required :note, String, nil?: true
 
         # @!attribute payee
-        #   The payee of the check. This will be printed in the Pay to the Order Of portion
-        #   of the check.
+        #   Identifies who the check is payable to. Each element represents a line. The
+        #   lines are printed in the Pay to the Order Of section of the check.
         #
         #   @return [Array<Increase::Models::CheckTransfer::PhysicalCheck::Payee>]
         required :payee, -> { Increase::Internal::Type::ArrayOf[Increase::CheckTransfer::PhysicalCheck::Payee] }
 
         # @!attribute payer
-        #   The payer of the check. This will be printed on the top-left portion of the
-        #   check.
+        #   Identifies who is paying the check. Each element represents a line. The lines
+        #   are printed in the top-left corner of the check.
         #
         #   @return [Array<Increase::Models::CheckTransfer::PhysicalCheck::Payer>]
         required :payer, -> { Increase::Internal::Type::ArrayOf[Increase::CheckTransfer::PhysicalCheck::Payer] }
@@ -608,12 +608,12 @@ module Increase
         #   @param note [String, nil] The descriptor that will be printed on the letter included with the check.
         #
         #   @param payee [Array<Increase::Models::CheckTransfer::PhysicalCheck::Payee>]
-        #     The payee of the check. This will be printed in the Pay to the Order Of portion
-        #     of the check.
+        #     Identifies who the check is payable to. Each element represents a line. The
+        #     lines are printed in the Pay to the Order Of section of the check.
         #
         #   @param payer [Array<Increase::Models::CheckTransfer::PhysicalCheck::Payer>]
-        #     The payer of the check. This will be printed on the top-left portion of the
-        #     check.
+        #     Identifies who is paying the check. Each element represents a line. The lines
+        #     are printed in the top-left corner of the check.
         #
         #   @param physical_check_batch_id [String, nil]
         #     The identifier of the Physical Check Batch that this check is a part of.
@@ -723,19 +723,19 @@ module Increase
         # @see Increase::Models::CheckTransfer::PhysicalCheck#return_address
         class ReturnAddress < Increase::Internal::Type::BaseModel
           # @!attribute city
-          #   The city of the check's destination.
+          #   The city of the return address.
           #
           #   @return [String]
           required :city, String
 
           # @!attribute line1
-          #   The street address of the check's destination.
+          #   The first line of the return address.
           #
           #   @return [String]
           required :line1, String
 
           # @!attribute line2
-          #   The second line of the address of the check's destination.
+          #   The second line of the return address.
           #
           #   @return [String, nil]
           required :line2, String, nil?: true
@@ -754,13 +754,13 @@ module Increase
           required :phone, String, nil?: true
 
           # @!attribute postal_code
-          #   The postal code of the check's destination.
+          #   The postal code of the return address.
           #
           #   @return [String]
           required :postal_code, String
 
           # @!attribute state
-          #   The state of the check's destination.
+          #   The state of the return address.
           #
           #   @return [String]
           required :state, String
@@ -768,11 +768,11 @@ module Increase
           # @!method initialize(city:, line1:, line2:, name:, phone:, postal_code:, state:)
           #   The return address to be printed on the check.
           #
-          #   @param city [String] The city of the check's destination.
+          #   @param city [String] The city of the return address.
           #
-          #   @param line1 [String] The street address of the check's destination.
+          #   @param line1 [String] The first line of the return address.
           #
-          #   @param line2 [String, nil] The second line of the address of the check's destination.
+          #   @param line2 [String, nil] The second line of the return address.
           #
           #   @param name [String] The name component of the check's return address.
           #
@@ -780,9 +780,9 @@ module Increase
           #     The shipper's phone number to be used in case of delivery issues. Only used for
           #     FedEx overnight shipping.
           #
-          #   @param postal_code [String] The postal code of the check's destination.
+          #   @param postal_code [String] The postal code of the return address.
           #
-          #   @param state [String] The state of the check's destination.
+          #   @param state [String] The state of the return address.
         end
 
         # The shipping method for the check.

@@ -1227,6 +1227,7 @@ module Increase
           type visa =
             {
               electronic_commerce_indicator: Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::electronic_commerce_indicator?,
+              fleet: Increase::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::Fleet?,
               point_of_service_entry_mode: Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::point_of_service_entry_mode?,
               stand_in_processing_reason: Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::stand_in_processing_reason?,
               terminal_entry_capability: Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::terminal_entry_capability?
@@ -1234,6 +1235,8 @@ module Increase
 
           class Visa < Increase::Internal::Type::BaseModel
             attr_accessor electronic_commerce_indicator: Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::electronic_commerce_indicator?
+
+            attr_accessor fleet: Increase::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::Fleet?
 
             attr_accessor point_of_service_entry_mode: Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::point_of_service_entry_mode?
 
@@ -1243,6 +1246,7 @@ module Increase
 
             def initialize: (
               electronic_commerce_indicator: Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::electronic_commerce_indicator?,
+              fleet: Increase::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::Fleet?,
               point_of_service_entry_mode: Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::point_of_service_entry_mode?,
               stand_in_processing_reason: Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::stand_in_processing_reason?,
               terminal_entry_capability: Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::terminal_entry_capability?
@@ -1250,6 +1254,7 @@ module Increase
 
             def to_hash: -> {
               electronic_commerce_indicator: Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::electronic_commerce_indicator?,
+              fleet: Increase::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::Fleet?,
               point_of_service_entry_mode: Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::point_of_service_entry_mode?,
               stand_in_processing_reason: Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::stand_in_processing_reason?,
               terminal_entry_capability: Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::terminal_entry_capability?
@@ -1293,6 +1298,28 @@ module Increase
               NON_SECURE_TRANSACTION: :non_secure_transaction
 
               def self?.values: -> ::Array[Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::electronic_commerce_indicator]
+            end
+
+            type fleet =
+              {
+                driver_or_vehicle_identifier: String?,
+                odometer_reading: Integer?
+              }
+
+            class Fleet < Increase::Internal::Type::BaseModel
+              attr_accessor driver_or_vehicle_identifier: String?
+
+              attr_accessor odometer_reading: Integer?
+
+              def initialize: (
+                driver_or_vehicle_identifier: String?,
+                odometer_reading: Integer?
+              ) -> void
+
+              def to_hash: -> {
+                driver_or_vehicle_identifier: String?,
+                odometer_reading: Integer?
+              }
             end
 
             type point_of_service_entry_mode =
@@ -2117,6 +2144,7 @@ module Increase
           type visa =
             {
               electronic_commerce_indicator: Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::electronic_commerce_indicator?,
+              fleet: Increase::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::Fleet?,
               point_of_service_entry_mode: Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::point_of_service_entry_mode?,
               stand_in_processing_reason: Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::stand_in_processing_reason?,
               terminal_entry_capability: Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::terminal_entry_capability?
@@ -2124,6 +2152,8 @@ module Increase
 
           class Visa < Increase::Internal::Type::BaseModel
             attr_accessor electronic_commerce_indicator: Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::electronic_commerce_indicator?
+
+            attr_accessor fleet: Increase::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::Fleet?
 
             attr_accessor point_of_service_entry_mode: Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::point_of_service_entry_mode?
 
@@ -2133,6 +2163,7 @@ module Increase
 
             def initialize: (
               electronic_commerce_indicator: Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::electronic_commerce_indicator?,
+              fleet: Increase::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::Fleet?,
               point_of_service_entry_mode: Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::point_of_service_entry_mode?,
               stand_in_processing_reason: Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::stand_in_processing_reason?,
               terminal_entry_capability: Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::terminal_entry_capability?
@@ -2140,6 +2171,7 @@ module Increase
 
             def to_hash: -> {
               electronic_commerce_indicator: Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::electronic_commerce_indicator?,
+              fleet: Increase::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::Fleet?,
               point_of_service_entry_mode: Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::point_of_service_entry_mode?,
               stand_in_processing_reason: Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::stand_in_processing_reason?,
               terminal_entry_capability: Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::terminal_entry_capability?
@@ -2183,6 +2215,28 @@ module Increase
               NON_SECURE_TRANSACTION: :non_secure_transaction
 
               def self?.values: -> ::Array[Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::electronic_commerce_indicator]
+            end
+
+            type fleet =
+              {
+                driver_or_vehicle_identifier: String?,
+                odometer_reading: Integer?
+              }
+
+            class Fleet < Increase::Internal::Type::BaseModel
+              attr_accessor driver_or_vehicle_identifier: String?
+
+              attr_accessor odometer_reading: Integer?
+
+              def initialize: (
+                driver_or_vehicle_identifier: String?,
+                odometer_reading: Integer?
+              ) -> void
+
+              def to_hash: -> {
+                driver_or_vehicle_identifier: String?,
+                odometer_reading: Integer?
+              }
             end
 
             type point_of_service_entry_mode =

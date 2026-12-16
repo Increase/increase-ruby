@@ -930,6 +930,18 @@ module Increase
         end
         attr_writer :loan_distribution
 
+        # A Loan Draw Account Settlement object. This field will be present in the JSON
+        # response if and only if `category` is equal to `loan_draw`. A Loan Draw Account
+        # Settlement is created when a Loan Draw deposits funds into an Account.
+        sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
+        attr_accessor :loan_draw
+
+        # A Loan Payment Account Settlement object. This field will be present in the JSON
+        # response if and only if `category` is equal to `loan_payment`. A Loan Payment
+        # Account Settlement is created when a Loan Payment moves funds out of an Account.
+        sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
+        attr_accessor :loan_payment
+
         # A Loan Purchase Offer Purchase object. This field will be present in the JSON
         # response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
         # Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
@@ -1236,6 +1248,8 @@ module Increase
               T.nilable(
                 Increase::Transaction::Source::LoanDistribution::OrHash
               ),
+            loan_draw: T.nilable(T::Hash[Symbol, T.anything]),
+            loan_payment: T.nilable(T::Hash[Symbol, T.anything]),
             loan_purchase:
               T.nilable(Increase::Transaction::Source::LoanPurchase::OrHash),
             other: T.nilable(Increase::Transaction::Source::Other::OrHash),
@@ -1464,6 +1478,14 @@ module Increase
           # returns collected funds on purchased receivables to the owner of those
           # receivables.
           loan_distribution: nil,
+          # A Loan Draw Account Settlement object. This field will be present in the JSON
+          # response if and only if `category` is equal to `loan_draw`. A Loan Draw Account
+          # Settlement is created when a Loan Draw deposits funds into an Account.
+          loan_draw: nil,
+          # A Loan Payment Account Settlement object. This field will be present in the JSON
+          # response if and only if `category` is equal to `loan_payment`. A Loan Payment
+          # Account Settlement is created when a Loan Payment moves funds out of an Account.
+          loan_payment: nil,
           # A Loan Purchase Offer Purchase object. This field will be present in the JSON
           # response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
           # Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
@@ -1611,6 +1633,8 @@ module Increase
                 T.nilable(Increase::Transaction::Source::InternalSource),
               loan_distribution:
                 T.nilable(Increase::Transaction::Source::LoanDistribution),
+              loan_draw: T.nilable(T::Hash[Symbol, T.anything]),
+              loan_payment: T.nilable(T::Hash[Symbol, T.anything]),
               loan_purchase:
                 T.nilable(Increase::Transaction::Source::LoanPurchase),
               other: T.nilable(Increase::Transaction::Source::Other),
@@ -1958,6 +1982,20 @@ module Increase
           LOAN_DISTRIBUTION =
             T.let(
               :loan_distribution,
+              Increase::Transaction::Source::Category::TaggedSymbol
+            )
+
+          # Loan Draw Account Settlement: details will be under the `loan_draw` object.
+          LOAN_DRAW =
+            T.let(
+              :loan_draw,
+              Increase::Transaction::Source::Category::TaggedSymbol
+            )
+
+          # Loan Payment Account Settlement: details will be under the `loan_payment` object.
+          LOAN_PAYMENT =
+            T.let(
+              :loan_payment,
               Increase::Transaction::Source::Category::TaggedSymbol
             )
 
@@ -4954,6 +4992,28 @@ module Increase
               end
               attr_accessor :electronic_commerce_indicator
 
+              # Fleet details reported by the merchant with the authorization request. The
+              # quantity and type of fuel are not known until fueling completes and are reported
+              # on the Card Fuel Confirmation and Card Settlement.
+              sig do
+                returns(
+                  T.nilable(
+                    Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet
+                  )
+                )
+              end
+              attr_reader :fleet
+
+              sig do
+                params(
+                  fleet:
+                    T.nilable(
+                      Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet::OrHash
+                    )
+                ).void
+              end
+              attr_writer :fleet
+
               # The method used to enter the cardholder's primary account number and card
               # expiration date.
               sig do
@@ -4997,6 +5057,10 @@ module Increase
                     T.nilable(
                       Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::ElectronicCommerceIndicator::OrSymbol
                     ),
+                  fleet:
+                    T.nilable(
+                      Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet::OrHash
+                    ),
                   point_of_service_entry_mode:
                     T.nilable(
                       Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::PointOfServiceEntryMode::OrSymbol
@@ -5016,6 +5080,10 @@ module Increase
                 # in obtaining the customer's payment credential. For mail or telephone order
                 # transactions, identifies the type of mail or telephone order.
                 electronic_commerce_indicator:,
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                fleet:,
                 # The method used to enter the cardholder's primary account number and card
                 # expiration date.
                 point_of_service_entry_mode:,
@@ -5037,6 +5105,10 @@ module Increase
                     electronic_commerce_indicator:
                       T.nilable(
                         Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::ElectronicCommerceIndicator::TaggedSymbol
+                      ),
+                    fleet:
+                      T.nilable(
+                        Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet
                       ),
                     point_of_service_entry_mode:
                       T.nilable(
@@ -5135,6 +5207,52 @@ module Increase
                   )
                 end
                 def self.values
+                end
+              end
+
+              class Fleet < Increase::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet,
+                      Increase::Internal::AnyHash
+                    )
+                  end
+
+                # The driver or vehicle identifier entered at the terminal.
+                sig { returns(T.nilable(String)) }
+                attr_accessor :driver_or_vehicle_identifier
+
+                # The odometer reading entered at the terminal.
+                sig { returns(T.nilable(Integer)) }
+                attr_accessor :odometer_reading
+
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                sig do
+                  params(
+                    driver_or_vehicle_identifier: T.nilable(String),
+                    odometer_reading: T.nilable(Integer)
+                  ).returns(T.attached_class)
+                end
+                def self.new(
+                  # The driver or vehicle identifier entered at the terminal.
+                  driver_or_vehicle_identifier:,
+                  # The odometer reading entered at the terminal.
+                  odometer_reading:
+                )
+                end
+
+                sig do
+                  override.returns(
+                    {
+                      driver_or_vehicle_identifier: T.nilable(String),
+                      odometer_reading: T.nilable(Integer)
+                    }
+                  )
+                end
+                def to_hash
                 end
               end
 
