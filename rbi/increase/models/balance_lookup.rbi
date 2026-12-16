@@ -22,15 +22,6 @@ module Increase
       sig { returns(Integer) }
       attr_accessor :current_balance
 
-      # The loan balances for the Account.
-      sig { returns(T.nilable(Increase::BalanceLookup::Loan)) }
-      attr_reader :loan
-
-      sig do
-        params(loan: T.nilable(Increase::BalanceLookup::Loan::OrHash)).void
-      end
-      attr_writer :loan
-
       # A constant representing the object's type. For this resource it will always be
       # `balance_lookup`.
       sig { returns(Increase::BalanceLookup::Type::TaggedSymbol) }
@@ -43,7 +34,6 @@ module Increase
           account_id: String,
           available_balance: Integer,
           current_balance: Integer,
-          loan: T.nilable(Increase::BalanceLookup::Loan::OrHash),
           type: Increase::BalanceLookup::Type::OrSymbol
         ).returns(T.attached_class)
       end
@@ -56,8 +46,6 @@ module Increase
         # The Account's current balance, representing the sum of all posted Transactions
         # on the Account.
         current_balance:,
-        # The loan balances for the Account.
-        loan:,
         # A constant representing the object's type. For this resource it will always be
         # `balance_lookup`.
         type:
@@ -70,85 +58,11 @@ module Increase
             account_id: String,
             available_balance: Integer,
             current_balance: Integer,
-            loan: T.nilable(Increase::BalanceLookup::Loan),
             type: Increase::BalanceLookup::Type::TaggedSymbol
           }
         )
       end
       def to_hash
-      end
-
-      class Loan < Increase::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias do
-            T.any(Increase::BalanceLookup::Loan, Increase::Internal::AnyHash)
-          end
-
-        # The fees on the loan that are due and unpaid.
-        sig { returns(T.nilable(Integer)) }
-        attr_accessor :due_fees
-
-        # The interest on the loan that is due and unpaid.
-        sig { returns(T.nilable(Integer)) }
-        attr_accessor :due_interest
-
-        # The principal on the loan that is due and unpaid.
-        sig { returns(T.nilable(Integer)) }
-        attr_accessor :due_principal
-
-        # The fees on the loan that are not yet due.
-        sig { returns(T.nilable(Integer)) }
-        attr_accessor :not_due_fees
-
-        # The interest on the loan that is not yet due.
-        sig { returns(T.nilable(Integer)) }
-        attr_accessor :not_due_interest
-
-        # The principal on the loan that is not yet due.
-        sig { returns(T.nilable(Integer)) }
-        attr_accessor :not_due_principal
-
-        # The loan balances for the Account.
-        sig do
-          params(
-            due_fees: T.nilable(Integer),
-            due_interest: T.nilable(Integer),
-            due_principal: T.nilable(Integer),
-            not_due_fees: T.nilable(Integer),
-            not_due_interest: T.nilable(Integer),
-            not_due_principal: T.nilable(Integer)
-          ).returns(T.attached_class)
-        end
-        def self.new(
-          # The fees on the loan that are due and unpaid.
-          due_fees:,
-          # The interest on the loan that is due and unpaid.
-          due_interest:,
-          # The principal on the loan that is due and unpaid.
-          due_principal:,
-          # The fees on the loan that are not yet due.
-          not_due_fees:,
-          # The interest on the loan that is not yet due.
-          not_due_interest:,
-          # The principal on the loan that is not yet due.
-          not_due_principal:
-        )
-        end
-
-        sig do
-          override.returns(
-            {
-              due_fees: T.nilable(Integer),
-              due_interest: T.nilable(Integer),
-              due_principal: T.nilable(Integer),
-              not_due_fees: T.nilable(Integer),
-              not_due_interest: T.nilable(Integer),
-              not_due_principal: T.nilable(Integer)
-            }
-          )
-        end
-        def to_hash
-        end
       end
 
       # A constant representing the object's type. For this resource it will always be
