@@ -930,6 +930,18 @@ module Increase
         end
         attr_writer :loan_distribution
 
+        # A Loan Draw Account Settlement object. This field will be present in the JSON
+        # response if and only if `category` is equal to `loan_draw`. A Loan Draw Account
+        # Settlement is created when a Loan Draw deposits funds into an Account.
+        sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
+        attr_accessor :loan_draw
+
+        # A Loan Payment Account Settlement object. This field will be present in the JSON
+        # response if and only if `category` is equal to `loan_payment`. A Loan Payment
+        # Account Settlement is created when a Loan Payment moves funds out of an Account.
+        sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
+        attr_accessor :loan_payment
+
         # A Loan Purchase Offer Purchase object. This field will be present in the JSON
         # response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
         # Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
@@ -945,8 +957,8 @@ module Increase
         end
         attr_writer :loan_purchase
 
-        # If the category of this Transaction source is equal to `other`, this field will
-        # contain an empty object, otherwise it will contain null.
+        # If the category of this object is equal to `other`, this field will contain an
+        # empty object, otherwise it will contain null.
         sig { returns(T.nilable(Increase::Transaction::Source::Other)) }
         attr_reader :other
 
@@ -1236,6 +1248,8 @@ module Increase
               T.nilable(
                 Increase::Transaction::Source::LoanDistribution::OrHash
               ),
+            loan_draw: T.nilable(T::Hash[Symbol, T.anything]),
+            loan_payment: T.nilable(T::Hash[Symbol, T.anything]),
             loan_purchase:
               T.nilable(Increase::Transaction::Source::LoanPurchase::OrHash),
             other: T.nilable(Increase::Transaction::Source::Other::OrHash),
@@ -1464,13 +1478,21 @@ module Increase
           # returns collected funds on purchased receivables to the owner of those
           # receivables.
           loan_distribution: nil,
+          # A Loan Draw Account Settlement object. This field will be present in the JSON
+          # response if and only if `category` is equal to `loan_draw`. A Loan Draw Account
+          # Settlement is created when a Loan Draw deposits funds into an Account.
+          loan_draw: nil,
+          # A Loan Payment Account Settlement object. This field will be present in the JSON
+          # response if and only if `category` is equal to `loan_payment`. A Loan Payment
+          # Account Settlement is created when a Loan Payment moves funds out of an Account.
+          loan_payment: nil,
           # A Loan Purchase Offer Purchase object. This field will be present in the JSON
           # response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
           # Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
           # moves the funds out of the source Account.
           loan_purchase: nil,
-          # If the category of this Transaction source is equal to `other`, this field will
-          # contain an empty object, otherwise it will contain null.
+          # If the category of this object is equal to `other`, this field will contain an
+          # empty object, otherwise it will contain null.
           other: nil,
           # A Real-Time Payments Transfer Acknowledgement object. This field will be present
           # in the JSON response if and only if `category` is equal to
@@ -1611,6 +1633,8 @@ module Increase
                 T.nilable(Increase::Transaction::Source::InternalSource),
               loan_distribution:
                 T.nilable(Increase::Transaction::Source::LoanDistribution),
+              loan_draw: T.nilable(T::Hash[Symbol, T.anything]),
+              loan_payment: T.nilable(T::Hash[Symbol, T.anything]),
               loan_purchase:
                 T.nilable(Increase::Transaction::Source::LoanPurchase),
               other: T.nilable(Increase::Transaction::Source::Other),
@@ -1961,6 +1985,20 @@ module Increase
               Increase::Transaction::Source::Category::TaggedSymbol
             )
 
+          # Loan Draw Account Settlement: details will be under the `loan_draw` object.
+          LOAN_DRAW =
+            T.let(
+              :loan_draw,
+              Increase::Transaction::Source::Category::TaggedSymbol
+            )
+
+          # Loan Payment Account Settlement: details will be under the `loan_payment` object.
+          LOAN_PAYMENT =
+            T.let(
+              :loan_payment,
+              Increase::Transaction::Source::Category::TaggedSymbol
+            )
+
           # The Transaction was made for an undocumented or deprecated reason.
           OTHER =
             T.let(:other, Increase::Transaction::Source::Category::TaggedSymbol)
@@ -2046,8 +2084,8 @@ module Increase
               )
             end
 
-          # The pending amount in the minor unit of the transaction's currency. For dollars,
-          # for example, this is cents.
+          # The amount in the minor unit of the transaction's currency. For dollars, for
+          # example, this is cents.
           sig { returns(Integer) }
           attr_accessor :amount
 
@@ -2072,7 +2110,7 @@ module Increase
           sig { returns(String) }
           attr_accessor :source_account_id
 
-          # The identifier of the Account Transfer that led to this Pending Transaction.
+          # The identifier of the Account Transfer that led to this Transaction.
           sig { returns(String) }
           attr_accessor :transfer_id
 
@@ -2092,8 +2130,8 @@ module Increase
             ).returns(T.attached_class)
           end
           def self.new(
-            # The pending amount in the minor unit of the transaction's currency. For dollars,
-            # for example, this is cents.
+            # The amount in the minor unit of the transaction's currency. For dollars, for
+            # example, this is cents.
             amount:,
             # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the destination
             # account currency.
@@ -2104,7 +2142,7 @@ module Increase
             destination_account_id:,
             # The identifier of the Account from where the Account Transfer was sent.
             source_account_id:,
-            # The identifier of the Account Transfer that led to this Pending Transaction.
+            # The identifier of the Account Transfer that led to this Transaction.
             transfer_id:
           )
           end
@@ -2281,7 +2319,7 @@ module Increase
           attr_accessor :addenda_information
 
           # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-          # the transfer was created.
+          # the return was created.
           sig { returns(Time) }
           attr_accessor :created_at
 
@@ -2342,7 +2380,7 @@ module Increase
             # circumstances.
             addenda_information:,
             # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-            # the transfer was created.
+            # the return was created.
             created_at:,
             # The three character ACH return code, in the range R01 to R85.
             raw_return_reason_code:,
@@ -3558,8 +3596,8 @@ module Increase
           end
           attr_writer :additional_amounts
 
-          # The pending amount in the minor unit of the transaction's currency. For dollars,
-          # for example, this is cents.
+          # The amount in the minor unit of the transaction's currency. For dollars, for
+          # example, this is cents.
           sig { returns(Integer) }
           attr_accessor :amount
 
@@ -3664,7 +3702,7 @@ module Increase
           sig { returns(T.nilable(String)) }
           attr_accessor :physical_card_id
 
-          # The pending amount in the minor unit of the transaction's presentment currency.
+          # The amount in the minor unit of the transaction's presentment currency.
           sig { returns(Integer) }
           attr_accessor :presentment_amount
 
@@ -3790,8 +3828,8 @@ module Increase
             # fees. These are usually a subset of the `amount` field and are used to provide
             # more detailed information about the transaction.
             additional_amounts:,
-            # The pending amount in the minor unit of the transaction's currency. For dollars,
-            # for example, this is cents.
+            # The amount in the minor unit of the transaction's currency. For dollars, for
+            # example, this is cents.
             amount:,
             # The ID of the Card Payment this transaction belongs to.
             card_payment_id:,
@@ -3832,7 +3870,7 @@ module Increase
             # If the authorization was made in-person with a physical card, the Physical Card
             # that was used.
             physical_card_id:,
-            # The pending amount in the minor unit of the transaction's presentment currency.
+            # The amount in the minor unit of the transaction's presentment currency.
             presentment_amount:,
             # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the
             # transaction's presentment currency.
@@ -4954,6 +4992,28 @@ module Increase
               end
               attr_accessor :electronic_commerce_indicator
 
+              # Fleet details reported by the merchant with the authorization request. The
+              # quantity and type of fuel are not known until fueling completes and are reported
+              # on the Card Fuel Confirmation and Card Settlement.
+              sig do
+                returns(
+                  T.nilable(
+                    Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet
+                  )
+                )
+              end
+              attr_reader :fleet
+
+              sig do
+                params(
+                  fleet:
+                    T.nilable(
+                      Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet::OrHash
+                    )
+                ).void
+              end
+              attr_writer :fleet
+
               # The method used to enter the cardholder's primary account number and card
               # expiration date.
               sig do
@@ -4997,6 +5057,10 @@ module Increase
                     T.nilable(
                       Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::ElectronicCommerceIndicator::OrSymbol
                     ),
+                  fleet:
+                    T.nilable(
+                      Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet::OrHash
+                    ),
                   point_of_service_entry_mode:
                     T.nilable(
                       Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::PointOfServiceEntryMode::OrSymbol
@@ -5016,6 +5080,10 @@ module Increase
                 # in obtaining the customer's payment credential. For mail or telephone order
                 # transactions, identifies the type of mail or telephone order.
                 electronic_commerce_indicator:,
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                fleet:,
                 # The method used to enter the cardholder's primary account number and card
                 # expiration date.
                 point_of_service_entry_mode:,
@@ -5037,6 +5105,10 @@ module Increase
                     electronic_commerce_indicator:
                       T.nilable(
                         Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::ElectronicCommerceIndicator::TaggedSymbol
+                      ),
+                    fleet:
+                      T.nilable(
+                        Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet
                       ),
                     point_of_service_entry_mode:
                       T.nilable(
@@ -5135,6 +5207,52 @@ module Increase
                   )
                 end
                 def self.values
+                end
+              end
+
+              class Fleet < Increase::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet,
+                      Increase::Internal::AnyHash
+                    )
+                  end
+
+                # The driver or vehicle identifier entered at the terminal.
+                sig { returns(T.nilable(String)) }
+                attr_accessor :driver_or_vehicle_identifier
+
+                # The odometer reading entered at the terminal.
+                sig { returns(T.nilable(Integer)) }
+                attr_accessor :odometer_reading
+
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                sig do
+                  params(
+                    driver_or_vehicle_identifier: T.nilable(String),
+                    odometer_reading: T.nilable(Integer)
+                  ).returns(T.attached_class)
+                end
+                def self.new(
+                  # The driver or vehicle identifier entered at the terminal.
+                  driver_or_vehicle_identifier:,
+                  # The odometer reading entered at the terminal.
+                  odometer_reading:
+                )
+                end
+
+                sig do
+                  override.returns(
+                    {
+                      driver_or_vehicle_identifier: T.nilable(String),
+                      odometer_reading: T.nilable(Integer)
+                    }
+                  )
+                end
+                def to_hash
                 end
               end
 
@@ -5590,8 +5708,8 @@ module Increase
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             sig do
               returns(
                 Increase::Transaction::Source::CardFinancial::SchemeFee::Currency::TaggedSymbol
@@ -5635,8 +5753,8 @@ module Increase
               # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
               # created.
               created_at:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-              # reimbursement.
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+              # currency.
               currency:,
               # The type of fee being assessed.
               fee_type:,
@@ -5666,8 +5784,8 @@ module Increase
             def to_hash
             end
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             module Currency
               extend Increase::Internal::Type::Enum
 
@@ -7101,7 +7219,7 @@ module Increase
             sig { returns(String) }
             attr_accessor :acquirer_business_id
 
-            # A globally unique identifier for this settlement.
+            # A globally unique identifier for this refund.
             sig { returns(String) }
             attr_accessor :acquirer_reference_number
 
@@ -7128,7 +7246,7 @@ module Increase
               # A network assigned business ID that identifies the acquirer that processed this
               # transaction.
               acquirer_business_id:,
-              # A globally unique identifier for this settlement.
+              # A globally unique identifier for this refund.
               acquirer_reference_number:,
               # The randomly generated 6-character Authorization Identification Response code
               # sent back to the acquirer in an approved response.
@@ -7239,7 +7357,7 @@ module Increase
             sig { returns(T.nilable(Integer)) }
             attr_accessor :national_tax_amount
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
             # assessed.
             sig { returns(T.nilable(String)) }
             attr_accessor :national_tax_currency
@@ -7326,7 +7444,7 @@ module Increase
               lodging:,
               # The national tax amount in minor units.
               national_tax_amount:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
               # assessed.
               national_tax_currency:,
               # An identifier from the merchant for the purchase to the issuer and cardholder.
@@ -11824,8 +11942,8 @@ module Increase
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             sig do
               returns(
                 Increase::Transaction::Source::CardRefund::SchemeFee::Currency::TaggedSymbol
@@ -11869,8 +11987,8 @@ module Increase
               # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
               # created.
               created_at:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-              # reimbursement.
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+              # currency.
               currency:,
               # The type of fee being assessed.
               fee_type:,
@@ -11900,8 +12018,8 @@ module Increase
             def to_hash
             end
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             module Currency
               extend Increase::Internal::Type::Enum
 
@@ -12463,7 +12581,7 @@ module Increase
           end
           attr_accessor :network
 
-          # Network-specific identifiers for this refund.
+          # Network-specific identifiers for this settlement.
           sig do
             returns(
               Increase::Transaction::Source::CardSettlement::NetworkIdentifiers
@@ -12644,7 +12762,7 @@ module Increase
             merchant_state:,
             # The card network on which this transaction was processed.
             network:,
-            # Network-specific identifiers for this refund.
+            # Network-specific identifiers for this settlement.
             network_identifiers:,
             # The identifier of the Pending Transaction associated with this Transaction.
             pending_transaction_id:,
@@ -13089,7 +13207,7 @@ module Increase
             sig { returns(T.nilable(String)) }
             attr_accessor :transaction_id
 
-            # Network-specific identifiers for this refund.
+            # Network-specific identifiers for this settlement.
             sig do
               params(
                 acquirer_business_id: String,
@@ -13213,7 +13331,7 @@ module Increase
             sig { returns(T.nilable(Integer)) }
             attr_accessor :national_tax_amount
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
             # assessed.
             sig { returns(T.nilable(String)) }
             attr_accessor :national_tax_currency
@@ -13300,7 +13418,7 @@ module Increase
               lodging:,
               # The national tax amount in minor units.
               national_tax_amount:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
               # assessed.
               national_tax_currency:,
               # An identifier from the merchant for the purchase to the issuer and cardholder.
@@ -17798,8 +17916,8 @@ module Increase
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             sig do
               returns(
                 Increase::Transaction::Source::CardSettlement::SchemeFee::Currency::TaggedSymbol
@@ -17843,8 +17961,8 @@ module Increase
               # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
               # created.
               created_at:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-              # reimbursement.
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+              # currency.
               currency:,
               # The type of fee being assessed.
               fee_type:,
@@ -17874,8 +17992,8 @@ module Increase
             def to_hash
             end
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             module Currency
               extend Increase::Internal::Type::Enum
 
@@ -21137,8 +21255,8 @@ module Increase
               )
             end
 
-          # If the category of this Transaction source is equal to `other`, this field will
-          # contain an empty object, otherwise it will contain null.
+          # If the category of this object is equal to `other`, this field will contain an
+          # empty object, otherwise it will contain null.
           sig { returns(T.attached_class) }
           def self.new
           end

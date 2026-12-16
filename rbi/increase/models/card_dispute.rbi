@@ -672,7 +672,7 @@ module Increase
               )
             end
 
-          # The files attached to the Visa Card Dispute User Submission.
+          # The files attached to the Visa Card Dispute Network Event.
           sig do
             returns(
               T::Array[
@@ -682,9 +682,9 @@ module Increase
           end
           attr_accessor :attachment_files
 
-          # The category of the user submission. We may add additional possible values for
-          # this enum over time; your application should be able to handle such additions
-          # gracefully.
+          # The category of the Visa Card Dispute Network Event. We may add additional
+          # possible values for this enum over time; your application should be able to
+          # handle such additions gracefully.
           sig do
             returns(
               Increase::CardDispute::Visa::NetworkEvent::Category::TaggedSymbol
@@ -806,7 +806,7 @@ module Increase
           # field will be present in the JSON response if and only if `category` is equal to
           # `merchant_prearbitration_received`. Contains the details specific to a merchant
           # prearbitration received Visa Card Dispute Network Event, which represents that
-          # the merchant has issued a prearbitration request in the user's favor.
+          # the merchant has issued a prearbitration request.
           sig do
             returns(
               T.nilable(
@@ -1083,11 +1083,11 @@ module Increase
             ).returns(T.attached_class)
           end
           def self.new(
-            # The files attached to the Visa Card Dispute User Submission.
+            # The files attached to the Visa Card Dispute Network Event.
             attachment_files:,
-            # The category of the user submission. We may add additional possible values for
-            # this enum over time; your application should be able to handle such additions
-            # gracefully.
+            # The category of the Visa Card Dispute Network Event. We may add additional
+            # possible values for this enum over time; your application should be able to
+            # handle such additions gracefully.
             category:,
             # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
             # the Visa Card Dispute Network Event was created.
@@ -1125,7 +1125,7 @@ module Increase
             # field will be present in the JSON response if and only if `category` is equal to
             # `merchant_prearbitration_received`. Contains the details specific to a merchant
             # prearbitration received Visa Card Dispute Network Event, which represents that
-            # the merchant has issued a prearbitration request in the user's favor.
+            # the merchant has issued a prearbitration request.
             merchant_prearbitration_received: nil,
             # A Card Dispute Merchant Pre-Arbitration Timed Out Visa Network Event object.
             # This field will be present in the JSON response if and only if `category` is
@@ -1274,9 +1274,9 @@ module Increase
             end
           end
 
-          # The category of the user submission. We may add additional possible values for
-          # this enum over time; your application should be able to handle such additions
-          # gracefully.
+          # The category of the Visa Card Dispute Network Event. We may add additional
+          # possible values for this enum over time; your application should be able to
+          # handle such additions gracefully.
           module Category
             extend Increase::Internal::Type::Enum
 
@@ -1660,7 +1660,7 @@ module Increase
             end
             attr_writer :prior_undisputed_non_fraud_transactions
 
-            # The reason the merchant re-presented the dispute.
+            # The reason the merchant issued a pre-arbitration request.
             sig do
               returns(
                 Increase::CardDispute::Visa::NetworkEvent::MerchantPrearbitrationReceived::Reason::TaggedSymbol
@@ -1672,7 +1672,7 @@ module Increase
             # field will be present in the JSON response if and only if `category` is equal to
             # `merchant_prearbitration_received`. Contains the details specific to a merchant
             # prearbitration received Visa Card Dispute Network Event, which represents that
-            # the merchant has issued a prearbitration request in the user's favor.
+            # the merchant has issued a prearbitration request.
             sig do
               params(
                 cardholder_no_longer_disputes:
@@ -1735,7 +1735,7 @@ module Increase
               # Prior undisputed non-fraud transactions details. Present if and only if `reason`
               # is `prior_undisputed_non_fraud_transactions`.
               prior_undisputed_non_fraud_transactions:,
-              # The reason the merchant re-presented the dispute.
+              # The reason the merchant issued a pre-arbitration request.
               reason:
             )
             end
@@ -2289,7 +2289,7 @@ module Increase
               end
             end
 
-            # The reason the merchant re-presented the dispute.
+            # The reason the merchant issued a pre-arbitration request.
             module Reason
               extend Increase::Internal::Type::Enum
 
@@ -7888,6 +7888,26 @@ module Increase
               end
               attr_accessor :merchant_resolution_attempted
 
+              # Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
+              sig do
+                returns(
+                  T.nilable(
+                    Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered
+                  )
+                )
+              end
+              attr_reader :never_delivered
+
+              sig do
+                params(
+                  never_delivered:
+                    T.nilable(
+                      Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered::OrHash
+                    )
+                ).void
+              end
+              attr_writer :never_delivered
+
               # No cancellation. Present if and only if `cancellation_outcome` is
               # `no_cancellation`.
               sig do
@@ -7940,6 +7960,10 @@ module Increase
                     ),
                   merchant_resolution_attempted:
                     Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::MerchantResolutionAttempted::OrSymbol,
+                  never_delivered:
+                    T.nilable(
+                      Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered::OrHash
+                    ),
                   no_cancellation:
                     T.nilable(
                       Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NoCancellation::OrHash
@@ -7967,6 +7991,8 @@ module Increase
                 merchant_cancellation:,
                 # Merchant resolution attempted.
                 merchant_resolution_attempted:,
+                # Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
+                never_delivered:,
                 # No cancellation. Present if and only if `cancellation_outcome` is
                 # `no_cancellation`.
                 no_cancellation:,
@@ -8001,6 +8027,10 @@ module Increase
                       ),
                     merchant_resolution_attempted:
                       Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::MerchantResolutionAttempted::TaggedSymbol,
+                    never_delivered:
+                      T.nilable(
+                        Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered
+                      ),
                     no_cancellation:
                       T.nilable(
                         Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NoCancellation
@@ -8411,17 +8441,24 @@ module Increase
                   end
                 OrSymbol = T.type_alias { T.any(Symbol, String) }
 
-                # Delayed.
+                # The merchandise was delivered, but after the last expected receipt date.
                 DELAYED =
                   T.let(
                     :delayed,
                     Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::DeliveryIssue::TaggedSymbol
                   )
 
-                # Delivered to wrong location.
+                # The merchandise was delivered to a location other than the one agreed with the merchant.
                 DELIVERED_TO_WRONG_LOCATION =
                   T.let(
                     :delivered_to_wrong_location,
+                    Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::DeliveryIssue::TaggedSymbol
+                  )
+
+                # The merchandise was not delivered by the last expected receipt date.
+                NEVER_DELIVERED =
+                  T.let(
+                    :never_delivered,
                     Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::DeliveryIssue::TaggedSymbol
                   )
 
@@ -8498,6 +8535,25 @@ module Increase
                   )
                 end
                 def self.values
+                end
+              end
+
+              class NeverDelivered < Increase::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered,
+                      Increase::Internal::AnyHash
+                    )
+                  end
+
+                # Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
+                sig { returns(T.attached_class) }
+                def self.new
+                end
+
+                sig { override.returns({}) }
+                def to_hash
                 end
               end
 

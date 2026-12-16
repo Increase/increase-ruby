@@ -555,6 +555,24 @@ module Increase
         #   @return [Increase::Models::Transaction::Source::LoanDistribution, nil]
         optional :loan_distribution, -> { Increase::Transaction::Source::LoanDistribution }, nil?: true
 
+        # @!attribute loan_draw
+        #   A Loan Draw Account Settlement object. This field will be present in the JSON
+        #   response if and only if `category` is equal to `loan_draw`. A Loan Draw Account
+        #   Settlement is created when a Loan Draw deposits funds into an Account.
+        #
+        #   @return [Hash{Symbol=>Object}, nil]
+        optional :loan_draw, Increase::Internal::Type::HashOf[Increase::Internal::Type::Unknown], nil?: true
+
+        # @!attribute loan_payment
+        #   A Loan Payment Account Settlement object. This field will be present in the JSON
+        #   response if and only if `category` is equal to `loan_payment`. A Loan Payment
+        #   Account Settlement is created when a Loan Payment moves funds out of an Account.
+        #
+        #   @return [Hash{Symbol=>Object}, nil]
+        optional :loan_payment,
+                 Increase::Internal::Type::HashOf[Increase::Internal::Type::Unknown],
+                 nil?: true
+
         # @!attribute loan_purchase
         #   A Loan Purchase Offer Purchase object. This field will be present in the JSON
         #   response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
@@ -565,8 +583,8 @@ module Increase
         optional :loan_purchase, -> { Increase::Transaction::Source::LoanPurchase }, nil?: true
 
         # @!attribute other
-        #   If the category of this Transaction source is equal to `other`, this field will
-        #   contain an empty object, otherwise it will contain null.
+        #   If the category of this object is equal to `other`, this field will contain an
+        #   empty object, otherwise it will contain null.
         #
         #   @return [Increase::Models::Transaction::Source::Other, nil]
         optional :other, -> { Increase::Transaction::Source::Other }, nil?: true
@@ -645,7 +663,7 @@ module Increase
                  },
                  nil?: true
 
-        # @!method initialize(category:, account_revenue_payment: nil, account_transfer_intention: nil, ach_transfer_intention: nil, ach_transfer_rejection: nil, ach_transfer_return: nil, blockchain_offramp_transfer_settlement: nil, blockchain_onramp_transfer_intention: nil, card_dispute_acceptance: nil, card_dispute_financial: nil, card_dispute_loss: nil, card_dispute_provisional_credit: nil, card_financial: nil, card_push_transfer_acceptance: nil, card_refund: nil, card_revenue_payment: nil, card_settlement: nil, cashback_payment: nil, check_deposit_acceptance: nil, check_deposit_return: nil, check_transfer_deposit: nil, fednow_transfer_acknowledgement: nil, fednow_transfer_return: nil, fee_payment: nil, inbound_ach_transfer: nil, inbound_ach_transfer_return_intention: nil, inbound_check_adjustment: nil, inbound_check_deposit_return_intention: nil, inbound_fednow_transfer_confirmation: nil, inbound_fednow_transfer_return_acknowledgement: nil, inbound_real_time_payments_transfer_confirmation: nil, inbound_wire_reversal: nil, inbound_wire_transfer: nil, inbound_wire_transfer_reversal: nil, interest_payment: nil, internal_source: nil, loan_distribution: nil, loan_purchase: nil, other: nil, real_time_payments_transfer_acknowledgement: nil, sample_funds: nil, sepa_instant_transfer_acceptance: nil, swift_transfer_intention: nil, swift_transfer_return: nil, uk_faster_payment_system_transfer_acceptance: nil, wire_transfer_intention: nil)
+        # @!method initialize(category:, account_revenue_payment: nil, account_transfer_intention: nil, ach_transfer_intention: nil, ach_transfer_rejection: nil, ach_transfer_return: nil, blockchain_offramp_transfer_settlement: nil, blockchain_onramp_transfer_intention: nil, card_dispute_acceptance: nil, card_dispute_financial: nil, card_dispute_loss: nil, card_dispute_provisional_credit: nil, card_financial: nil, card_push_transfer_acceptance: nil, card_refund: nil, card_revenue_payment: nil, card_settlement: nil, cashback_payment: nil, check_deposit_acceptance: nil, check_deposit_return: nil, check_transfer_deposit: nil, fednow_transfer_acknowledgement: nil, fednow_transfer_return: nil, fee_payment: nil, inbound_ach_transfer: nil, inbound_ach_transfer_return_intention: nil, inbound_check_adjustment: nil, inbound_check_deposit_return_intention: nil, inbound_fednow_transfer_confirmation: nil, inbound_fednow_transfer_return_acknowledgement: nil, inbound_real_time_payments_transfer_confirmation: nil, inbound_wire_reversal: nil, inbound_wire_transfer: nil, inbound_wire_transfer_reversal: nil, interest_payment: nil, internal_source: nil, loan_distribution: nil, loan_draw: nil, loan_payment: nil, loan_purchase: nil, other: nil, real_time_payments_transfer_acknowledgement: nil, sample_funds: nil, sepa_instant_transfer_acceptance: nil, swift_transfer_intention: nil, swift_transfer_return: nil, uk_faster_payment_system_transfer_acceptance: nil, wire_transfer_intention: nil)
         #   This is an object giving more details on the network-level event that caused the
         #   Transaction. Note that for backwards compatibility reasons, additional
         #   undocumented keys may appear in this object. These should be treated as
@@ -884,6 +902,16 @@ module Increase
         #     returns collected funds on purchased receivables to the owner of those
         #     receivables.
         #
+        #   @param loan_draw [Hash{Symbol=>Object}, nil]
+        #     A Loan Draw Account Settlement object. This field will be present in the JSON
+        #     response if and only if `category` is equal to `loan_draw`. A Loan Draw Account
+        #     Settlement is created when a Loan Draw deposits funds into an Account.
+        #
+        #   @param loan_payment [Hash{Symbol=>Object}, nil]
+        #     A Loan Payment Account Settlement object. This field will be present in the JSON
+        #     response if and only if `category` is equal to `loan_payment`. A Loan Payment
+        #     Account Settlement is created when a Loan Payment moves funds out of an Account.
+        #
         #   @param loan_purchase [Increase::Models::Transaction::Source::LoanPurchase, nil]
         #     A Loan Purchase Offer Purchase object. This field will be present in the JSON
         #     response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
@@ -891,8 +919,8 @@ module Increase
         #     moves the funds out of the source Account.
         #
         #   @param other [Increase::Models::Transaction::Source::Other, nil]
-        #     If the category of this Transaction source is equal to `other`, this field will
-        #     contain an empty object, otherwise it will contain null.
+        #     If the category of this object is equal to `other`, this field will contain an
+        #     empty object, otherwise it will contain null.
         #
         #   @param real_time_payments_transfer_acknowledgement [Increase::Models::Transaction::Source::RealTimePaymentsTransferAcknowledgement, nil]
         #     A Real-Time Payments Transfer Acknowledgement object. This field will be present
@@ -1074,6 +1102,12 @@ module Increase
           # Loan Distribution: details will be under the `loan_distribution` object.
           LOAN_DISTRIBUTION = :loan_distribution
 
+          # Loan Draw Account Settlement: details will be under the `loan_draw` object.
+          LOAN_DRAW = :loan_draw
+
+          # Loan Payment Account Settlement: details will be under the `loan_payment` object.
+          LOAN_PAYMENT = :loan_payment
+
           # The Transaction was made for an undocumented or deprecated reason.
           OTHER = :other
 
@@ -1127,8 +1161,8 @@ module Increase
         # @see Increase::Models::Transaction::Source#account_transfer_intention
         class AccountTransferIntention < Increase::Internal::Type::BaseModel
           # @!attribute amount
-          #   The pending amount in the minor unit of the transaction's currency. For dollars,
-          #   for example, this is cents.
+          #   The amount in the minor unit of the transaction's currency. For dollars, for
+          #   example, this is cents.
           #
           #   @return [Integer]
           required :amount, Integer
@@ -1159,7 +1193,7 @@ module Increase
           required :source_account_id, String
 
           # @!attribute transfer_id
-          #   The identifier of the Account Transfer that led to this Pending Transaction.
+          #   The identifier of the Account Transfer that led to this Transaction.
           #
           #   @return [String]
           required :transfer_id, String
@@ -1171,8 +1205,8 @@ module Increase
           #   decrements the source account, and the other increments the destination account.
           #
           #   @param amount [Integer]
-          #     The pending amount in the minor unit of the transaction's currency. For dollars,
-          #     for example, this is cents.
+          #     The amount in the minor unit of the transaction's currency. For dollars, for
+          #     example, this is cents.
           #
           #   @param currency [Symbol, Increase::Models::Transaction::Source::AccountTransferIntention::Currency]
           #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the destination
@@ -1185,7 +1219,7 @@ module Increase
           #
           #   @param source_account_id [String] The identifier of the Account from where the Account Transfer was sent.
           #
-          #   @param transfer_id [String] The identifier of the Account Transfer that led to this Pending Transaction.
+          #   @param transfer_id [String] The identifier of the Account Transfer that led to this Transaction.
 
           # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the destination
           # account currency.
@@ -1289,7 +1323,7 @@ module Increase
 
           # @!attribute created_at
           #   The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-          #   the transfer was created.
+          #   the return was created.
           #
           #   @return [Time]
           required :created_at, Time
@@ -1349,7 +1383,7 @@ module Increase
           #
           #   @param created_at [Time]
           #     The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-          #     the transfer was created.
+          #     the return was created.
           #
           #   @param raw_return_reason_code [String] The three character ACH return code, in the range R01 to R85.
           #
@@ -1961,8 +1995,8 @@ module Increase
           required :additional_amounts, -> { Increase::Transaction::Source::CardFinancial::AdditionalAmounts }
 
           # @!attribute amount
-          #   The pending amount in the minor unit of the transaction's currency. For dollars,
-          #   for example, this is cents.
+          #   The amount in the minor unit of the transaction's currency. For dollars, for
+          #   example, this is cents.
           #
           #   @return [Integer]
           required :amount, Integer
@@ -2067,7 +2101,7 @@ module Increase
           required :physical_card_id, String, nil?: true
 
           # @!attribute presentment_amount
-          #   The pending amount in the minor unit of the transaction's presentment currency.
+          #   The amount in the minor unit of the transaction's presentment currency.
           #
           #   @return [Integer]
           required :presentment_amount, Integer
@@ -2150,8 +2184,8 @@ module Increase
           #     more detailed information about the transaction.
           #
           #   @param amount [Integer]
-          #     The pending amount in the minor unit of the transaction's currency. For dollars,
-          #     for example, this is cents.
+          #     The amount in the minor unit of the transaction's currency. For dollars, for
+          #     example, this is cents.
           #
           #   @param card_payment_id [String] The ID of the Card Payment this transaction belongs to.
           #
@@ -2203,7 +2237,7 @@ module Increase
           #     that was used.
           #
           #   @param presentment_amount [Integer]
-          #     The pending amount in the minor unit of the transaction's presentment currency.
+          #     The amount in the minor unit of the transaction's presentment currency.
           #
           #   @param presentment_currency [String]
           #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the
@@ -2779,6 +2813,16 @@ module Increase
                        },
                        nil?: true
 
+              # @!attribute fleet
+              #   Fleet details reported by the merchant with the authorization request. The
+              #   quantity and type of fuel are not known until fueling completes and are reported
+              #   on the Card Fuel Confirmation and Card Settlement.
+              #
+              #   @return [Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet, nil]
+              required :fleet,
+                       -> { Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet },
+                       nil?: true
+
               # @!attribute point_of_service_entry_mode
               #   The method used to enter the cardholder's primary account number and card
               #   expiration date.
@@ -2815,13 +2859,18 @@ module Increase
                        },
                        nil?: true
 
-              # @!method initialize(electronic_commerce_indicator:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
+              # @!method initialize(electronic_commerce_indicator:, fleet:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
               #   Fields specific to the `visa` network.
               #
               #   @param electronic_commerce_indicator [Symbol, Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::ElectronicCommerceIndicator, nil]
               #     For electronic commerce transactions, this identifies the level of security used
               #     in obtaining the customer's payment credential. For mail or telephone order
               #     transactions, identifies the type of mail or telephone order.
+              #
+              #   @param fleet [Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet, nil]
+              #     Fleet details reported by the merchant with the authorization request. The
+              #     quantity and type of fuel are not known until fueling completes and are reported
+              #     on the Card Fuel Confirmation and Card Settlement.
               #
               #   @param point_of_service_entry_mode [Symbol, Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::PointOfServiceEntryMode, nil]
               #     The method used to enter the cardholder's primary account number and card
@@ -2873,6 +2922,31 @@ module Increase
 
                 # @!method self.values
                 #   @return [Array<Symbol>]
+              end
+
+              # @see Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa#fleet
+              class Fleet < Increase::Internal::Type::BaseModel
+                # @!attribute driver_or_vehicle_identifier
+                #   The driver or vehicle identifier entered at the terminal.
+                #
+                #   @return [String, nil]
+                required :driver_or_vehicle_identifier, String, nil?: true
+
+                # @!attribute odometer_reading
+                #   The odometer reading entered at the terminal.
+                #
+                #   @return [Integer, nil]
+                required :odometer_reading, Integer, nil?: true
+
+                # @!method initialize(driver_or_vehicle_identifier:, odometer_reading:)
+                #   Fleet details reported by the merchant with the authorization request. The
+                #   quantity and type of fuel are not known until fueling completes and are reported
+                #   on the Card Fuel Confirmation and Card Settlement.
+                #
+                #   @param driver_or_vehicle_identifier [String, nil]
+                #     The driver or vehicle identifier entered at the terminal.
+                #
+                #   @param odometer_reading [Integer, nil] The odometer reading entered at the terminal.
               end
 
               # The method used to enter the cardholder's primary account number and card
@@ -3104,8 +3178,8 @@ module Increase
             required :created_at, Time
 
             # @!attribute currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #   reimbursement.
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #   currency.
             #
             #   @return [Symbol, Increase::Models::Transaction::Source::CardFinancial::SchemeFee::Currency]
             required :currency, enum: -> { Increase::Transaction::Source::CardFinancial::SchemeFee::Currency }
@@ -3138,8 +3212,8 @@ module Increase
             #     created.
             #
             #   @param currency [Symbol, Increase::Models::Transaction::Source::CardFinancial::SchemeFee::Currency]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #     reimbursement.
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #     currency.
             #
             #   @param fee_type [Symbol, Increase::Models::Transaction::Source::CardFinancial::SchemeFee::FeeType]
             #     The type of fee being assessed.
@@ -3152,8 +3226,8 @@ module Increase
             #     The variable rate component of the fee, if applicable, given as a decimal (e.g.,
             #     0.015 for 1.5%).
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             #
             # @see Increase::Models::Transaction::Source::CardFinancial::SchemeFee#currency
             module Currency
@@ -3912,7 +3986,7 @@ module Increase
             required :acquirer_business_id, String
 
             # @!attribute acquirer_reference_number
-            #   A globally unique identifier for this settlement.
+            #   A globally unique identifier for this refund.
             #
             #   @return [String]
             required :acquirer_reference_number, String
@@ -3938,7 +4012,7 @@ module Increase
             #     A network assigned business ID that identifies the acquirer that processed this
             #     transaction.
             #
-            #   @param acquirer_reference_number [String] A globally unique identifier for this settlement.
+            #   @param acquirer_reference_number [String] A globally unique identifier for this refund.
             #
             #   @param authorization_identification_response [String, nil]
             #     The randomly generated 6-character Authorization Identification Response code
@@ -4005,7 +4079,7 @@ module Increase
             required :national_tax_amount, Integer, nil?: true
 
             # @!attribute national_tax_currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
             #   assessed.
             #
             #   @return [String, nil]
@@ -4062,7 +4136,7 @@ module Increase
             #   @param national_tax_amount [Integer, nil] The national tax amount in minor units.
             #
             #   @param national_tax_currency [String, nil]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
             #     assessed.
             #
             #   @param purchase_identifier [String, nil]
@@ -6327,8 +6401,8 @@ module Increase
             required :created_at, Time
 
             # @!attribute currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #   reimbursement.
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #   currency.
             #
             #   @return [Symbol, Increase::Models::Transaction::Source::CardRefund::SchemeFee::Currency]
             required :currency, enum: -> { Increase::Transaction::Source::CardRefund::SchemeFee::Currency }
@@ -6361,8 +6435,8 @@ module Increase
             #     created.
             #
             #   @param currency [Symbol, Increase::Models::Transaction::Source::CardRefund::SchemeFee::Currency]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #     reimbursement.
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #     currency.
             #
             #   @param fee_type [Symbol, Increase::Models::Transaction::Source::CardRefund::SchemeFee::FeeType]
             #     The type of fee being assessed.
@@ -6375,8 +6449,8 @@ module Increase
             #     The variable rate component of the fee, if applicable, given as a decimal (e.g.,
             #     0.015 for 1.5%).
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             #
             # @see Increase::Models::Transaction::Source::CardRefund::SchemeFee#currency
             module Currency
@@ -6698,7 +6772,7 @@ module Increase
           required :network, enum: -> { Increase::Transaction::Source::CardSettlement::Network }
 
           # @!attribute network_identifiers
-          #   Network-specific identifiers for this refund.
+          #   Network-specific identifiers for this settlement.
           #
           #   @return [Increase::Models::Transaction::Source::CardSettlement::NetworkIdentifiers]
           required :network_identifiers, -> { Increase::Transaction::Source::CardSettlement::NetworkIdentifiers }
@@ -6810,7 +6884,7 @@ module Increase
           #     The card network on which this transaction was processed.
           #
           #   @param network_identifiers [Increase::Models::Transaction::Source::CardSettlement::NetworkIdentifiers]
-          #     Network-specific identifiers for this refund.
+          #     Network-specific identifiers for this settlement.
           #
           #   @param pending_transaction_id [String, nil]
           #     The identifier of the Pending Transaction associated with this Transaction.
@@ -7048,7 +7122,7 @@ module Increase
             required :transaction_id, String, nil?: true
 
             # @!method initialize(acquirer_business_id:, acquirer_reference_number:, authorization_identification_response:, transaction_id:)
-            #   Network-specific identifiers for this refund.
+            #   Network-specific identifiers for this settlement.
             #
             #   @param acquirer_business_id [String]
             #     A network assigned business ID that identifies the acquirer that processed this
@@ -7119,7 +7193,7 @@ module Increase
             required :national_tax_amount, Integer, nil?: true
 
             # @!attribute national_tax_currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
             #   assessed.
             #
             #   @return [String, nil]
@@ -7174,7 +7248,7 @@ module Increase
             #   @param national_tax_amount [Integer, nil] The national tax amount in minor units.
             #
             #   @param national_tax_currency [String, nil]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
             #     assessed.
             #
             #   @param purchase_identifier [String, nil]
@@ -9441,8 +9515,8 @@ module Increase
             required :created_at, Time
 
             # @!attribute currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #   reimbursement.
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #   currency.
             #
             #   @return [Symbol, Increase::Models::Transaction::Source::CardSettlement::SchemeFee::Currency]
             required :currency, enum: -> { Increase::Transaction::Source::CardSettlement::SchemeFee::Currency }
@@ -9475,8 +9549,8 @@ module Increase
             #     created.
             #
             #   @param currency [Symbol, Increase::Models::Transaction::Source::CardSettlement::SchemeFee::Currency]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #     reimbursement.
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #     currency.
             #
             #   @param fee_type [Symbol, Increase::Models::Transaction::Source::CardSettlement::SchemeFee::FeeType]
             #     The type of fee being assessed.
@@ -9489,8 +9563,8 @@ module Increase
             #     The variable rate component of the fee, if applicable, given as a decimal (e.g.,
             #     0.015 for 1.5%).
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             #
             # @see Increase::Models::Transaction::Source::CardSettlement::SchemeFee#currency
             module Currency
@@ -11443,8 +11517,8 @@ module Increase
         # @see Increase::Models::Transaction::Source#other
         class Other < Increase::Internal::Type::BaseModel
           # @!method initialize
-          #   If the category of this Transaction source is equal to `other`, this field will
-          #   contain an empty object, otherwise it will contain null.
+          #   If the category of this object is equal to `other`, this field will contain an
+          #   empty object, otherwise it will contain null.
         end
 
         # @see Increase::Models::Transaction::Source#real_time_payments_transfer_acknowledgement

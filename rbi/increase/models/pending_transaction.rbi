@@ -507,8 +507,8 @@ module Increase
         end
         attr_writer :inbound_wire_transfer_reversal
 
-        # If the category of this Transaction source is equal to `other`, this field will
-        # contain an empty object, otherwise it will contain null.
+        # If the category of this object is equal to `other`, this field will contain an
+        # empty object, otherwise it will contain null.
         sig { returns(T.nilable(Increase::PendingTransaction::Source::Other)) }
         attr_reader :other
 
@@ -764,8 +764,8 @@ module Increase
           # An Inbound Wire Transfer Reversal is created when Increase has received a wire
           # and the User requests that it be reversed.
           inbound_wire_transfer_reversal: nil,
-          # If the category of this Transaction source is equal to `other`, this field will
-          # contain an empty object, otherwise it will contain null.
+          # If the category of this object is equal to `other`, this field will contain an
+          # empty object, otherwise it will contain null.
           other: nil,
           # A Real-Time Payments Transfer Instruction object. This field will be present in
           # the JSON response if and only if `category` is equal to
@@ -3031,6 +3031,28 @@ module Increase
               end
               attr_accessor :electronic_commerce_indicator
 
+              # Fleet details reported by the merchant with the authorization request. The
+              # quantity and type of fuel are not known until fueling completes and are reported
+              # on the Card Fuel Confirmation and Card Settlement.
+              sig do
+                returns(
+                  T.nilable(
+                    Increase::PendingTransaction::Source::CardAuthorization::NetworkDetails::Visa::Fleet
+                  )
+                )
+              end
+              attr_reader :fleet
+
+              sig do
+                params(
+                  fleet:
+                    T.nilable(
+                      Increase::PendingTransaction::Source::CardAuthorization::NetworkDetails::Visa::Fleet::OrHash
+                    )
+                ).void
+              end
+              attr_writer :fleet
+
               # The method used to enter the cardholder's primary account number and card
               # expiration date.
               sig do
@@ -3074,6 +3096,10 @@ module Increase
                     T.nilable(
                       Increase::PendingTransaction::Source::CardAuthorization::NetworkDetails::Visa::ElectronicCommerceIndicator::OrSymbol
                     ),
+                  fleet:
+                    T.nilable(
+                      Increase::PendingTransaction::Source::CardAuthorization::NetworkDetails::Visa::Fleet::OrHash
+                    ),
                   point_of_service_entry_mode:
                     T.nilable(
                       Increase::PendingTransaction::Source::CardAuthorization::NetworkDetails::Visa::PointOfServiceEntryMode::OrSymbol
@@ -3093,6 +3119,10 @@ module Increase
                 # in obtaining the customer's payment credential. For mail or telephone order
                 # transactions, identifies the type of mail or telephone order.
                 electronic_commerce_indicator:,
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                fleet:,
                 # The method used to enter the cardholder's primary account number and card
                 # expiration date.
                 point_of_service_entry_mode:,
@@ -3114,6 +3144,10 @@ module Increase
                     electronic_commerce_indicator:
                       T.nilable(
                         Increase::PendingTransaction::Source::CardAuthorization::NetworkDetails::Visa::ElectronicCommerceIndicator::TaggedSymbol
+                      ),
+                    fleet:
+                      T.nilable(
+                        Increase::PendingTransaction::Source::CardAuthorization::NetworkDetails::Visa::Fleet
                       ),
                     point_of_service_entry_mode:
                       T.nilable(
@@ -3212,6 +3246,52 @@ module Increase
                   )
                 end
                 def self.values
+                end
+              end
+
+              class Fleet < Increase::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      Increase::PendingTransaction::Source::CardAuthorization::NetworkDetails::Visa::Fleet,
+                      Increase::Internal::AnyHash
+                    )
+                  end
+
+                # The driver or vehicle identifier entered at the terminal.
+                sig { returns(T.nilable(String)) }
+                attr_accessor :driver_or_vehicle_identifier
+
+                # The odometer reading entered at the terminal.
+                sig { returns(T.nilable(Integer)) }
+                attr_accessor :odometer_reading
+
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                sig do
+                  params(
+                    driver_or_vehicle_identifier: T.nilable(String),
+                    odometer_reading: T.nilable(Integer)
+                  ).returns(T.attached_class)
+                end
+                def self.new(
+                  # The driver or vehicle identifier entered at the terminal.
+                  driver_or_vehicle_identifier:,
+                  # The odometer reading entered at the terminal.
+                  odometer_reading:
+                )
+                end
+
+                sig do
+                  override.returns(
+                    {
+                      driver_or_vehicle_identifier: T.nilable(String),
+                      odometer_reading: T.nilable(Integer)
+                    }
+                  )
+                end
+                def to_hash
                 end
               end
 
@@ -3667,8 +3747,8 @@ module Increase
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             sig do
               returns(
                 Increase::PendingTransaction::Source::CardAuthorization::SchemeFee::Currency::TaggedSymbol
@@ -3712,8 +3792,8 @@ module Increase
               # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
               # created.
               created_at:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-              # reimbursement.
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+              # currency.
               currency:,
               # The type of fee being assessed.
               fee_type:,
@@ -3743,8 +3823,8 @@ module Increase
             def to_hash
             end
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             module Currency
               extend Increase::Internal::Type::Enum
 
@@ -5120,8 +5200,8 @@ module Increase
               )
             end
 
-          # If the category of this Transaction source is equal to `other`, this field will
-          # contain an empty object, otherwise it will contain null.
+          # If the category of this object is equal to `other`, this field will contain an
+          # empty object, otherwise it will contain null.
           sig { returns(T.attached_class) }
           def self.new
           end

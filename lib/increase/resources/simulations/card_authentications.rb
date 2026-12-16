@@ -10,7 +10,7 @@ module Increase
         #
         # @overload create(card_id:, category: nil, device_channel: nil, merchant_acceptor_id: nil, merchant_category_code: nil, merchant_country: nil, merchant_name: nil, purchase_amount: nil, request_options: {})
         #
-        # @param card_id [String] The identifier of the Card to be authorized.
+        # @param card_id [String] The identifier of the Card to be authenticated.
         #
         # @param category [Symbol, Increase::Models::Simulations::CardAuthenticationCreateParams::Category]
         #   The category of the card authentication attempt.

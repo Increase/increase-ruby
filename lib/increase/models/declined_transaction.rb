@@ -25,7 +25,7 @@ module Increase
 
       # @!attribute created_at
       #   The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date on which the
-      #   Transaction occurred.
+      #   Declined Transaction occurred.
       #
       #   @return [Time]
       required :created_at, Time
@@ -89,7 +89,7 @@ module Increase
       #
       #   @param created_at [Time]
       #     The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date on which the
-      #     Transaction occurred.
+      #     Declined Transaction occurred.
       #
       #   @param currency [Symbol, Increase::Models::DeclinedTransaction::Currency]
       #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the Declined
@@ -210,8 +210,8 @@ module Increase
                  nil?: true
 
         # @!attribute other
-        #   If the category of this Transaction source is equal to `other`, this field will
-        #   contain an empty object, otherwise it will contain null.
+        #   If the category of this object is equal to `other`, this field will contain an
+        #   empty object, otherwise it will contain null.
         #
         #   @return [Increase::Models::DeclinedTransaction::Source::Other, nil]
         optional :other, -> { Increase::DeclinedTransaction::Source::Other }, nil?: true
@@ -261,8 +261,8 @@ module Increase
         #     `inbound_real_time_payments_transfer_decline`.
         #
         #   @param other [Increase::Models::DeclinedTransaction::Source::Other, nil]
-        #     If the category of this Transaction source is equal to `other`, this field will
-        #     contain an empty object, otherwise it will contain null.
+        #     If the category of this object is equal to `other`, this field will contain an
+        #     empty object, otherwise it will contain null.
         #
         #   @param wire_decline [Increase::Models::DeclinedTransaction::Source::WireDecline, nil]
         #     A Wire Decline object. This field will be present in the JSON response if and
@@ -1349,6 +1349,16 @@ module Increase
                        },
                        nil?: true
 
+              # @!attribute fleet
+              #   Fleet details reported by the merchant with the authorization request. The
+              #   quantity and type of fuel are not known until fueling completes and are reported
+              #   on the Card Fuel Confirmation and Card Settlement.
+              #
+              #   @return [Increase::Models::DeclinedTransaction::Source::CardDecline::NetworkDetails::Visa::Fleet, nil]
+              required :fleet,
+                       -> { Increase::DeclinedTransaction::Source::CardDecline::NetworkDetails::Visa::Fleet },
+                       nil?: true
+
               # @!attribute point_of_service_entry_mode
               #   The method used to enter the cardholder's primary account number and card
               #   expiration date.
@@ -1385,13 +1395,18 @@ module Increase
                        },
                        nil?: true
 
-              # @!method initialize(electronic_commerce_indicator:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
+              # @!method initialize(electronic_commerce_indicator:, fleet:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
               #   Fields specific to the `visa` network.
               #
               #   @param electronic_commerce_indicator [Symbol, Increase::Models::DeclinedTransaction::Source::CardDecline::NetworkDetails::Visa::ElectronicCommerceIndicator, nil]
               #     For electronic commerce transactions, this identifies the level of security used
               #     in obtaining the customer's payment credential. For mail or telephone order
               #     transactions, identifies the type of mail or telephone order.
+              #
+              #   @param fleet [Increase::Models::DeclinedTransaction::Source::CardDecline::NetworkDetails::Visa::Fleet, nil]
+              #     Fleet details reported by the merchant with the authorization request. The
+              #     quantity and type of fuel are not known until fueling completes and are reported
+              #     on the Card Fuel Confirmation and Card Settlement.
               #
               #   @param point_of_service_entry_mode [Symbol, Increase::Models::DeclinedTransaction::Source::CardDecline::NetworkDetails::Visa::PointOfServiceEntryMode, nil]
               #     The method used to enter the cardholder's primary account number and card
@@ -1443,6 +1458,31 @@ module Increase
 
                 # @!method self.values
                 #   @return [Array<Symbol>]
+              end
+
+              # @see Increase::Models::DeclinedTransaction::Source::CardDecline::NetworkDetails::Visa#fleet
+              class Fleet < Increase::Internal::Type::BaseModel
+                # @!attribute driver_or_vehicle_identifier
+                #   The driver or vehicle identifier entered at the terminal.
+                #
+                #   @return [String, nil]
+                required :driver_or_vehicle_identifier, String, nil?: true
+
+                # @!attribute odometer_reading
+                #   The odometer reading entered at the terminal.
+                #
+                #   @return [Integer, nil]
+                required :odometer_reading, Integer, nil?: true
+
+                # @!method initialize(driver_or_vehicle_identifier:, odometer_reading:)
+                #   Fleet details reported by the merchant with the authorization request. The
+                #   quantity and type of fuel are not known until fueling completes and are reported
+                #   on the Card Fuel Confirmation and Card Settlement.
+                #
+                #   @param driver_or_vehicle_identifier [String, nil]
+                #     The driver or vehicle identifier entered at the terminal.
+                #
+                #   @param odometer_reading [Integer, nil] The odometer reading entered at the terminal.
               end
 
               # The method used to enter the cardholder's primary account number and card
@@ -1779,8 +1819,8 @@ module Increase
             required :created_at, Time
 
             # @!attribute currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #   reimbursement.
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #   currency.
             #
             #   @return [Symbol, Increase::Models::DeclinedTransaction::Source::CardDecline::SchemeFee::Currency]
             required :currency, enum: -> { Increase::DeclinedTransaction::Source::CardDecline::SchemeFee::Currency }
@@ -1813,8 +1853,8 @@ module Increase
             #     created.
             #
             #   @param currency [Symbol, Increase::Models::DeclinedTransaction::Source::CardDecline::SchemeFee::Currency]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #     reimbursement.
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #     currency.
             #
             #   @param fee_type [Symbol, Increase::Models::DeclinedTransaction::Source::CardDecline::SchemeFee::FeeType]
             #     The type of fee being assessed.
@@ -1827,8 +1867,8 @@ module Increase
             #     The variable rate component of the fee, if applicable, given as a decimal (e.g.,
             #     0.015 for 1.5%).
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             #
             # @see Increase::Models::DeclinedTransaction::Source::CardDecline::SchemeFee#currency
             module Currency
@@ -2635,8 +2675,8 @@ module Increase
         # @see Increase::Models::DeclinedTransaction::Source#other
         class Other < Increase::Internal::Type::BaseModel
           # @!method initialize
-          #   If the category of this Transaction source is equal to `other`, this field will
-          #   contain an empty object, otherwise it will contain null.
+          #   If the category of this object is equal to `other`, this field will contain an
+          #   empty object, otherwise it will contain null.
         end
 
         # @see Increase::Models::DeclinedTransaction::Source#wire_decline

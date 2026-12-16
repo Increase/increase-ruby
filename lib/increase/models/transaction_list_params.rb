@@ -218,6 +218,12 @@ module Increase
           # Loan Distribution: details will be under the `loan_distribution` object.
           LOAN_DISTRIBUTION = :loan_distribution
 
+          # Loan Draw Account Settlement: details will be under the `loan_draw` object.
+          LOAN_DRAW = :loan_draw
+
+          # Loan Payment Account Settlement: details will be under the `loan_payment` object.
+          LOAN_PAYMENT = :loan_payment
+
           # The Transaction was made for an undocumented or deprecated reason.
           OTHER = :other
 

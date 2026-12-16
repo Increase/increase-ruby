@@ -212,6 +212,13 @@ module Increase
                 Increase::Simulations::FednowTransferCompleteParams::Rejection::RejectReasonCode::TaggedSymbol
               )
 
+            # The destination financial institution is currently signed off of FedNow. Corresponds to the FedNow reason code `E998`.
+            INSTRUCTED_AGENT_SIGNED_OFF =
+              T.let(
+                :instructed_agent_signed_off,
+                Increase::Simulations::FednowTransferCompleteParams::Rejection::RejectReasonCode::TaggedSymbol
+              )
+
             # The transfer was rejected due to an internal Increase issue. We have been notified.
             PROCESSING_ERROR =
               T.let(

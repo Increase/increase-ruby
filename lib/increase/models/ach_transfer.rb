@@ -1138,7 +1138,7 @@ module Increase
 
         # @!attribute created_at
         #   The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-        #   the transfer was created.
+        #   the return was created.
         #
         #   @return [Time]
         required :created_at, Time
@@ -1191,7 +1191,7 @@ module Increase
         #
         #   @param created_at [Time]
         #     The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-        #     the transfer was created.
+        #     the return was created.
         #
         #   @param raw_return_reason_code [String] The three character ACH return code, in the range R01 to R85.
         #

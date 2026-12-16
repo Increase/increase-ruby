@@ -289,9 +289,9 @@ module Increase
         sig { returns(String) }
         attr_accessor :memo
 
-        # The payee of the check. This will be printed in the Pay to the Order Of portion
-        # of the check. This should be an array of up to 4 elements, each of which
-        # represents a line of the payee.
+        # Identifies who the check is payable to. Each element represents a line. The
+        # lines are printed in the Pay to the Order Of section of the check. Up to 4 lines
+        # can be provided.
         sig do
           returns(
             T::Array[Increase::CheckTransferCreateParams::PhysicalCheck::Payee]
@@ -299,9 +299,8 @@ module Increase
         end
         attr_accessor :payee
 
-        # The payer of the check. This will be printed on the top-left portion of the
-        # check. This should be an array of up to 4 elements, each of which represents a
-        # line of the payer.
+        # Identifies who is paying the check. Each element represents a line. The lines
+        # are printed in the top-left corner of the check. Up to 4 lines can be provided.
         sig do
           returns(
             T::Array[Increase::CheckTransferCreateParams::PhysicalCheck::Payer]
@@ -445,13 +444,12 @@ module Increase
           mailing_address:,
           # The descriptor that will be printed on the memo field on the check.
           memo:,
-          # The payee of the check. This will be printed in the Pay to the Order Of portion
-          # of the check. This should be an array of up to 4 elements, each of which
-          # represents a line of the payee.
+          # Identifies who the check is payable to. Each element represents a line. The
+          # lines are printed in the Pay to the Order Of section of the check. Up to 4 lines
+          # can be provided.
           payee:,
-          # The payer of the check. This will be printed on the top-left portion of the
-          # check. This should be an array of up to 4 elements, each of which represents a
-          # line of the payer.
+          # Identifies who is paying the check. Each element represents a line. The lines
+          # are printed in the top-left corner of the check. Up to 4 lines can be provided.
           payer:,
           # The ID of a File to be attached to the check. This must have
           # `purpose: check_attachment`. For details on pricing and restrictions, see
@@ -619,13 +617,13 @@ module Increase
               )
             end
 
-          # The contents of the line.
+          # The contents of the line. The content will not wrap.
           sig { returns(String) }
           attr_accessor :contents
 
           sig { params(contents: String).returns(T.attached_class) }
           def self.new(
-            # The contents of the line.
+            # The contents of the line. The content will not wrap.
             contents:
           )
           end
@@ -644,13 +642,13 @@ module Increase
               )
             end
 
-          # The contents of the line.
+          # The contents of the line. The content will not wrap.
           sig { returns(String) }
           attr_accessor :contents
 
           sig { params(contents: String).returns(T.attached_class) }
           def self.new(
-            # The contents of the line.
+            # The contents of the line. The content will not wrap.
             contents:
           )
           end
@@ -853,7 +851,7 @@ module Increase
 
         # The pay-to name you will print on the check. If provided, this is used for
         # [Positive Pay](/documentation/positive-pay). If this is omitted, Increase will
-        # be unable to validate the payer name when the check is deposited.
+        # be unable to validate the payee name when the check is deposited.
         sig { returns(T.nilable(String)) }
         attr_reader :recipient_name
 
@@ -867,7 +865,7 @@ module Increase
         def self.new(
           # The pay-to name you will print on the check. If provided, this is used for
           # [Positive Pay](/documentation/positive-pay). If this is omitted, Increase will
-          # be unable to validate the payer name when the check is deposited.
+          # be unable to validate the payee name when the check is deposited.
           recipient_name: nil
         )
         end

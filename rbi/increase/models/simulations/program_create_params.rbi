@@ -51,7 +51,7 @@ module Increase
         sig { params(loan_accounts_require_loan_offers: T::Boolean).void }
         attr_writer :loan_accounts_require_loan_offers
 
-        # The identifier of the Account the Program should be added to.
+        # The identifier of the Account to use as the Program's reserve account.
         sig { returns(T.nilable(String)) }
         attr_reader :reserve_account_id
 
@@ -78,7 +78,7 @@ module Increase
           # Whether opening a loan Account under this Program requires an accepted Loan
           # Offer. Requires `lending_maximum_extendable_credit`. Defaults to `false`.
           loan_accounts_require_loan_offers: nil,
-          # The identifier of the Account the Program should be added to.
+          # The identifier of the Account to use as the Program's reserve account.
           reserve_account_id: nil,
           request_options: {}
         )

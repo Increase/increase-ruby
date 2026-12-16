@@ -570,6 +570,9 @@ module Increase
           # There was a timeout processing the transfer. Corresponds to the FedNow reason code `E997`.
           TIMEOUT = :timeout
 
+          # The destination financial institution is currently signed off of FedNow. Corresponds to the FedNow reason code `E998`.
+          INSTRUCTED_AGENT_SIGNED_OFF = :instructed_agent_signed_off
+
           # The transfer was rejected due to an internal Increase issue. We have been notified.
           PROCESSING_ERROR = :processing_error
 

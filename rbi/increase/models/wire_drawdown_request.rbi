@@ -85,7 +85,7 @@ module Increase
       attr_accessor :end_to_end_identification
 
       # If the recipient fulfills the drawdown request by sending funds, then this will
-      # be the identifier of the corresponding Transaction.
+      # be the identifier of the corresponding Inbound Wire Transfer.
       sig { returns(T.nilable(String)) }
       attr_accessor :fulfillment_inbound_wire_transfer_id
 
@@ -208,7 +208,7 @@ module Increase
         # subsequent wire transfer.
         end_to_end_identification:,
         # If the recipient fulfills the drawdown request by sending funds, then this will
-        # be the identifier of the corresponding Transaction.
+        # be the identifier of the corresponding Inbound Wire Transfer.
         fulfillment_inbound_wire_transfer_id:,
         # The idempotency key you chose for this object. This value is unique across
         # Increase and is used to ensure that a request is only processed once. Learn more

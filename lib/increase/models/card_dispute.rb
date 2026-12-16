@@ -469,16 +469,16 @@ module Increase
 
         class NetworkEvent < Increase::Internal::Type::BaseModel
           # @!attribute attachment_files
-          #   The files attached to the Visa Card Dispute User Submission.
+          #   The files attached to the Visa Card Dispute Network Event.
           #
           #   @return [Array<Increase::Models::CardDispute::Visa::NetworkEvent::AttachmentFile>]
           required :attachment_files,
                    -> { Increase::Internal::Type::ArrayOf[Increase::CardDispute::Visa::NetworkEvent::AttachmentFile] }
 
           # @!attribute category
-          #   The category of the user submission. We may add additional possible values for
-          #   this enum over time; your application should be able to handle such additions
-          #   gracefully.
+          #   The category of the Visa Card Dispute Network Event. We may add additional
+          #   possible values for this enum over time; your application should be able to
+          #   handle such additions gracefully.
           #
           #   @return [Symbol, Increase::Models::CardDispute::Visa::NetworkEvent::Category]
           required :category, enum: -> { Increase::CardDispute::Visa::NetworkEvent::Category }
@@ -556,7 +556,7 @@ module Increase
           #   field will be present in the JSON response if and only if `category` is equal to
           #   `merchant_prearbitration_received`. Contains the details specific to a merchant
           #   prearbitration received Visa Card Dispute Network Event, which represents that
-          #   the merchant has issued a prearbitration request in the user's favor.
+          #   the merchant has issued a prearbitration request.
           #
           #   @return [Increase::Models::CardDispute::Visa::NetworkEvent::MerchantPrearbitrationReceived, nil]
           optional :merchant_prearbitration_received,
@@ -660,12 +660,12 @@ module Increase
 
           # @!method initialize(attachment_files:, category:, created_at:, dispute_financial_account_id:, dispute_financial_transaction_id:, chargeback_accepted: nil, chargeback_submitted: nil, chargeback_timed_out: nil, merchant_prearbitration_decline_submitted: nil, merchant_prearbitration_received: nil, merchant_prearbitration_timed_out: nil, represented: nil, representment_timed_out: nil, user_prearbitration_accepted: nil, user_prearbitration_declined: nil, user_prearbitration_submitted: nil, user_prearbitration_timed_out: nil, user_withdrawal_submitted: nil)
           #   @param attachment_files [Array<Increase::Models::CardDispute::Visa::NetworkEvent::AttachmentFile>]
-          #     The files attached to the Visa Card Dispute User Submission.
+          #     The files attached to the Visa Card Dispute Network Event.
           #
           #   @param category [Symbol, Increase::Models::CardDispute::Visa::NetworkEvent::Category]
-          #     The category of the user submission. We may add additional possible values for
-          #     this enum over time; your application should be able to handle such additions
-          #     gracefully.
+          #     The category of the Visa Card Dispute Network Event. We may add additional
+          #     possible values for this enum over time; your application should be able to
+          #     handle such additions gracefully.
           #
           #   @param created_at [Time]
           #     The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
@@ -711,7 +711,7 @@ module Increase
           #     field will be present in the JSON response if and only if `category` is equal to
           #     `merchant_prearbitration_received`. Contains the details specific to a merchant
           #     prearbitration received Visa Card Dispute Network Event, which represents that
-          #     the merchant has issued a prearbitration request in the user's favor.
+          #     the merchant has issued a prearbitration request.
           #
           #   @param merchant_prearbitration_timed_out [Increase::Models::CardDispute::Visa::NetworkEvent::MerchantPrearbitrationTimedOut, nil]
           #     A Card Dispute Merchant Pre-Arbitration Timed Out Visa Network Event object.
@@ -781,9 +781,9 @@ module Increase
             #   @param file_id [String] The ID of the file attached to the Card Dispute.
           end
 
-          # The category of the user submission. We may add additional possible values for
-          # this enum over time; your application should be able to handle such additions
-          # gracefully.
+          # The category of the Visa Card Dispute Network Event. We may add additional
+          # possible values for this enum over time; your application should be able to
+          # handle such additions gracefully.
           #
           # @see Increase::Models::CardDispute::Visa::NetworkEvent#category
           module Category
@@ -963,7 +963,7 @@ module Increase
                      nil?: true
 
             # @!attribute reason
-            #   The reason the merchant re-presented the dispute.
+            #   The reason the merchant issued a pre-arbitration request.
             #
             #   @return [Symbol, Increase::Models::CardDispute::Visa::NetworkEvent::MerchantPrearbitrationReceived::Reason]
             required :reason,
@@ -974,7 +974,7 @@ module Increase
             #   field will be present in the JSON response if and only if `category` is equal to
             #   `merchant_prearbitration_received`. Contains the details specific to a merchant
             #   prearbitration received Visa Card Dispute Network Event, which represents that
-            #   the merchant has issued a prearbitration request in the user's favor.
+            #   the merchant has issued a prearbitration request.
             #
             #   @param cardholder_no_longer_disputes [Increase::Models::CardDispute::Visa::NetworkEvent::MerchantPrearbitrationReceived::CardholderNoLongerDisputes, nil]
             #     Cardholder no longer disputes details. Present if and only if `reason` is
@@ -1008,7 +1008,7 @@ module Increase
             #     is `prior_undisputed_non_fraud_transactions`.
             #
             #   @param reason [Symbol, Increase::Models::CardDispute::Visa::NetworkEvent::MerchantPrearbitrationReceived::Reason]
-            #     The reason the merchant re-presented the dispute.
+            #     The reason the merchant issued a pre-arbitration request.
 
             # @see Increase::Models::CardDispute::Visa::NetworkEvent::MerchantPrearbitrationReceived#cardholder_no_longer_disputes
             class CardholderNoLongerDisputes < Increase::Internal::Type::BaseModel
@@ -1275,7 +1275,7 @@ module Increase
               #     merchant.
             end
 
-            # The reason the merchant re-presented the dispute.
+            # The reason the merchant issued a pre-arbitration request.
             #
             # @see Increase::Models::CardDispute::Visa::NetworkEvent::MerchantPrearbitrationReceived#reason
             module Reason
@@ -4025,6 +4025,16 @@ module Increase
               required :merchant_resolution_attempted,
                        enum: -> { Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::MerchantResolutionAttempted }
 
+              # @!attribute never_delivered
+              #   Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
+              #
+              #   @return [Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered, nil]
+              required :never_delivered,
+                       -> {
+                         Increase::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered
+                       },
+                       nil?: true
+
               # @!attribute no_cancellation
               #   No cancellation. Present if and only if `cancellation_outcome` is
               #   `no_cancellation`.
@@ -4042,7 +4052,7 @@ module Increase
               #   @return [String]
               required :purchase_info_and_explanation, String
 
-              # @!method initialize(cancellation_outcome:, cardholder_cancellation_prior_to_expected_receipt:, delayed:, delivered_to_wrong_location:, delivery_issue:, last_expected_receipt_at:, merchant_cancellation:, merchant_resolution_attempted:, no_cancellation:, purchase_info_and_explanation:)
+              # @!method initialize(cancellation_outcome:, cardholder_cancellation_prior_to_expected_receipt:, delayed:, delivered_to_wrong_location:, delivery_issue:, last_expected_receipt_at:, merchant_cancellation:, merchant_resolution_attempted:, never_delivered:, no_cancellation:, purchase_info_and_explanation:)
               #   Merchandise not received. Present if and only if `category` is
               #   `consumer_merchandise_not_received`.
               #
@@ -4071,6 +4081,9 @@ module Increase
               #
               #   @param merchant_resolution_attempted [Symbol, Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::MerchantResolutionAttempted]
               #     Merchant resolution attempted.
+              #
+              #   @param never_delivered [Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NeverDelivered, nil]
+              #     Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
               #
               #   @param no_cancellation [Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived::NoCancellation, nil]
               #     No cancellation. Present if and only if `cancellation_outcome` is
@@ -4265,11 +4278,14 @@ module Increase
               module DeliveryIssue
                 extend Increase::Internal::Type::Enum
 
-                # Delayed.
+                # The merchandise was delivered, but after the last expected receipt date.
                 DELAYED = :delayed
 
-                # Delivered to wrong location.
+                # The merchandise was delivered to a location other than the one agreed with the merchant.
                 DELIVERED_TO_WRONG_LOCATION = :delivered_to_wrong_location
+
+                # The merchandise was not delivered by the last expected receipt date.
+                NEVER_DELIVERED = :never_delivered
 
                 # @!method self.values
                 #   @return [Array<Symbol>]
@@ -4304,6 +4320,12 @@ module Increase
 
                 # @!method self.values
                 #   @return [Array<Symbol>]
+              end
+
+              # @see Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived#never_delivered
+              class NeverDelivered < Increase::Internal::Type::BaseModel
+                # @!method initialize
+                #   Never delivered. Present if and only if `delivery_issue` is `never_delivered`.
               end
 
               # @see Increase::Models::CardDispute::Visa::UserSubmission::Chargeback::ConsumerMerchandiseNotReceived#no_cancellation

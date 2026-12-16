@@ -1709,6 +1709,7 @@ module Increase
             delayed: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::Delayed,
             delivered_to_wrong_location: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::DeliveredToWrongLocation,
             merchant_cancellation: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::MerchantCancellation,
+            never_delivered: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::NeverDelivered,
             no_cancellation: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::NoCancellation
           }
 
@@ -1747,6 +1748,12 @@ module Increase
             Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::MerchantCancellation
           ) -> Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::MerchantCancellation
 
+          attr_reader never_delivered: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::NeverDelivered?
+
+          def never_delivered=: (
+            Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::NeverDelivered
+          ) -> Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::NeverDelivered
+
           attr_reader no_cancellation: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::NoCancellation?
 
           def no_cancellation=: (
@@ -1763,6 +1770,7 @@ module Increase
             ?delayed: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::Delayed,
             ?delivered_to_wrong_location: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::DeliveredToWrongLocation,
             ?merchant_cancellation: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::MerchantCancellation,
+            ?never_delivered: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::NeverDelivered,
             ?no_cancellation: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::NoCancellation
           ) -> void
 
@@ -1776,6 +1784,7 @@ module Increase
             delayed: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::Delayed,
             delivered_to_wrong_location: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::DeliveredToWrongLocation,
             merchant_cancellation: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::MerchantCancellation,
+            never_delivered: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::NeverDelivered,
             no_cancellation: Increase::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::NoCancellation
           }
 
@@ -1799,16 +1808,20 @@ module Increase
             def self?.values: -> ::Array[Increase::Models::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::cancellation_outcome]
           end
 
-          type delivery_issue = :delayed | :delivered_to_wrong_location
+          type delivery_issue =
+            :delayed | :delivered_to_wrong_location | :never_delivered
 
           module DeliveryIssue
             extend Increase::Internal::Type::Enum
 
-            # Delayed.
+            # The merchandise was delivered, but after the last expected receipt date.
             DELAYED: :delayed
 
-            # Delivered to wrong location.
+            # The merchandise was delivered to a location other than the one agreed with the merchant.
             DELIVERED_TO_WRONG_LOCATION: :delivered_to_wrong_location
+
+            # The merchandise was not delivered by the last expected receipt date.
+            NEVER_DELIVERED: :never_delivered
 
             def self?.values: -> ::Array[Increase::Models::CardDisputeCreateParams::Visa::ConsumerMerchandiseNotReceived::delivery_issue]
           end
@@ -1964,6 +1977,14 @@ module Increase
             def initialize: (canceled_at: Date) -> void
 
             def to_hash: -> { canceled_at: Date }
+          end
+
+          type never_delivered = {  }
+
+          class NeverDelivered < Increase::Internal::Type::BaseModel
+            def initialize: -> void
+
+            def to_hash: -> {  }
           end
 
           type no_cancellation = {  }

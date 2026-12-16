@@ -15,7 +15,7 @@ module Increase
             )
           end
 
-        # The identifier of the Card to be authorized.
+        # The identifier of the Card to be added to a digital wallet.
         sig { returns(String) }
         attr_accessor :card_id
 
@@ -26,7 +26,7 @@ module Increase
           ).returns(T.attached_class)
         end
         def self.new(
-          # The identifier of the Card to be authorized.
+          # The identifier of the Card to be added to a digital wallet.
           card_id:,
           request_options: {}
         )

@@ -9,7 +9,7 @@ module Increase
       #
       # @param account_number [String] The account number for the destination account.
       #
-      # @param description [String] The name you choose for the Account.
+      # @param description [String] The description you choose to give the external account.
       #
       # @param routing_number [String]
       #   The American Bankers' Association (ABA) Routing Transit Number (RTN) for the

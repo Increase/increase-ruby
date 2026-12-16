@@ -47,7 +47,9 @@ module Increase
         #   A free-form address field set by the sender representing the second line of the
         #   debtor's address.
         #
-        # @param debtor_address_line3 [String] A free-form address field set by the sender.
+        # @param debtor_address_line3 [String]
+        #   A free-form address field set by the sender representing the third line of the
+        #   debtor's address.
         #
         # @param debtor_name [String] A free-form name field set by the sender representing the debtor's name.
         #

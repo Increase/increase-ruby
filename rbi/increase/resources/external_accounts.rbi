@@ -18,7 +18,7 @@ module Increase
       def create(
         # The account number for the destination account.
         account_number:,
-        # The name you choose for the Account.
+        # The description you choose to give the external account.
         description:,
         # The American Bankers' Association (ABA) Routing Transit Number (RTN) for the
         # destination account.

@@ -30,7 +30,7 @@ module Increase
 
       # @!attribute created_at
       #   The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-      #   the transfer was created.
+      #   the Check Deposit was created.
       #
       #   @return [Time]
       required :created_at, Time
@@ -145,7 +145,7 @@ module Increase
       #
       #   @param created_at [Time]
       #     The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-      #     the transfer was created.
+      #     the Check Deposit was created.
       #
       #   @param deposit_acceptance [Increase::Models::CheckDeposit::DepositAcceptance, nil]
       #     Once your deposit is successfully parsed and accepted by Increase, this will
