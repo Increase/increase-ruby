@@ -41,11 +41,11 @@ module Increase
       sig { params(informational_entity_id: String).void }
       attr_writer :informational_entity_id
 
-      # The loan details for the account.
-      sig { returns(T.nilable(Increase::AccountCreateParams::Loan)) }
+      # The Loan that will fund the Account. Required if `funding` is `loan`.
+      sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
       attr_reader :loan
 
-      sig { params(loan: Increase::AccountCreateParams::Loan::OrHash).void }
+      sig { params(loan: T::Hash[Symbol, T.anything]).void }
       attr_writer :loan
 
       # The identifier for the Program that this Account falls under. Required if your
@@ -63,7 +63,7 @@ module Increase
           entity_id: String,
           funding: Increase::AccountCreateParams::Funding::OrSymbol,
           informational_entity_id: String,
-          loan: Increase::AccountCreateParams::Loan::OrHash,
+          loan: T::Hash[Symbol, T.anything],
           program_id: String,
           request_options: Increase::RequestOptions::OrHash
         ).returns(T.attached_class)
@@ -78,7 +78,7 @@ module Increase
         # The identifier of an Entity that, while not owning the Account, is associated
         # with its activity. This is generally the beneficiary of the funds.
         informational_entity_id: nil,
-        # The loan details for the account.
+        # The Loan that will fund the Account. Required if `funding` is `loan`.
         loan: nil,
         # The identifier for the Program that this Account falls under. Required if your
         # Group operates more than one Program. List your [Programs](#programs) to find
@@ -95,7 +95,7 @@ module Increase
             entity_id: String,
             funding: Increase::AccountCreateParams::Funding::OrSymbol,
             informational_entity_id: String,
-            loan: Increase::AccountCreateParams::Loan,
+            loan: T::Hash[Symbol, T.anything],
             program_id: String,
             request_options: Increase::RequestOptions
           }
@@ -126,132 +126,6 @@ module Increase
           )
         end
         def self.values
-        end
-      end
-
-      class Loan < Increase::Internal::Type::BaseModel
-        OrHash =
-          T.type_alias do
-            T.any(
-              Increase::AccountCreateParams::Loan,
-              Increase::Internal::AnyHash
-            )
-          end
-
-        # The maximum amount of money that can be drawn from the Account.
-        sig { returns(Integer) }
-        attr_accessor :credit_limit
-
-        # The number of days after the statement date that the Account can be past due
-        # before being considered delinquent.
-        sig { returns(T.nilable(Integer)) }
-        attr_reader :grace_period_days
-
-        sig { params(grace_period_days: Integer).void }
-        attr_writer :grace_period_days
-
-        # The date on which the loan matures.
-        sig { returns(T.nilable(Date)) }
-        attr_reader :maturity_date
-
-        sig { params(maturity_date: Date).void }
-        attr_writer :maturity_date
-
-        # The day of the month on which the loan statement is generated.
-        sig { returns(T.nilable(Integer)) }
-        attr_reader :statement_day_of_month
-
-        sig { params(statement_day_of_month: Integer).void }
-        attr_writer :statement_day_of_month
-
-        # The type of statement payment for the account.
-        sig do
-          returns(
-            T.nilable(
-              Increase::AccountCreateParams::Loan::StatementPaymentType::OrSymbol
-            )
-          )
-        end
-        attr_reader :statement_payment_type
-
-        sig do
-          params(
-            statement_payment_type:
-              Increase::AccountCreateParams::Loan::StatementPaymentType::OrSymbol
-          ).void
-        end
-        attr_writer :statement_payment_type
-
-        # The loan details for the account.
-        sig do
-          params(
-            credit_limit: Integer,
-            grace_period_days: Integer,
-            maturity_date: Date,
-            statement_day_of_month: Integer,
-            statement_payment_type:
-              Increase::AccountCreateParams::Loan::StatementPaymentType::OrSymbol
-          ).returns(T.attached_class)
-        end
-        def self.new(
-          # The maximum amount of money that can be drawn from the Account.
-          credit_limit:,
-          # The number of days after the statement date that the Account can be past due
-          # before being considered delinquent.
-          grace_period_days: nil,
-          # The date on which the loan matures.
-          maturity_date: nil,
-          # The day of the month on which the loan statement is generated.
-          statement_day_of_month: nil,
-          # The type of statement payment for the account.
-          statement_payment_type: nil
-        )
-        end
-
-        sig do
-          override.returns(
-            {
-              credit_limit: Integer,
-              grace_period_days: Integer,
-              maturity_date: Date,
-              statement_day_of_month: Integer,
-              statement_payment_type:
-                Increase::AccountCreateParams::Loan::StatementPaymentType::OrSymbol
-            }
-          )
-        end
-        def to_hash
-        end
-
-        # The type of statement payment for the account.
-        module StatementPaymentType
-          extend Increase::Internal::Type::Enum
-
-          TaggedSymbol =
-            T.type_alias do
-              T.all(
-                Symbol,
-                Increase::AccountCreateParams::Loan::StatementPaymentType
-              )
-            end
-          OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-          # The borrower must pay the full balance of the loan at the end of the statement period.
-          BALANCE =
-            T.let(
-              :balance,
-              Increase::AccountCreateParams::Loan::StatementPaymentType::TaggedSymbol
-            )
-
-          sig do
-            override.returns(
-              T::Array[
-                Increase::AccountCreateParams::Loan::StatementPaymentType::TaggedSymbol
-              ]
-            )
-          end
-          def self.values
-          end
         end
       end
     end

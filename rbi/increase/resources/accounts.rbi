@@ -10,7 +10,7 @@ module Increase
           entity_id: String,
           funding: Increase::AccountCreateParams::Funding::OrSymbol,
           informational_entity_id: String,
-          loan: Increase::AccountCreateParams::Loan::OrHash,
+          loan: T::Hash[Symbol, T.anything],
           program_id: String,
           request_options: Increase::RequestOptions::OrHash
         ).returns(Increase::Account)
@@ -25,7 +25,7 @@ module Increase
         # The identifier of an Entity that, while not owning the Account, is associated
         # with its activity. This is generally the beneficiary of the funds.
         informational_entity_id: nil,
-        # The loan details for the account.
+        # The Loan that will fund the Account. Required if `funding` is `loan`.
         loan: nil,
         # The identifier for the Program that this Account falls under. Required if your
         # Group operates more than one Program. List your [Programs](#programs) to find
@@ -53,7 +53,6 @@ module Increase
       sig do
         params(
           account_id: String,
-          loan: Increase::AccountUpdateParams::Loan::OrHash,
           name: String,
           request_options: Increase::RequestOptions::OrHash
         ).returns(Increase::Account)
@@ -61,8 +60,6 @@ module Increase
       def update(
         # The identifier of the Account to update.
         account_id,
-        # The loan details for the account.
-        loan: nil,
         # The new name of the Account.
         name: nil,
         request_options: {}

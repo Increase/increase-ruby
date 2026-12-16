@@ -501,6 +501,12 @@ module Increase
 
   class RoutingNumberListParams = Increase::Models::RoutingNumberListParams
 
+  class SecurityAuditLog = Increase::Models::SecurityAuditLog
+
+  class SecurityAuditLogListParams = Increase::Models::SecurityAuditLogListParams
+
+  class SecurityAuditLogRetrieveParams = Increase::Models::SecurityAuditLogRetrieveParams
+
   module Simulations = Increase::Models::Simulations
 
   class SupplementalDocumentCreateParams = Increase::Models::SupplementalDocumentCreateParams

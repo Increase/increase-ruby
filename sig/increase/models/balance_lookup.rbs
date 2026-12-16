@@ -5,7 +5,6 @@ module Increase
         account_id: String,
         available_balance: Integer,
         current_balance: Integer,
-        loan: Increase::BalanceLookup::Loan?,
         type: Increase::Models::BalanceLookup::type_
       }
 
@@ -16,15 +15,12 @@ module Increase
 
       attr_accessor current_balance: Integer
 
-      attr_accessor loan: Increase::BalanceLookup::Loan?
-
       attr_accessor type: Increase::Models::BalanceLookup::type_
 
       def initialize: (
         account_id: String,
         available_balance: Integer,
         current_balance: Integer,
-        loan: Increase::BalanceLookup::Loan?,
         type: Increase::Models::BalanceLookup::type_
       ) -> void
 
@@ -32,51 +28,8 @@ module Increase
         account_id: String,
         available_balance: Integer,
         current_balance: Integer,
-        loan: Increase::BalanceLookup::Loan?,
         type: Increase::Models::BalanceLookup::type_
       }
-
-      type loan =
-        {
-          due_fees: Integer?,
-          due_interest: Integer?,
-          due_principal: Integer?,
-          not_due_fees: Integer?,
-          not_due_interest: Integer?,
-          not_due_principal: Integer?
-        }
-
-      class Loan < Increase::Internal::Type::BaseModel
-        attr_accessor due_fees: Integer?
-
-        attr_accessor due_interest: Integer?
-
-        attr_accessor due_principal: Integer?
-
-        attr_accessor not_due_fees: Integer?
-
-        attr_accessor not_due_interest: Integer?
-
-        attr_accessor not_due_principal: Integer?
-
-        def initialize: (
-          due_fees: Integer?,
-          due_interest: Integer?,
-          due_principal: Integer?,
-          not_due_fees: Integer?,
-          not_due_interest: Integer?,
-          not_due_principal: Integer?
-        ) -> void
-
-        def to_hash: -> {
-          due_fees: Integer?,
-          due_interest: Integer?,
-          due_principal: Integer?,
-          not_due_fees: Integer?,
-          not_due_interest: Integer?,
-          not_due_principal: Integer?
-        }
-      end
 
       type type_ = :balance_lookup
 

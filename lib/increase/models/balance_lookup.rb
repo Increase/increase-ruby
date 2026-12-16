@@ -24,12 +24,6 @@ module Increase
       #   @return [Integer]
       required :current_balance, Integer
 
-      # @!attribute loan
-      #   The loan balances for the Account.
-      #
-      #   @return [Increase::Models::BalanceLookup::Loan, nil]
-      required :loan, -> { Increase::BalanceLookup::Loan }, nil?: true
-
       # @!attribute type
       #   A constant representing the object's type. For this resource it will always be
       #   `balance_lookup`.
@@ -37,7 +31,7 @@ module Increase
       #   @return [Symbol, Increase::Models::BalanceLookup::Type]
       required :type, enum: -> { Increase::BalanceLookup::Type }
 
-      # @!method initialize(account_id:, available_balance:, current_balance:, loan:, type:)
+      # @!method initialize(account_id:, available_balance:, current_balance:, type:)
       #   Represents a request to look up the balance of an Account at a given point in
       #   time.
       #
@@ -51,65 +45,9 @@ module Increase
       #     The Account's current balance, representing the sum of all posted Transactions
       #     on the Account.
       #
-      #   @param loan [Increase::Models::BalanceLookup::Loan, nil] The loan balances for the Account.
-      #
       #   @param type [Symbol, Increase::Models::BalanceLookup::Type]
       #     A constant representing the object's type. For this resource it will always be
       #     `balance_lookup`.
-
-      # @see Increase::Models::BalanceLookup#loan
-      class Loan < Increase::Internal::Type::BaseModel
-        # @!attribute due_fees
-        #   The fees on the loan that are due and unpaid.
-        #
-        #   @return [Integer, nil]
-        required :due_fees, Integer, nil?: true
-
-        # @!attribute due_interest
-        #   The interest on the loan that is due and unpaid.
-        #
-        #   @return [Integer, nil]
-        required :due_interest, Integer, nil?: true
-
-        # @!attribute due_principal
-        #   The principal on the loan that is due and unpaid.
-        #
-        #   @return [Integer, nil]
-        required :due_principal, Integer, nil?: true
-
-        # @!attribute not_due_fees
-        #   The fees on the loan that are not yet due.
-        #
-        #   @return [Integer, nil]
-        required :not_due_fees, Integer, nil?: true
-
-        # @!attribute not_due_interest
-        #   The interest on the loan that is not yet due.
-        #
-        #   @return [Integer, nil]
-        required :not_due_interest, Integer, nil?: true
-
-        # @!attribute not_due_principal
-        #   The principal on the loan that is not yet due.
-        #
-        #   @return [Integer, nil]
-        required :not_due_principal, Integer, nil?: true
-
-        # @!method initialize(due_fees:, due_interest:, due_principal:, not_due_fees:, not_due_interest:, not_due_principal:)
-        #   The loan balances for the Account.
-        #
-        #   @param due_fees [Integer, nil] The fees on the loan that are due and unpaid.
-        #
-        #   @param due_interest [Integer, nil] The interest on the loan that is due and unpaid.
-        #
-        #   @param due_principal [Integer, nil] The principal on the loan that is due and unpaid.
-        #
-        #   @param not_due_fees [Integer, nil] The fees on the loan that are not yet due.
-        #
-        #   @param not_due_interest [Integer, nil] The interest on the loan that is not yet due.
-        #
-        #   @param not_due_principal [Integer, nil] The principal on the loan that is not yet due.
-      end
 
       # A constant representing the object's type. For this resource it will always be
       # `balance_lookup`.

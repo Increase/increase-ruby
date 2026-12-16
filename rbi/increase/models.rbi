@@ -588,6 +588,13 @@ module Increase
 
   RoutingNumberListParams = Increase::Models::RoutingNumberListParams
 
+  SecurityAuditLog = Increase::Models::SecurityAuditLog
+
+  SecurityAuditLogListParams = Increase::Models::SecurityAuditLogListParams
+
+  SecurityAuditLogRetrieveParams =
+    Increase::Models::SecurityAuditLogRetrieveParams
+
   Simulations = Increase::Models::Simulations
 
   SupplementalDocumentCreateParams =
