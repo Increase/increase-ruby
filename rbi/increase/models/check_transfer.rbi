@@ -810,13 +810,13 @@ module Increase
         sig { returns(T.nilable(String)) }
         attr_accessor :note
 
-        # The payee of the check. This will be printed in the Pay to the Order Of portion
-        # of the check.
+        # Identifies who the check is payable to. Each element represents a line. The
+        # lines are printed in the Pay to the Order Of section of the check.
         sig { returns(T::Array[Increase::CheckTransfer::PhysicalCheck::Payee]) }
         attr_accessor :payee
 
-        # The payer of the check. This will be printed on the top-left portion of the
-        # check.
+        # Identifies who is paying the check. Each element represents a line. The lines
+        # are printed in the top-left corner of the check.
         sig { returns(T::Array[Increase::CheckTransfer::PhysicalCheck::Payer]) }
         attr_accessor :payer
 
@@ -907,11 +907,11 @@ module Increase
           memo:,
           # The descriptor that will be printed on the letter included with the check.
           note:,
-          # The payee of the check. This will be printed in the Pay to the Order Of portion
-          # of the check.
+          # Identifies who the check is payable to. Each element represents a line. The
+          # lines are printed in the Pay to the Order Of section of the check.
           payee:,
-          # The payer of the check. This will be printed on the top-left portion of the
-          # check.
+          # Identifies who is paying the check. Each element represents a line. The lines
+          # are printed in the top-left corner of the check.
           payer:,
           # The identifier of the Physical Check Batch that this check is a part of.
           physical_check_batch_id:,
@@ -1100,15 +1100,15 @@ module Increase
               )
             end
 
-          # The city of the check's destination.
+          # The city of the return address.
           sig { returns(String) }
           attr_accessor :city
 
-          # The street address of the check's destination.
+          # The first line of the return address.
           sig { returns(String) }
           attr_accessor :line1
 
-          # The second line of the address of the check's destination.
+          # The second line of the return address.
           sig { returns(T.nilable(String)) }
           attr_accessor :line2
 
@@ -1121,11 +1121,11 @@ module Increase
           sig { returns(T.nilable(String)) }
           attr_accessor :phone
 
-          # The postal code of the check's destination.
+          # The postal code of the return address.
           sig { returns(String) }
           attr_accessor :postal_code
 
-          # The state of the check's destination.
+          # The state of the return address.
           sig { returns(String) }
           attr_accessor :state
 
@@ -1142,20 +1142,20 @@ module Increase
             ).returns(T.attached_class)
           end
           def self.new(
-            # The city of the check's destination.
+            # The city of the return address.
             city:,
-            # The street address of the check's destination.
+            # The first line of the return address.
             line1:,
-            # The second line of the address of the check's destination.
+            # The second line of the return address.
             line2:,
             # The name component of the check's return address.
             name:,
             # The shipper's phone number to be used in case of delivery issues. Only used for
             # FedEx overnight shipping.
             phone:,
-            # The postal code of the check's destination.
+            # The postal code of the return address.
             postal_code:,
-            # The state of the check's destination.
+            # The state of the return address.
             state:
           )
           end

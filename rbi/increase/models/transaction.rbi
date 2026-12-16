@@ -930,6 +930,18 @@ module Increase
         end
         attr_writer :loan_distribution
 
+        # A Loan Draw Account Settlement object. This field will be present in the JSON
+        # response if and only if `category` is equal to `loan_draw`. A Loan Draw Account
+        # Settlement is created when a Loan Draw deposits funds into an Account.
+        sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
+        attr_accessor :loan_draw
+
+        # A Loan Payment Account Settlement object. This field will be present in the JSON
+        # response if and only if `category` is equal to `loan_payment`. A Loan Payment
+        # Account Settlement is created when a Loan Payment moves funds out of an Account.
+        sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
+        attr_accessor :loan_payment
+
         # A Loan Purchase Offer Purchase object. This field will be present in the JSON
         # response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
         # Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
@@ -1236,6 +1248,8 @@ module Increase
               T.nilable(
                 Increase::Transaction::Source::LoanDistribution::OrHash
               ),
+            loan_draw: T.nilable(T::Hash[Symbol, T.anything]),
+            loan_payment: T.nilable(T::Hash[Symbol, T.anything]),
             loan_purchase:
               T.nilable(Increase::Transaction::Source::LoanPurchase::OrHash),
             other: T.nilable(Increase::Transaction::Source::Other::OrHash),
@@ -1464,6 +1478,14 @@ module Increase
           # returns collected funds on purchased receivables to the owner of those
           # receivables.
           loan_distribution: nil,
+          # A Loan Draw Account Settlement object. This field will be present in the JSON
+          # response if and only if `category` is equal to `loan_draw`. A Loan Draw Account
+          # Settlement is created when a Loan Draw deposits funds into an Account.
+          loan_draw: nil,
+          # A Loan Payment Account Settlement object. This field will be present in the JSON
+          # response if and only if `category` is equal to `loan_payment`. A Loan Payment
+          # Account Settlement is created when a Loan Payment moves funds out of an Account.
+          loan_payment: nil,
           # A Loan Purchase Offer Purchase object. This field will be present in the JSON
           # response if and only if `category` is equal to `loan_purchase`. A Loan Purchase
           # Offer Purchase is created when a Loan Purchase Offer is purchased. Increase
@@ -1611,6 +1633,8 @@ module Increase
                 T.nilable(Increase::Transaction::Source::InternalSource),
               loan_distribution:
                 T.nilable(Increase::Transaction::Source::LoanDistribution),
+              loan_draw: T.nilable(T::Hash[Symbol, T.anything]),
+              loan_payment: T.nilable(T::Hash[Symbol, T.anything]),
               loan_purchase:
                 T.nilable(Increase::Transaction::Source::LoanPurchase),
               other: T.nilable(Increase::Transaction::Source::Other),
@@ -1958,6 +1982,20 @@ module Increase
           LOAN_DISTRIBUTION =
             T.let(
               :loan_distribution,
+              Increase::Transaction::Source::Category::TaggedSymbol
+            )
+
+          # Loan Draw Account Settlement: details will be under the `loan_draw` object.
+          LOAN_DRAW =
+            T.let(
+              :loan_draw,
+              Increase::Transaction::Source::Category::TaggedSymbol
+            )
+
+          # Loan Payment Account Settlement: details will be under the `loan_payment` object.
+          LOAN_PAYMENT =
+            T.let(
+              :loan_payment,
               Increase::Transaction::Source::Category::TaggedSymbol
             )
 

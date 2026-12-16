@@ -478,6 +478,20 @@ module Increase
               Increase::TransactionListParams::Category::In::TaggedSymbol
             )
 
+          # Loan Draw Account Settlement: details will be under the `loan_draw` object.
+          LOAN_DRAW =
+            T.let(
+              :loan_draw,
+              Increase::TransactionListParams::Category::In::TaggedSymbol
+            )
+
+          # Loan Payment Account Settlement: details will be under the `loan_payment` object.
+          LOAN_PAYMENT =
+            T.let(
+              :loan_payment,
+              Increase::TransactionListParams::Category::In::TaggedSymbol
+            )
+
           # The Transaction was made for an undocumented or deprecated reason.
           OTHER =
             T.let(
