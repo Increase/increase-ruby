@@ -164,18 +164,17 @@ module Increase
         required :memo, String
 
         # @!attribute payee
-        #   The payee of the check. This will be printed in the Pay to the Order Of portion
-        #   of the check. This should be an array of up to 4 elements, each of which
-        #   represents a line of the payee.
+        #   Identifies who the check is payable to. Each element represents a line. The
+        #   lines are printed in the Pay to the Order Of section of the check. Up to 4 lines
+        #   can be provided.
         #
         #   @return [Array<Increase::Models::CheckTransferCreateParams::PhysicalCheck::Payee>]
         required :payee,
                  -> { Increase::Internal::Type::ArrayOf[Increase::CheckTransferCreateParams::PhysicalCheck::Payee] }
 
         # @!attribute payer
-        #   The payer of the check. This will be printed on the top-left portion of the
-        #   check. This should be an array of up to 4 elements, each of which represents a
-        #   line of the payer.
+        #   Identifies who is paying the check. Each element represents a line. The lines
+        #   are printed in the top-left corner of the check. Up to 4 lines can be provided.
         #
         #   @return [Array<Increase::Models::CheckTransferCreateParams::PhysicalCheck::Payer>]
         required :payer,
@@ -253,14 +252,13 @@ module Increase
         #   @param memo [String] The descriptor that will be printed on the memo field on the check.
         #
         #   @param payee [Array<Increase::Models::CheckTransferCreateParams::PhysicalCheck::Payee>]
-        #     The payee of the check. This will be printed in the Pay to the Order Of portion
-        #     of the check. This should be an array of up to 4 elements, each of which
-        #     represents a line of the payee.
+        #     Identifies who the check is payable to. Each element represents a line. The
+        #     lines are printed in the Pay to the Order Of section of the check. Up to 4 lines
+        #     can be provided.
         #
         #   @param payer [Array<Increase::Models::CheckTransferCreateParams::PhysicalCheck::Payer>]
-        #     The payer of the check. This will be printed on the top-left portion of the
-        #     check. This should be an array of up to 4 elements, each of which represents a
-        #     line of the payer.
+        #     Identifies who is paying the check. Each element represents a line. The lines
+        #     are printed in the top-left corner of the check. Up to 4 lines can be provided.
         #
         #   @param attachment_file_id [String]
         #     The ID of a File to be attached to the check. This must have
@@ -368,24 +366,24 @@ module Increase
 
         class Payee < Increase::Internal::Type::BaseModel
           # @!attribute contents
-          #   The contents of the line.
+          #   The contents of the line. The content will not wrap.
           #
           #   @return [String]
           required :contents, String
 
           # @!method initialize(contents:)
-          #   @param contents [String] The contents of the line.
+          #   @param contents [String] The contents of the line. The content will not wrap.
         end
 
         class Payer < Increase::Internal::Type::BaseModel
           # @!attribute contents
-          #   The contents of the line.
+          #   The contents of the line. The content will not wrap.
           #
           #   @return [String]
           required :contents, String
 
           # @!method initialize(contents:)
-          #   @param contents [String] The contents of the line.
+          #   @param contents [String] The contents of the line. The content will not wrap.
         end
 
         # @see Increase::Models::CheckTransferCreateParams::PhysicalCheck#return_address
@@ -506,7 +504,7 @@ module Increase
         # @!attribute recipient_name
         #   The pay-to name you will print on the check. If provided, this is used for
         #   [Positive Pay](/documentation/positive-pay). If this is omitted, Increase will
-        #   be unable to validate the payer name when the check is deposited.
+        #   be unable to validate the payee name when the check is deposited.
         #
         #   @return [String, nil]
         optional :recipient_name, String
@@ -519,7 +517,7 @@ module Increase
         #   @param recipient_name [String]
         #     The pay-to name you will print on the check. If provided, this is used for
         #     [Positive Pay](/documentation/positive-pay). If this is omitted, Increase will
-        #     be unable to validate the payer name when the check is deposited.
+        #     be unable to validate the payee name when the check is deposited.
       end
     end
   end

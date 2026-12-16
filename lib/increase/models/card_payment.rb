@@ -11,7 +11,7 @@ module Increase
       required :id, String
 
       # @!attribute account_id
-      #   The identifier for the Account the Transaction belongs to.
+      #   The identifier for the Account the Card Payment belongs to.
       #
       #   @return [String]
       required :account_id, String
@@ -68,7 +68,7 @@ module Increase
       #
       #   @param id [String] The Card Payment identifier.
       #
-      #   @param account_id [String] The identifier for the Account the Transaction belongs to.
+      #   @param account_id [String] The identifier for the Account the Card Payment belongs to.
       #
       #   @param card_id [String] The Card identifier for this payment.
       #
@@ -221,8 +221,8 @@ module Increase
         optional :card_validation, -> { Increase::CardPayment::Element::CardValidation }, nil?: true
 
         # @!attribute other
-        #   If the category of this Transaction source is equal to `other`, this field will
-        #   contain an empty object, otherwise it will contain null.
+        #   If the category of this object is equal to `other`, this field will contain an
+        #   empty object, otherwise it will contain null.
         #
         #   @return [Increase::Models::CardPayment::Element::Other, nil]
         optional :other, -> { Increase::CardPayment::Element::Other }, nil?: true
@@ -311,8 +311,8 @@ module Increase
         #     optionally its address and/or Card Verification Value are valid.
         #
         #   @param other [Increase::Models::CardPayment::Element::Other, nil]
-        #     If the category of this Transaction source is equal to `other`, this field will
-        #     contain an empty object, otherwise it will contain null.
+        #     If the category of this object is equal to `other`, this field will contain an
+        #     empty object, otherwise it will contain null.
 
         # The type of the resource. We may add additional possible values for this enum
         # over time; your application should be able to handle such additions gracefully.
@@ -2307,6 +2307,16 @@ module Increase
                        },
                        nil?: true
 
+              # @!attribute fleet
+              #   Fleet details reported by the merchant with the authorization request. The
+              #   quantity and type of fuel are not known until fueling completes and are reported
+              #   on the Card Fuel Confirmation and Card Settlement.
+              #
+              #   @return [Increase::Models::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet, nil]
+              required :fleet,
+                       -> { Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet },
+                       nil?: true
+
               # @!attribute point_of_service_entry_mode
               #   The method used to enter the cardholder's primary account number and card
               #   expiration date.
@@ -2343,13 +2353,18 @@ module Increase
                        },
                        nil?: true
 
-              # @!method initialize(electronic_commerce_indicator:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
+              # @!method initialize(electronic_commerce_indicator:, fleet:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
               #   Fields specific to the `visa` network.
               #
               #   @param electronic_commerce_indicator [Symbol, Increase::Models::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::ElectronicCommerceIndicator, nil]
               #     For electronic commerce transactions, this identifies the level of security used
               #     in obtaining the customer's payment credential. For mail or telephone order
               #     transactions, identifies the type of mail or telephone order.
+              #
+              #   @param fleet [Increase::Models::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet, nil]
+              #     Fleet details reported by the merchant with the authorization request. The
+              #     quantity and type of fuel are not known until fueling completes and are reported
+              #     on the Card Fuel Confirmation and Card Settlement.
               #
               #   @param point_of_service_entry_mode [Symbol, Increase::Models::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::PointOfServiceEntryMode, nil]
               #     The method used to enter the cardholder's primary account number and card
@@ -2401,6 +2416,31 @@ module Increase
 
                 # @!method self.values
                 #   @return [Array<Symbol>]
+              end
+
+              # @see Increase::Models::CardPayment::Element::CardAuthorization::NetworkDetails::Visa#fleet
+              class Fleet < Increase::Internal::Type::BaseModel
+                # @!attribute driver_or_vehicle_identifier
+                #   The driver or vehicle identifier entered at the terminal.
+                #
+                #   @return [String, nil]
+                required :driver_or_vehicle_identifier, String, nil?: true
+
+                # @!attribute odometer_reading
+                #   The odometer reading entered at the terminal.
+                #
+                #   @return [Integer, nil]
+                required :odometer_reading, Integer, nil?: true
+
+                # @!method initialize(driver_or_vehicle_identifier:, odometer_reading:)
+                #   Fleet details reported by the merchant with the authorization request. The
+                #   quantity and type of fuel are not known until fueling completes and are reported
+                #   on the Card Fuel Confirmation and Card Settlement.
+                #
+                #   @param driver_or_vehicle_identifier [String, nil]
+                #     The driver or vehicle identifier entered at the terminal.
+                #
+                #   @param odometer_reading [Integer, nil] The odometer reading entered at the terminal.
               end
 
               # The method used to enter the cardholder's primary account number and card
@@ -2632,8 +2672,8 @@ module Increase
             required :created_at, Time
 
             # @!attribute currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #   reimbursement.
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #   currency.
             #
             #   @return [Symbol, Increase::Models::CardPayment::Element::CardAuthorization::SchemeFee::Currency]
             required :currency, enum: -> { Increase::CardPayment::Element::CardAuthorization::SchemeFee::Currency }
@@ -2666,8 +2706,8 @@ module Increase
             #     created.
             #
             #   @param currency [Symbol, Increase::Models::CardPayment::Element::CardAuthorization::SchemeFee::Currency]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #     reimbursement.
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #     currency.
             #
             #   @param fee_type [Symbol, Increase::Models::CardPayment::Element::CardAuthorization::SchemeFee::FeeType]
             #     The type of fee being assessed.
@@ -2680,8 +2720,8 @@ module Increase
             #     The variable rate component of the fee, if applicable, given as a decimal (e.g.,
             #     0.015 for 1.5%).
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             #
             # @see Increase::Models::CardPayment::Element::CardAuthorization::SchemeFee#currency
             module Currency
@@ -3033,8 +3073,8 @@ module Increase
           required :card_authorization_id, String
 
           # @!attribute currency
-          #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the reversal's
-          #   currency.
+          #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the
+          #   authorization expiration's currency.
           #
           #   @return [Symbol, Increase::Models::CardPayment::Element::CardAuthorizationExpiration::Currency]
           required :currency, enum: -> { Increase::CardPayment::Element::CardAuthorizationExpiration::Currency }
@@ -3070,8 +3110,8 @@ module Increase
           #   @param card_authorization_id [String] The identifier for the Card Authorization this reverses.
           #
           #   @param currency [Symbol, Increase::Models::CardPayment::Element::CardAuthorizationExpiration::Currency]
-          #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the reversal's
-          #     currency.
+          #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the
+          #     authorization expiration's currency.
           #
           #   @param expired_amount [Integer]
           #     The amount of this authorization expiration in the minor unit of the
@@ -3084,8 +3124,8 @@ module Increase
           #     A constant representing the object's type. For this resource it will always be
           #     `card_authorization_expiration`.
 
-          # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the reversal's
-          # currency.
+          # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the
+          # authorization expiration's currency.
           #
           # @see Increase::Models::CardPayment::Element::CardAuthorizationExpiration#currency
           module Currency
@@ -3870,6 +3910,16 @@ module Increase
                        },
                        nil?: true
 
+              # @!attribute fleet
+              #   Fleet details reported by the merchant with the authorization request. The
+              #   quantity and type of fuel are not known until fueling completes and are reported
+              #   on the Card Fuel Confirmation and Card Settlement.
+              #
+              #   @return [Increase::Models::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet, nil]
+              required :fleet,
+                       -> { Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet },
+                       nil?: true
+
               # @!attribute point_of_service_entry_mode
               #   The method used to enter the cardholder's primary account number and card
               #   expiration date.
@@ -3906,13 +3956,18 @@ module Increase
                        },
                        nil?: true
 
-              # @!method initialize(electronic_commerce_indicator:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
+              # @!method initialize(electronic_commerce_indicator:, fleet:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
               #   Fields specific to the `visa` network.
               #
               #   @param electronic_commerce_indicator [Symbol, Increase::Models::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::ElectronicCommerceIndicator, nil]
               #     For electronic commerce transactions, this identifies the level of security used
               #     in obtaining the customer's payment credential. For mail or telephone order
               #     transactions, identifies the type of mail or telephone order.
+              #
+              #   @param fleet [Increase::Models::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet, nil]
+              #     Fleet details reported by the merchant with the authorization request. The
+              #     quantity and type of fuel are not known until fueling completes and are reported
+              #     on the Card Fuel Confirmation and Card Settlement.
               #
               #   @param point_of_service_entry_mode [Symbol, Increase::Models::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::PointOfServiceEntryMode, nil]
               #     The method used to enter the cardholder's primary account number and card
@@ -3964,6 +4019,31 @@ module Increase
 
                 # @!method self.values
                 #   @return [Array<Symbol>]
+              end
+
+              # @see Increase::Models::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa#fleet
+              class Fleet < Increase::Internal::Type::BaseModel
+                # @!attribute driver_or_vehicle_identifier
+                #   The driver or vehicle identifier entered at the terminal.
+                #
+                #   @return [String, nil]
+                required :driver_or_vehicle_identifier, String, nil?: true
+
+                # @!attribute odometer_reading
+                #   The odometer reading entered at the terminal.
+                #
+                #   @return [Integer, nil]
+                required :odometer_reading, Integer, nil?: true
+
+                # @!method initialize(driver_or_vehicle_identifier:, odometer_reading:)
+                #   Fleet details reported by the merchant with the authorization request. The
+                #   quantity and type of fuel are not known until fueling completes and are reported
+                #   on the Card Fuel Confirmation and Card Settlement.
+                #
+                #   @param driver_or_vehicle_identifier [String, nil]
+                #     The driver or vehicle identifier entered at the terminal.
+                #
+                #   @param odometer_reading [Integer, nil] The odometer reading entered at the terminal.
               end
 
               # The method used to enter the cardholder's primary account number and card
@@ -4151,8 +4231,8 @@ module Increase
             required :created_at, Time
 
             # @!attribute currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #   reimbursement.
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #   currency.
             #
             #   @return [Symbol, Increase::Models::CardPayment::Element::CardBalanceInquiry::SchemeFee::Currency]
             required :currency, enum: -> { Increase::CardPayment::Element::CardBalanceInquiry::SchemeFee::Currency }
@@ -4185,8 +4265,8 @@ module Increase
             #     created.
             #
             #   @param currency [Symbol, Increase::Models::CardPayment::Element::CardBalanceInquiry::SchemeFee::Currency]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #     reimbursement.
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #     currency.
             #
             #   @param fee_type [Symbol, Increase::Models::CardPayment::Element::CardBalanceInquiry::SchemeFee::FeeType]
             #     The type of fee being assessed.
@@ -4199,8 +4279,8 @@ module Increase
             #     The variable rate component of the fee, if applicable, given as a decimal (e.g.,
             #     0.015 for 1.5%).
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             #
             # @see Increase::Models::CardPayment::Element::CardBalanceInquiry::SchemeFee#currency
             module Currency
@@ -5394,6 +5474,16 @@ module Increase
                        },
                        nil?: true
 
+              # @!attribute fleet
+              #   Fleet details reported by the merchant with the authorization request. The
+              #   quantity and type of fuel are not known until fueling completes and are reported
+              #   on the Card Fuel Confirmation and Card Settlement.
+              #
+              #   @return [Increase::Models::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet, nil]
+              required :fleet,
+                       -> { Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet },
+                       nil?: true
+
               # @!attribute point_of_service_entry_mode
               #   The method used to enter the cardholder's primary account number and card
               #   expiration date.
@@ -5430,13 +5520,18 @@ module Increase
                        },
                        nil?: true
 
-              # @!method initialize(electronic_commerce_indicator:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
+              # @!method initialize(electronic_commerce_indicator:, fleet:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
               #   Fields specific to the `visa` network.
               #
               #   @param electronic_commerce_indicator [Symbol, Increase::Models::CardPayment::Element::CardDecline::NetworkDetails::Visa::ElectronicCommerceIndicator, nil]
               #     For electronic commerce transactions, this identifies the level of security used
               #     in obtaining the customer's payment credential. For mail or telephone order
               #     transactions, identifies the type of mail or telephone order.
+              #
+              #   @param fleet [Increase::Models::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet, nil]
+              #     Fleet details reported by the merchant with the authorization request. The
+              #     quantity and type of fuel are not known until fueling completes and are reported
+              #     on the Card Fuel Confirmation and Card Settlement.
               #
               #   @param point_of_service_entry_mode [Symbol, Increase::Models::CardPayment::Element::CardDecline::NetworkDetails::Visa::PointOfServiceEntryMode, nil]
               #     The method used to enter the cardholder's primary account number and card
@@ -5488,6 +5583,31 @@ module Increase
 
                 # @!method self.values
                 #   @return [Array<Symbol>]
+              end
+
+              # @see Increase::Models::CardPayment::Element::CardDecline::NetworkDetails::Visa#fleet
+              class Fleet < Increase::Internal::Type::BaseModel
+                # @!attribute driver_or_vehicle_identifier
+                #   The driver or vehicle identifier entered at the terminal.
+                #
+                #   @return [String, nil]
+                required :driver_or_vehicle_identifier, String, nil?: true
+
+                # @!attribute odometer_reading
+                #   The odometer reading entered at the terminal.
+                #
+                #   @return [Integer, nil]
+                required :odometer_reading, Integer, nil?: true
+
+                # @!method initialize(driver_or_vehicle_identifier:, odometer_reading:)
+                #   Fleet details reported by the merchant with the authorization request. The
+                #   quantity and type of fuel are not known until fueling completes and are reported
+                #   on the Card Fuel Confirmation and Card Settlement.
+                #
+                #   @param driver_or_vehicle_identifier [String, nil]
+                #     The driver or vehicle identifier entered at the terminal.
+                #
+                #   @param odometer_reading [Integer, nil] The odometer reading entered at the terminal.
               end
 
               # The method used to enter the cardholder's primary account number and card
@@ -5824,8 +5944,8 @@ module Increase
             required :created_at, Time
 
             # @!attribute currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #   reimbursement.
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #   currency.
             #
             #   @return [Symbol, Increase::Models::CardPayment::Element::CardDecline::SchemeFee::Currency]
             required :currency, enum: -> { Increase::CardPayment::Element::CardDecline::SchemeFee::Currency }
@@ -5858,8 +5978,8 @@ module Increase
             #     created.
             #
             #   @param currency [Symbol, Increase::Models::CardPayment::Element::CardDecline::SchemeFee::Currency]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #     reimbursement.
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #     currency.
             #
             #   @param fee_type [Symbol, Increase::Models::CardPayment::Element::CardDecline::SchemeFee::FeeType]
             #     The type of fee being assessed.
@@ -5872,8 +5992,8 @@ module Increase
             #     The variable rate component of the fee, if applicable, given as a decimal (e.g.,
             #     0.015 for 1.5%).
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             #
             # @see Increase::Models::CardPayment::Element::CardDecline::SchemeFee#currency
             module Currency
@@ -6222,8 +6342,8 @@ module Increase
           required :additional_amounts, -> { Increase::CardPayment::Element::CardFinancial::AdditionalAmounts }
 
           # @!attribute amount
-          #   The pending amount in the minor unit of the transaction's currency. For dollars,
-          #   for example, this is cents.
+          #   The amount in the minor unit of the transaction's currency. For dollars, for
+          #   example, this is cents.
           #
           #   @return [Integer]
           required :amount, Integer
@@ -6328,7 +6448,7 @@ module Increase
           required :physical_card_id, String, nil?: true
 
           # @!attribute presentment_amount
-          #   The pending amount in the minor unit of the transaction's presentment currency.
+          #   The amount in the minor unit of the transaction's presentment currency.
           #
           #   @return [Integer]
           required :presentment_amount, Integer
@@ -6411,8 +6531,8 @@ module Increase
           #     more detailed information about the transaction.
           #
           #   @param amount [Integer]
-          #     The pending amount in the minor unit of the transaction's currency. For dollars,
-          #     for example, this is cents.
+          #     The amount in the minor unit of the transaction's currency. For dollars, for
+          #     example, this is cents.
           #
           #   @param card_payment_id [String] The ID of the Card Payment this transaction belongs to.
           #
@@ -6464,7 +6584,7 @@ module Increase
           #     that was used.
           #
           #   @param presentment_amount [Integer]
-          #     The pending amount in the minor unit of the transaction's presentment currency.
+          #     The amount in the minor unit of the transaction's presentment currency.
           #
           #   @param presentment_currency [String]
           #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the
@@ -7040,6 +7160,16 @@ module Increase
                        },
                        nil?: true
 
+              # @!attribute fleet
+              #   Fleet details reported by the merchant with the authorization request. The
+              #   quantity and type of fuel are not known until fueling completes and are reported
+              #   on the Card Fuel Confirmation and Card Settlement.
+              #
+              #   @return [Increase::Models::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet, nil]
+              required :fleet,
+                       -> { Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet },
+                       nil?: true
+
               # @!attribute point_of_service_entry_mode
               #   The method used to enter the cardholder's primary account number and card
               #   expiration date.
@@ -7076,13 +7206,18 @@ module Increase
                        },
                        nil?: true
 
-              # @!method initialize(electronic_commerce_indicator:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
+              # @!method initialize(electronic_commerce_indicator:, fleet:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
               #   Fields specific to the `visa` network.
               #
               #   @param electronic_commerce_indicator [Symbol, Increase::Models::CardPayment::Element::CardFinancial::NetworkDetails::Visa::ElectronicCommerceIndicator, nil]
               #     For electronic commerce transactions, this identifies the level of security used
               #     in obtaining the customer's payment credential. For mail or telephone order
               #     transactions, identifies the type of mail or telephone order.
+              #
+              #   @param fleet [Increase::Models::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet, nil]
+              #     Fleet details reported by the merchant with the authorization request. The
+              #     quantity and type of fuel are not known until fueling completes and are reported
+              #     on the Card Fuel Confirmation and Card Settlement.
               #
               #   @param point_of_service_entry_mode [Symbol, Increase::Models::CardPayment::Element::CardFinancial::NetworkDetails::Visa::PointOfServiceEntryMode, nil]
               #     The method used to enter the cardholder's primary account number and card
@@ -7134,6 +7269,31 @@ module Increase
 
                 # @!method self.values
                 #   @return [Array<Symbol>]
+              end
+
+              # @see Increase::Models::CardPayment::Element::CardFinancial::NetworkDetails::Visa#fleet
+              class Fleet < Increase::Internal::Type::BaseModel
+                # @!attribute driver_or_vehicle_identifier
+                #   The driver or vehicle identifier entered at the terminal.
+                #
+                #   @return [String, nil]
+                required :driver_or_vehicle_identifier, String, nil?: true
+
+                # @!attribute odometer_reading
+                #   The odometer reading entered at the terminal.
+                #
+                #   @return [Integer, nil]
+                required :odometer_reading, Integer, nil?: true
+
+                # @!method initialize(driver_or_vehicle_identifier:, odometer_reading:)
+                #   Fleet details reported by the merchant with the authorization request. The
+                #   quantity and type of fuel are not known until fueling completes and are reported
+                #   on the Card Fuel Confirmation and Card Settlement.
+                #
+                #   @param driver_or_vehicle_identifier [String, nil]
+                #     The driver or vehicle identifier entered at the terminal.
+                #
+                #   @param odometer_reading [Integer, nil] The odometer reading entered at the terminal.
               end
 
               # The method used to enter the cardholder's primary account number and card
@@ -7365,8 +7525,8 @@ module Increase
             required :created_at, Time
 
             # @!attribute currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #   reimbursement.
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #   currency.
             #
             #   @return [Symbol, Increase::Models::CardPayment::Element::CardFinancial::SchemeFee::Currency]
             required :currency, enum: -> { Increase::CardPayment::Element::CardFinancial::SchemeFee::Currency }
@@ -7399,8 +7559,8 @@ module Increase
             #     created.
             #
             #   @param currency [Symbol, Increase::Models::CardPayment::Element::CardFinancial::SchemeFee::Currency]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #     reimbursement.
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #     currency.
             #
             #   @param fee_type [Symbol, Increase::Models::CardPayment::Element::CardFinancial::SchemeFee::FeeType]
             #     The type of fee being assessed.
@@ -7413,8 +7573,8 @@ module Increase
             #     The variable rate component of the fee, if applicable, given as a decimal (e.g.,
             #     0.015 for 1.5%).
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             #
             # @see Increase::Models::CardPayment::Element::CardFinancial::SchemeFee#currency
             module Currency
@@ -7766,8 +7926,8 @@ module Increase
           required :card_authorization_id, String
 
           # @!attribute currency
-          #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the increment's
-          #   currency.
+          #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fuel
+          #   confirmation's currency.
           #
           #   @return [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::Currency]
           required :currency, enum: -> { Increase::CardPayment::Element::CardFuelConfirmation::Currency }
@@ -7777,6 +7937,12 @@ module Increase
           #
           #   @return [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::Network]
           required :network, enum: -> { Increase::CardPayment::Element::CardFuelConfirmation::Network }
+
+          # @!attribute network_details
+          #   Fields specific to the `network`.
+          #
+          #   @return [Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails]
+          required :network_details, -> { Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails }
 
           # @!attribute network_identifiers
           #   Network-specific identifiers for a specific request or transaction.
@@ -7813,7 +7979,7 @@ module Increase
           #   @return [Integer]
           required :updated_authorization_amount, Integer
 
-          # @!method initialize(id:, card_authorization_id:, currency:, network:, network_identifiers:, pending_transaction_id:, scheme_fees:, type:, updated_authorization_amount:)
+          # @!method initialize(id:, card_authorization_id:, currency:, network:, network_details:, network_identifiers:, pending_transaction_id:, scheme_fees:, type:, updated_authorization_amount:)
           #   A Card Fuel Confirmation object. This field will be present in the JSON response
           #   if and only if `category` is equal to `card_fuel_confirmation`. Card Fuel
           #   Confirmations update the amount of a Card Authorization after a fuel pump
@@ -7824,11 +7990,14 @@ module Increase
           #   @param card_authorization_id [String] The identifier for the Card Authorization this updates.
           #
           #   @param currency [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::Currency]
-          #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the increment's
-          #     currency.
+          #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fuel
+          #     confirmation's currency.
           #
           #   @param network [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::Network]
           #     The card network used to process this card authorization.
+          #
+          #   @param network_details [Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails]
+          #     Fields specific to the `network`.
           #
           #   @param network_identifiers [Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkIdentifiers]
           #     Network-specific identifiers for a specific request or transaction.
@@ -7848,8 +8017,8 @@ module Increase
           #     The updated authorization amount after this fuel confirmation, in the minor unit
           #     of the transaction's currency. For dollars, for example, this is cents.
 
-          # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the increment's
-          # currency.
+          # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fuel
+          # confirmation's currency.
           #
           # @see Increase::Models::CardPayment::Element::CardFuelConfirmation#currency
           module Currency
@@ -7876,6 +8045,711 @@ module Increase
 
             # @!method self.values
             #   @return [Array<Symbol>]
+          end
+
+          # @see Increase::Models::CardPayment::Element::CardFuelConfirmation#network_details
+          class NetworkDetails < Increase::Internal::Type::BaseModel
+            # @!attribute category
+            #   The payment network used to process this card fuel confirmation.
+            #
+            #   @return [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Category]
+            required :category,
+                     enum: -> { Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Category }
+
+            # @!attribute pulse
+            #   Fields specific to the `pulse` network.
+            #
+            #   @return [Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Pulse, nil]
+            required :pulse,
+                     -> { Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Pulse },
+                     nil?: true
+
+            # @!attribute visa
+            #   Fields specific to the `visa` network.
+            #
+            #   @return [Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa, nil]
+            required :visa,
+                     -> { Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa },
+                     nil?: true
+
+            # @!method initialize(category:, pulse:, visa:)
+            #   Fields specific to the `network`.
+            #
+            #   @param category [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Category]
+            #     The payment network used to process this card fuel confirmation.
+            #
+            #   @param pulse [Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Pulse, nil]
+            #     Fields specific to the `pulse` network.
+            #
+            #   @param visa [Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa, nil]
+            #     Fields specific to the `visa` network.
+
+            # The payment network used to process this card fuel confirmation.
+            #
+            # @see Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails#category
+            module Category
+              extend Increase::Internal::Type::Enum
+
+              # Visa
+              VISA = :visa
+
+              # Pulse
+              PULSE = :pulse
+
+              # @!method self.values
+              #   @return [Array<Symbol>]
+            end
+
+            # @see Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails#pulse
+            class Pulse < Increase::Internal::Type::BaseModel
+              # @!method initialize
+              #   Fields specific to the `pulse` network.
+            end
+
+            # @see Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails#visa
+            class Visa < Increase::Internal::Type::BaseModel
+              # @!attribute fleet
+              #   Fleet and fuel details reported by the merchant once fueling completed, such as
+              #   the quantity and type of fuel dispensed.
+              #
+              #   @return [Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet, nil]
+              required :fleet,
+                       -> {
+                         Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet
+                       },
+                       nil?: true
+
+              # @!method initialize(fleet:)
+              #   Fields specific to the `visa` network.
+              #
+              #   @param fleet [Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet, nil]
+              #     Fleet and fuel details reported by the merchant once fueling completed, such as
+              #     the quantity and type of fuel dispensed.
+
+              # @see Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa#fleet
+              class Fleet < Increase::Internal::Type::BaseModel
+                # @!attribute driver_or_vehicle_identifier
+                #   The driver or vehicle identifier entered at the terminal.
+                #
+                #   @return [String, nil]
+                required :driver_or_vehicle_identifier, String, nil?: true
+
+                # @!attribute fuel_quantity
+                #   The quantity of fuel purchased, given as a string containing a decimal number in
+                #   the indicated unit of measure.
+                #
+                #   @return [String, nil]
+                required :fuel_quantity, String, nil?: true
+
+                # @!attribute fuel_type
+                #   The type of fuel purchased.
+                #
+                #   @return [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType, nil]
+                required :fuel_type,
+                         enum: -> {
+                           Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType
+                         },
+                         nil?: true
+
+                # @!attribute fuel_unit_cost_amount
+                #   The cost per unit of fuel in minor units.
+                #
+                #   @return [Integer, nil]
+                required :fuel_unit_cost_amount, Integer, nil?: true
+
+                # @!attribute fuel_unit_cost_currency
+                #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fuel unit
+                #   cost.
+                #
+                #   @return [String, nil]
+                required :fuel_unit_cost_currency, String, nil?: true
+
+                # @!attribute fuel_unit_of_measure
+                #   The unit of measure for the fuel quantity.
+                #
+                #   @return [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelUnitOfMeasure, nil]
+                required :fuel_unit_of_measure,
+                         enum: -> {
+                           Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelUnitOfMeasure
+                         },
+                         nil?: true
+
+                # @!attribute gross_fuel_price_amount
+                #   The gross fuel price in minor units.
+                #
+                #   @return [Integer, nil]
+                required :gross_fuel_price_amount, Integer, nil?: true
+
+                # @!attribute gross_fuel_price_currency
+                #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the gross fuel
+                #   price.
+                #
+                #   @return [String, nil]
+                required :gross_fuel_price_currency, String, nil?: true
+
+                # @!attribute gross_non_fuel_price_amount
+                #   The gross non-fuel price in minor units.
+                #
+                #   @return [Integer, nil]
+                required :gross_non_fuel_price_amount, Integer, nil?: true
+
+                # @!attribute gross_non_fuel_price_currency
+                #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the gross
+                #   non-fuel price.
+                #
+                #   @return [String, nil]
+                required :gross_non_fuel_price_currency, String, nil?: true
+
+                # @!attribute net_non_fuel_price_amount
+                #   The net non-fuel price in minor units.
+                #
+                #   @return [Integer, nil]
+                required :net_non_fuel_price_amount, Integer, nil?: true
+
+                # @!attribute net_non_fuel_price_currency
+                #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the net non-fuel
+                #   price.
+                #
+                #   @return [String, nil]
+                required :net_non_fuel_price_currency, String, nil?: true
+
+                # @!attribute odometer_reading
+                #   The odometer reading reported by the merchant.
+                #
+                #   @return [Integer, nil]
+                required :odometer_reading, Integer, nil?: true
+
+                # @!attribute purchase_type
+                #   The type of fleet purchase.
+                #
+                #   @return [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::PurchaseType, nil]
+                required :purchase_type,
+                         enum: -> {
+                           Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::PurchaseType
+                         },
+                         nil?: true
+
+                # @!attribute service_type
+                #   The type of service provided.
+                #
+                #   @return [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::ServiceType, nil]
+                required :service_type,
+                         enum: -> {
+                           Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::ServiceType
+                         },
+                         nil?: true
+
+                # @!method initialize(driver_or_vehicle_identifier:, fuel_quantity:, fuel_type:, fuel_unit_cost_amount:, fuel_unit_cost_currency:, fuel_unit_of_measure:, gross_fuel_price_amount:, gross_fuel_price_currency:, gross_non_fuel_price_amount:, gross_non_fuel_price_currency:, net_non_fuel_price_amount:, net_non_fuel_price_currency:, odometer_reading:, purchase_type:, service_type:)
+                #   Fleet and fuel details reported by the merchant once fueling completed, such as
+                #   the quantity and type of fuel dispensed.
+                #
+                #   @param driver_or_vehicle_identifier [String, nil]
+                #     The driver or vehicle identifier entered at the terminal.
+                #
+                #   @param fuel_quantity [String, nil]
+                #     The quantity of fuel purchased, given as a string containing a decimal number in
+                #     the indicated unit of measure.
+                #
+                #   @param fuel_type [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType, nil]
+                #     The type of fuel purchased.
+                #
+                #   @param fuel_unit_cost_amount [Integer, nil] The cost per unit of fuel in minor units.
+                #
+                #   @param fuel_unit_cost_currency [String, nil]
+                #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fuel unit
+                #     cost.
+                #
+                #   @param fuel_unit_of_measure [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelUnitOfMeasure, nil]
+                #     The unit of measure for the fuel quantity.
+                #
+                #   @param gross_fuel_price_amount [Integer, nil] The gross fuel price in minor units.
+                #
+                #   @param gross_fuel_price_currency [String, nil]
+                #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the gross fuel
+                #     price.
+                #
+                #   @param gross_non_fuel_price_amount [Integer, nil] The gross non-fuel price in minor units.
+                #
+                #   @param gross_non_fuel_price_currency [String, nil]
+                #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the gross
+                #     non-fuel price.
+                #
+                #   @param net_non_fuel_price_amount [Integer, nil] The net non-fuel price in minor units.
+                #
+                #   @param net_non_fuel_price_currency [String, nil]
+                #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the net non-fuel
+                #     price.
+                #
+                #   @param odometer_reading [Integer, nil] The odometer reading reported by the merchant.
+                #
+                #   @param purchase_type [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::PurchaseType, nil]
+                #     The type of fleet purchase.
+                #
+                #   @param service_type [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::ServiceType, nil]
+                #     The type of service provided.
+
+                # The type of fuel purchased.
+                #
+                # @see Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet#fuel_type
+                module FuelType
+                  extend Increase::Internal::Type::Enum
+
+                  # Regular
+                  REGULAR = :regular
+
+                  # Mid or plus
+                  MID_OR_PLUS = :mid_or_plus
+
+                  # Premium or super
+                  PREMIUM_OR_SUPER = :premium_or_super
+
+                  # Mid or plus 2
+                  MID_OR_PLUS_2 = :mid_or_plus_2
+
+                  # Premium or super 2
+                  PREMIUM_OR_SUPER_2 = :premium_or_super_2
+
+                  # Regular ethanol 5% blend outside the United States
+                  REGULAR_ETHANOL_5_BLEND_NON_US = :regular_ethanol_5_blend_non_us
+
+                  # Mid or plus ethanol 5% blend outside the United States
+                  MID_OR_PLUS_ETHANOL_5_BLEND_NON_US = :mid_or_plus_ethanol_5_blend_non_us
+
+                  # Premium or super ethanol 5% blend outside the United States
+                  PREMIUM_OR_SUPER_ETHANOL_5_BLEND_NON_US = :premium_or_super_ethanol_5_blend_non_us
+
+                  # Ethanol 7.7% blend
+                  ETHANOL_7_7_BLEND = :ethanol_7_7_blend
+
+                  # Mid or plus 2 ethanol 5% blend outside the United States
+                  MID_OR_PLUS_2_ETHANOL_5_BLEND_NON_US = :mid_or_plus_2_ethanol_5_blend_non_us
+
+                  # Green gasoline regular
+                  GREEN_GASOLINE_REGULAR = :green_gasoline_regular
+
+                  # Green gasoline mid or plus
+                  GREEN_GASOLINE_MID_OR_PLUS = :green_gasoline_mid_or_plus
+
+                  # Green gasoline premium or super
+                  GREEN_GASOLINE_PREMIUM_OR_SUPER = :green_gasoline_premium_or_super
+
+                  # Regular diesel 2
+                  REGULAR_DIESEL_2 = :regular_diesel_2
+
+                  # Premium diesel 2
+                  PREMIUM_DIESEL_2 = :premium_diesel_2
+
+                  # Regular diesel 1
+                  REGULAR_DIESEL_1 = :regular_diesel_1
+
+                  # Compressed natural gas
+                  COMPRESSED_NATURAL_GAS = :compressed_natural_gas
+
+                  # Liquid propane gas
+                  LIQUID_PROPANE_GAS = :liquid_propane_gas
+
+                  # Liquid natural gas
+                  LIQUID_NATURAL_GAS = :liquid_natural_gas
+
+                  # E85
+                  E85 = :e85
+
+                  # Regular reformulated
+                  REGULAR_REFORMULATED = :regular_reformulated
+
+                  # Mid or plus reformulated
+                  MID_OR_PLUS_REFORMULATED = :mid_or_plus_reformulated
+
+                  # Premium or super reformulated
+                  PREMIUM_OR_SUPER_REFORMULATED = :premium_or_super_reformulated
+
+                  # Mid or plus 2 reformulated
+                  MID_OR_PLUS_2_REFORMULATED = :mid_or_plus_2_reformulated
+
+                  # Premium or super 2 reformulated
+                  PREMIUM_OR_SUPER_2_REFORMULATED = :premium_or_super_2_reformulated
+
+                  # Diesel off-road 1/2 non-taxable
+                  DIESEL_OFF_ROAD_1_2_NON_TAXABLE = :diesel_off_road_1_2_non_taxable
+
+                  # Diesel off-road non-taxable
+                  DIESEL_OFF_ROAD_NON_TAXABLE = :diesel_off_road_non_taxable
+
+                  # Biodiesel blend off-road non-taxable
+                  BIODIESEL_BLEND_OFF_ROAD_NON_TAXABLE = :biodiesel_blend_off_road_non_taxable
+
+                  # Racing fuel
+                  RACING_FUEL = :racing_fuel
+
+                  # Mid or plus 2 ethanol 10% blend
+                  MID_OR_PLUS_2_ETHANOL_10_BLEND = :mid_or_plus_2_ethanol_10_blend
+
+                  # Premium or super 2 ethanol 10% blend
+                  PREMIUM_OR_SUPER_2_ETHANOL_10_BLEND = :premium_or_super_2_ethanol_10_blend
+
+                  # Mid or plus ethanol 2–15% blend
+                  MID_OR_PLUS_ETHANOL_2_15_BLEND = :mid_or_plus_ethanol_2_15_blend
+
+                  # Premium or super ethanol 2–15% blend
+                  PREMIUM_OR_SUPER_ETHANOL_2_15_BLEND = :premium_or_super_ethanol_2_15_blend
+
+                  # Premium or super 2 ethanol 5% blend outside the United States
+                  PREMIUM_OR_SUPER_2_ETHANOL_5_BLEND_NON_US = :premium_or_super_2_ethanol_5_blend_non_us
+
+                  # Regular ethanol 10% blend
+                  REGULAR_ETHANOL_10_BLEND = :regular_ethanol_10_blend
+
+                  # Mid or plus ethanol 10% blend
+                  MID_OR_PLUS_ETHANOL_10_BLEND = :mid_or_plus_ethanol_10_blend
+
+                  # Premium or super ethanol 10% blend
+                  PREMIUM_OR_SUPER_ETHANOL_10_BLEND = :premium_or_super_ethanol_10_blend
+
+                  # B2 diesel blend 2% biodiesel
+                  B2_DIESEL_BLEND_2_BIODIESEL = :b2_diesel_blend_2_biodiesel
+
+                  # B5 diesel blend 5% biodiesel
+                  B5_DIESEL_BLEND_5_BIODIESEL = :b5_diesel_blend_5_biodiesel
+
+                  # B10 diesel blend 10% biodiesel
+                  B10_DIESEL_BLEND_10_BIODIESEL = :b10_diesel_blend_10_biodiesel
+
+                  # B11 diesel blend 11% biodiesel
+                  B11_DIESEL_BLEND_11_BIODIESEL = :b11_diesel_blend_11_biodiesel
+
+                  # B15 diesel blend 15% biodiesel
+                  B15_DIESEL_BLEND_15_BIODIESEL = :b15_diesel_blend_15_biodiesel
+
+                  # B20 diesel blend 20% biodiesel
+                  B20_DIESEL_BLEND_20_BIODIESEL = :b20_diesel_blend_20_biodiesel
+
+                  # B100 diesel blend 100% biodiesel
+                  B100_DIESEL_BLEND_100_BIODIESEL = :b100_diesel_blend_100_biodiesel
+
+                  # B1 diesel blend 1% biodiesel
+                  B1_DIESEL_BLEND_1_BIODIESEL = :b1_diesel_blend_1_biodiesel
+
+                  # Additized diesel 2
+                  ADDITIZED_DIESEL_2 = :additized_diesel_2
+
+                  # Additized diesel 3
+                  ADDITIZED_DIESEL_3 = :additized_diesel_3
+
+                  # B7 diesel blend 7% biodiesel outside the United States
+                  B7_DIESEL_BLEND_7_BIODIESEL_NON_US = :b7_diesel_blend_7_biodiesel_non_us
+
+                  # B7 premium diesel blend 7% biodiesel outside the United States
+                  B7_PREMIUM_DIESEL_BLEND_7_BIODIESEL_NON_US = :b7_premium_diesel_blend_7_biodiesel_non_us
+
+                  # Renewable diesel R95 or greater
+                  RENEWABLE_DIESEL_R95_OR_GREATER = :renewable_diesel_r95_or_greater
+
+                  # Renewable diesel biodiesel 6% to 20%
+                  RENEWABLE_DIESEL_BIODIESEL_6_TO_20 = :renewable_diesel_biodiesel_6_to_20
+
+                  # Diesel exhaust fluid pump
+                  DIESEL_EXHAUST_FLUID_PUMP = :diesel_exhaust_fluid_pump
+
+                  # Premium diesel 1
+                  PREMIUM_DIESEL_1 = :premium_diesel_1
+
+                  # Regular ethanol 15% blend
+                  REGULAR_ETHANOL_15_BLEND = :regular_ethanol_15_blend
+
+                  # Mid or plus ethanol 15% blend
+                  MID_OR_PLUS_ETHANOL_15_BLEND = :mid_or_plus_ethanol_15_blend
+
+                  # Premium or super ethanol 15% blend
+                  PREMIUM_OR_SUPER_ETHANOL_15_BLEND = :premium_or_super_ethanol_15_blend
+
+                  # Premium diesel blend less than 20% biodiesel
+                  PREMIUM_DIESEL_BLEND_LESS_THAN_20_BIODIESEL = :premium_diesel_blend_less_than_20_biodiesel
+
+                  # Premium diesel blend 20% or more biodiesel
+                  PREMIUM_DIESEL_BLEND_20_OR_MORE_BIODIESEL = :premium_diesel_blend_20_or_more_biodiesel
+
+                  # B75 diesel blend 75% biodiesel
+                  B75_DIESEL_BLEND_75_BIODIESEL = :b75_diesel_blend_75_biodiesel
+
+                  # B99 diesel blend 99% biodiesel
+                  B99_DIESEL_BLEND_99_BIODIESEL = :b99_diesel_blend_99_biodiesel
+
+                  # Reserved for preauthorization use only
+                  RESERVED_FOR_PREAUTHORIZATION_USE_ONLY = :reserved_for_preauthorization_use_only
+
+                  # Undefined fuel reserved for proprietary use
+                  UNDEFINED_FUEL_RESERVED_FOR_PROPRIETARY_USE = :undefined_fuel_reserved_for_proprietary_use
+
+                  # Miscellaneous fuel
+                  MISCELLANEOUS_FUEL = :miscellaneous_fuel
+
+                  # Jet fuel
+                  JET_FUEL = :jet_fuel
+
+                  # Aviation fuel regular
+                  AVIATION_FUEL_REGULAR = :aviation_fuel_regular
+
+                  # Aviation fuel premium
+                  AVIATION_FUEL_PREMIUM = :aviation_fuel_premium
+
+                  # Aviation fuel JP8
+                  AVIATION_FUEL_JP8 = :aviation_fuel_jp8
+
+                  # Aviation fuel 4
+                  AVIATION_FUEL_4 = :aviation_fuel_4
+
+                  # Aviation fuel 5
+                  AVIATION_FUEL_5 = :aviation_fuel_5
+
+                  # Biojet diesel
+                  BIOJET_DIESEL = :biojet_diesel
+
+                  # Aviation biofuel gasoline
+                  AVIATION_BIOFUEL_GASOLINE = :aviation_biofuel_gasoline
+
+                  # Undefined aviation fuel reserved for proprietary use
+                  UNDEFINED_AVIATION_FUEL_RESERVED_FOR_PROPRIETARY_USE =
+                    :undefined_aviation_fuel_reserved_for_proprietary_use
+
+                  # Miscellaneous aviation fuel
+                  MISCELLANEOUS_AVIATION_FUEL = :miscellaneous_aviation_fuel
+
+                  # Marine fuel 1
+                  MARINE_FUEL_1 = :marine_fuel_1
+
+                  # Marine fuel 2
+                  MARINE_FUEL_2 = :marine_fuel_2
+
+                  # Marine fuel 3
+                  MARINE_FUEL_3 = :marine_fuel_3
+
+                  # Marine fuel 4
+                  MARINE_FUEL_4 = :marine_fuel_4
+
+                  # Marine fuel 5
+                  MARINE_FUEL_5 = :marine_fuel_5
+
+                  # Marine other
+                  MARINE_OTHER = :marine_other
+
+                  # Marine diesel
+                  MARINE_DIESEL = :marine_diesel
+
+                  # Miscellaneous marine fuel
+                  MISCELLANEOUS_MARINE_FUEL = :miscellaneous_marine_fuel
+
+                  # Kerosene low sulfur
+                  KEROSENE_LOW_SULFUR = :kerosene_low_sulfur
+
+                  # White gas
+                  WHITE_GAS = :white_gas
+
+                  # Heating oil
+                  HEATING_OIL = :heating_oil
+
+                  # Other fuel non-taxable
+                  OTHER_FUEL_NON_TAXABLE = :other_fuel_non_taxable
+
+                  # Kerosene ultra low sulfur
+                  KEROSENE_ULTRA_LOW_SULFUR = :kerosene_ultra_low_sulfur
+
+                  # Kerosene low sulfur non-taxable
+                  KEROSENE_LOW_SULFUR_NON_TAXABLE = :kerosene_low_sulfur_non_taxable
+
+                  # Kerosene ultra low sulfur non-taxable
+                  KEROSENE_ULTRA_LOW_SULFUR_NON_TAXABLE = :kerosene_ultra_low_sulfur_non_taxable
+
+                  # Electric vehicle charging level 1 110 volt
+                  ELECTRIC_VEHICLE_CHARGING_LEVEL_1_110_VOLT = :electric_vehicle_charging_level_1_110_volt
+
+                  # Electric vehicle charging level 2 240 volt
+                  ELECTRIC_VEHICLE_CHARGING_LEVEL_2_240_VOLT = :electric_vehicle_charging_level_2_240_volt
+
+                  # Electric vehicle charging level 3 480 volt
+                  ELECTRIC_VEHICLE_CHARGING_LEVEL_3_480_VOLT = :electric_vehicle_charging_level_3_480_volt
+
+                  # Biodiesel blend 2% off-road non-taxable
+                  BIODIESEL_BLEND_2_OFF_ROAD_NON_TAXABLE = :biodiesel_blend_2_off_road_non_taxable
+
+                  # Biodiesel blend 5% off-road non-taxable
+                  BIODIESEL_BLEND_5_OFF_ROAD_NON_TAXABLE = :biodiesel_blend_5_off_road_non_taxable
+
+                  # Biodiesel blend 10% off-road non-taxable
+                  BIODIESEL_BLEND_10_OFF_ROAD_NON_TAXABLE = :biodiesel_blend_10_off_road_non_taxable
+
+                  # Biodiesel blend 11% off-road non-taxable
+                  BIODIESEL_BLEND_11_OFF_ROAD_NON_TAXABLE = :biodiesel_blend_11_off_road_non_taxable
+
+                  # Biodiesel blend 15% off-road non-taxable
+                  BIODIESEL_BLEND_15_OFF_ROAD_NON_TAXABLE = :biodiesel_blend_15_off_road_non_taxable
+
+                  # Biodiesel blend 20% off-road non-taxable
+                  BIODIESEL_BLEND_20_OFF_ROAD_NON_TAXABLE = :biodiesel_blend_20_off_road_non_taxable
+
+                  # Diesel 1 off-road non-taxable
+                  DIESEL_1_OFF_ROAD_NON_TAXABLE = :diesel_1_off_road_non_taxable
+
+                  # Diesel 2 off-road non-taxable
+                  DIESEL_2_OFF_ROAD_NON_TAXABLE = :diesel_2_off_road_non_taxable
+
+                  # Diesel 1 premium off-road non-taxable
+                  DIESEL_1_PREMIUM_OFF_ROAD_NON_TAXABLE = :diesel_1_premium_off_road_non_taxable
+
+                  # Diesel 2 premium off-road non-taxable
+                  DIESEL_2_PREMIUM_OFF_ROAD_NON_TAXABLE = :diesel_2_premium_off_road_non_taxable
+
+                  # Additive dosage
+                  ADDITIVE_DOSAGE = :additive_dosage
+
+                  # Ethanol blends E16 to E84
+                  ETHANOL_BLENDS_E16_TO_E84 = :ethanol_blends_e16_to_e84
+
+                  # Low octane unleaded
+                  LOW_OCTANE_UNLEADED = :low_octane_unleaded
+
+                  # Blended diesel 1 and 2
+                  BLENDED_DIESEL_1_AND_2 = :blended_diesel_1_and_2
+
+                  # Off-road regular non-taxable
+                  OFF_ROAD_REGULAR_NON_TAXABLE = :off_road_regular_non_taxable
+
+                  # Off-road mid or plus non-taxable
+                  OFF_ROAD_MID_OR_PLUS_NON_TAXABLE = :off_road_mid_or_plus_non_taxable
+
+                  # Off-road premium or super non-taxable
+                  OFF_ROAD_PREMIUM_OR_SUPER_NON_TAXABLE = :off_road_premium_or_super_non_taxable
+
+                  # Off-road mid or plus 2 non-taxable
+                  OFF_ROAD_MID_OR_PLUS_2_NON_TAXABLE = :off_road_mid_or_plus_2_non_taxable
+
+                  # Off-road premium or super 2 non-taxable
+                  OFF_ROAD_PREMIUM_OR_SUPER_2_NON_TAXABLE = :off_road_premium_or_super_2_non_taxable
+
+                  # Recreational fuel 90 octane
+                  RECREATIONAL_FUEL_90_OCTANE = :recreational_fuel_90_octane
+
+                  # Hydrogen H35
+                  HYDROGEN_H35 = :hydrogen_h35
+
+                  # Hydrogen H70
+                  HYDROGEN_H70 = :hydrogen_h70
+
+                  # Renewable diesel R95 or greater off-road non-taxable
+                  RENEWABLE_DIESEL_R95_OR_GREATER_OFF_ROAD_NON_TAXABLE =
+                    :renewable_diesel_r95_or_greater_off_road_non_taxable
+
+                  # Biodiesel blend 1% off-road non-taxable
+                  BIODIESEL_BLEND_1_OFF_ROAD_NON_TAXABLE = :biodiesel_blend_1_off_road_non_taxable
+
+                  # Biodiesel blend 75% off-road non-taxable
+                  BIODIESEL_BLEND_75_OFF_ROAD_NON_TAXABLE = :biodiesel_blend_75_off_road_non_taxable
+
+                  # Biodiesel blend 99% off-road non-taxable
+                  BIODIESEL_BLEND_99_OFF_ROAD_NON_TAXABLE = :biodiesel_blend_99_off_road_non_taxable
+
+                  # Biodiesel blend 100% off-road non-taxable
+                  BIODIESEL_BLEND_100_OFF_ROAD_NON_TAXABLE = :biodiesel_blend_100_off_road_non_taxable
+
+                  # Renewable diesel biodiesel 6% to 20% off-road non-taxable
+                  RENEWABLE_DIESEL_BIODIESEL_6_TO_20_OFF_ROAD_NON_TAXABLE =
+                    :renewable_diesel_biodiesel_6_to_20_off_road_non_taxable
+
+                  # Renewable diesel R25 hydrotreated vegetable oil 25% blend
+                  RENEWABLE_DIESEL_R25_HYDROTREATED_VEGETABLE_OIL_25_BLEND =
+                    :renewable_diesel_r25_hydrotreated_vegetable_oil_25_blend
+
+                  # Electric vehicle charging level 4 800 volt
+                  ELECTRIC_VEHICLE_CHARGING_LEVEL_4_800_VOLT = :electric_vehicle_charging_level_4_800_volt
+
+                  # Electric vehicle charging level 5 megawatt
+                  ELECTRIC_VEHICLE_CHARGING_LEVEL_5_MEGAWATT = :electric_vehicle_charging_level_5_megawatt
+
+                  # Hydrotreated vegetable oil 100
+                  HYDROTREATED_VEGETABLE_OIL_100 = :hydrotreated_vegetable_oil_100
+
+                  # Bio compressed natural gas
+                  BIO_COMPRESSED_NATURAL_GAS = :bio_compressed_natural_gas
+
+                  # Miscellaneous other fuel
+                  MISCELLANEOUS_OTHER_FUEL = :miscellaneous_other_fuel
+
+                  # @!method self.values
+                  #   @return [Array<Symbol>]
+                end
+
+                # The unit of measure for the fuel quantity.
+                #
+                # @see Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet#fuel_unit_of_measure
+                module FuelUnitOfMeasure
+                  extend Increase::Internal::Type::Enum
+
+                  # Liter
+                  LITER = :liter
+
+                  # US gallon
+                  US_GALLON = :us_gallon
+
+                  # Imperial gallon
+                  IMPERIAL_GALLON = :imperial_gallon
+
+                  # Kilogram
+                  KILOGRAM = :kilogram
+
+                  # Pound
+                  POUND = :pound
+
+                  # Charging minutes
+                  CHARGING_MINUTES = :charging_minutes
+
+                  # Kilowatt hour
+                  KILOWATT_HOUR = :kilowatt_hour
+
+                  # @!method self.values
+                  #   @return [Array<Symbol>]
+                end
+
+                # The type of fleet purchase.
+                #
+                # @see Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet#purchase_type
+                module PurchaseType
+                  extend Increase::Internal::Type::Enum
+
+                  # Fuel purchase
+                  FUEL_PURCHASE = :fuel_purchase
+
+                  # Non-fuel purchase
+                  NON_FUEL_PURCHASE = :non_fuel_purchase
+
+                  # Fuel and non-fuel purchase
+                  FUEL_AND_NON_FUEL_PURCHASE = :fuel_and_non_fuel_purchase
+
+                  # Fuel purchase with multiple fuel types
+                  FUEL_PURCHASE_WITH_MULTIPLE_FUEL_TYPES = :fuel_purchase_with_multiple_fuel_types
+
+                  # @!method self.values
+                  #   @return [Array<Symbol>]
+                end
+
+                # The type of service provided.
+                #
+                # @see Increase::Models::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet#service_type
+                module ServiceType
+                  extend Increase::Internal::Type::Enum
+
+                  # Full service
+                  FULL_SERVICE = :full_service
+
+                  # Self service
+                  SELF_SERVICE = :self_service
+
+                  # High speed dispense
+                  HIGH_SPEED_DISPENSE = :high_speed_dispense
+
+                  # @!method self.values
+                  #   @return [Array<Symbol>]
+                end
+              end
+            end
           end
 
           # @see Increase::Models::CardPayment::Element::CardFuelConfirmation#network_identifiers
@@ -7945,8 +8819,8 @@ module Increase
             required :created_at, Time
 
             # @!attribute currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #   reimbursement.
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #   currency.
             #
             #   @return [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::SchemeFee::Currency]
             required :currency, enum: -> { Increase::CardPayment::Element::CardFuelConfirmation::SchemeFee::Currency }
@@ -7979,8 +8853,8 @@ module Increase
             #     created.
             #
             #   @param currency [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::SchemeFee::Currency]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #     reimbursement.
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #     currency.
             #
             #   @param fee_type [Symbol, Increase::Models::CardPayment::Element::CardFuelConfirmation::SchemeFee::FeeType]
             #     The type of fee being assessed.
@@ -7993,8 +8867,8 @@ module Increase
             #     The variable rate component of the fee, if applicable, given as a decimal (e.g.,
             #     0.015 for 1.5%).
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             #
             # @see Increase::Models::CardPayment::Element::CardFuelConfirmation::SchemeFee#currency
             module Currency
@@ -8847,8 +9721,8 @@ module Increase
             required :created_at, Time
 
             # @!attribute currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #   reimbursement.
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #   currency.
             #
             #   @return [Symbol, Increase::Models::CardPayment::Element::CardIncrement::SchemeFee::Currency]
             required :currency, enum: -> { Increase::CardPayment::Element::CardIncrement::SchemeFee::Currency }
@@ -8881,8 +9755,8 @@ module Increase
             #     created.
             #
             #   @param currency [Symbol, Increase::Models::CardPayment::Element::CardIncrement::SchemeFee::Currency]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #     reimbursement.
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #     currency.
             #
             #   @param fee_type [Symbol, Increase::Models::CardPayment::Element::CardIncrement::SchemeFee::FeeType]
             #     The type of fee being assessed.
@@ -8895,8 +9769,8 @@ module Increase
             #     The variable rate component of the fee, if applicable, given as a decimal (e.g.,
             #     0.015 for 1.5%).
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             #
             # @see Increase::Models::CardPayment::Element::CardIncrement::SchemeFee#currency
             module Currency
@@ -9439,7 +10313,7 @@ module Increase
             required :acquirer_business_id, String
 
             # @!attribute acquirer_reference_number
-            #   A globally unique identifier for this settlement.
+            #   A globally unique identifier for this refund.
             #
             #   @return [String]
             required :acquirer_reference_number, String
@@ -9465,7 +10339,7 @@ module Increase
             #     A network assigned business ID that identifies the acquirer that processed this
             #     transaction.
             #
-            #   @param acquirer_reference_number [String] A globally unique identifier for this settlement.
+            #   @param acquirer_reference_number [String] A globally unique identifier for this refund.
             #
             #   @param authorization_identification_response [String, nil]
             #     The randomly generated 6-character Authorization Identification Response code
@@ -9532,7 +10406,7 @@ module Increase
             required :national_tax_amount, Integer, nil?: true
 
             # @!attribute national_tax_currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
             #   assessed.
             #
             #   @return [String, nil]
@@ -9589,7 +10463,7 @@ module Increase
             #   @param national_tax_amount [Integer, nil] The national tax amount in minor units.
             #
             #   @param national_tax_currency [String, nil]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
             #     assessed.
             #
             #   @param purchase_identifier [String, nil]
@@ -11854,8 +12728,8 @@ module Increase
             required :created_at, Time
 
             # @!attribute currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #   reimbursement.
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #   currency.
             #
             #   @return [Symbol, Increase::Models::CardPayment::Element::CardRefund::SchemeFee::Currency]
             required :currency, enum: -> { Increase::CardPayment::Element::CardRefund::SchemeFee::Currency }
@@ -11888,8 +12762,8 @@ module Increase
             #     created.
             #
             #   @param currency [Symbol, Increase::Models::CardPayment::Element::CardRefund::SchemeFee::Currency]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #     reimbursement.
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #     currency.
             #
             #   @param fee_type [Symbol, Increase::Models::CardPayment::Element::CardRefund::SchemeFee::FeeType]
             #     The type of fee being assessed.
@@ -11902,8 +12776,8 @@ module Increase
             #     The variable rate component of the fee, if applicable, given as a decimal (e.g.,
             #     0.015 for 1.5%).
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             #
             # @see Increase::Models::CardPayment::Element::CardRefund::SchemeFee#currency
             module Currency
@@ -12392,8 +13266,8 @@ module Increase
             required :created_at, Time
 
             # @!attribute currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #   reimbursement.
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #   currency.
             #
             #   @return [Symbol, Increase::Models::CardPayment::Element::CardReversal::SchemeFee::Currency]
             required :currency, enum: -> { Increase::CardPayment::Element::CardReversal::SchemeFee::Currency }
@@ -12426,8 +13300,8 @@ module Increase
             #     created.
             #
             #   @param currency [Symbol, Increase::Models::CardPayment::Element::CardReversal::SchemeFee::Currency]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #     reimbursement.
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #     currency.
             #
             #   @param fee_type [Symbol, Increase::Models::CardPayment::Element::CardReversal::SchemeFee::FeeType]
             #     The type of fee being assessed.
@@ -12440,8 +13314,8 @@ module Increase
             #     The variable rate component of the fee, if applicable, given as a decimal (e.g.,
             #     0.015 for 1.5%).
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             #
             # @see Increase::Models::CardPayment::Element::CardReversal::SchemeFee#currency
             module Currency
@@ -12689,7 +13563,7 @@ module Increase
           required :network, enum: -> { Increase::CardPayment::Element::CardSettlement::Network }
 
           # @!attribute network_identifiers
-          #   Network-specific identifiers for this refund.
+          #   Network-specific identifiers for this settlement.
           #
           #   @return [Increase::Models::CardPayment::Element::CardSettlement::NetworkIdentifiers]
           required :network_identifiers, -> { Increase::CardPayment::Element::CardSettlement::NetworkIdentifiers }
@@ -12801,7 +13675,7 @@ module Increase
           #     The card network on which this transaction was processed.
           #
           #   @param network_identifiers [Increase::Models::CardPayment::Element::CardSettlement::NetworkIdentifiers]
-          #     Network-specific identifiers for this refund.
+          #     Network-specific identifiers for this settlement.
           #
           #   @param pending_transaction_id [String, nil]
           #     The identifier of the Pending Transaction associated with this Transaction.
@@ -13039,7 +13913,7 @@ module Increase
             required :transaction_id, String, nil?: true
 
             # @!method initialize(acquirer_business_id:, acquirer_reference_number:, authorization_identification_response:, transaction_id:)
-            #   Network-specific identifiers for this refund.
+            #   Network-specific identifiers for this settlement.
             #
             #   @param acquirer_business_id [String]
             #     A network assigned business ID that identifies the acquirer that processed this
@@ -13110,7 +13984,7 @@ module Increase
             required :national_tax_amount, Integer, nil?: true
 
             # @!attribute national_tax_currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
             #   assessed.
             #
             #   @return [String, nil]
@@ -13165,7 +14039,7 @@ module Increase
             #   @param national_tax_amount [Integer, nil] The national tax amount in minor units.
             #
             #   @param national_tax_currency [String, nil]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
             #     assessed.
             #
             #   @param purchase_identifier [String, nil]
@@ -15432,8 +16306,8 @@ module Increase
             required :created_at, Time
 
             # @!attribute currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #   reimbursement.
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #   currency.
             #
             #   @return [Symbol, Increase::Models::CardPayment::Element::CardSettlement::SchemeFee::Currency]
             required :currency, enum: -> { Increase::CardPayment::Element::CardSettlement::SchemeFee::Currency }
@@ -15466,8 +16340,8 @@ module Increase
             #     created.
             #
             #   @param currency [Symbol, Increase::Models::CardPayment::Element::CardSettlement::SchemeFee::Currency]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #     reimbursement.
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #     currency.
             #
             #   @param fee_type [Symbol, Increase::Models::CardPayment::Element::CardSettlement::SchemeFee::FeeType]
             #     The type of fee being assessed.
@@ -15480,8 +16354,8 @@ module Increase
             #     The variable rate component of the fee, if applicable, given as a decimal (e.g.,
             #     0.015 for 1.5%).
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             #
             # @see Increase::Models::CardPayment::Element::CardSettlement::SchemeFee#currency
             module Currency
@@ -16415,6 +17289,16 @@ module Increase
                        },
                        nil?: true
 
+              # @!attribute fleet
+              #   Fleet details reported by the merchant with the authorization request. The
+              #   quantity and type of fuel are not known until fueling completes and are reported
+              #   on the Card Fuel Confirmation and Card Settlement.
+              #
+              #   @return [Increase::Models::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet, nil]
+              required :fleet,
+                       -> { Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet },
+                       nil?: true
+
               # @!attribute point_of_service_entry_mode
               #   The method used to enter the cardholder's primary account number and card
               #   expiration date.
@@ -16451,13 +17335,18 @@ module Increase
                        },
                        nil?: true
 
-              # @!method initialize(electronic_commerce_indicator:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
+              # @!method initialize(electronic_commerce_indicator:, fleet:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
               #   Fields specific to the `visa` network.
               #
               #   @param electronic_commerce_indicator [Symbol, Increase::Models::CardPayment::Element::CardValidation::NetworkDetails::Visa::ElectronicCommerceIndicator, nil]
               #     For electronic commerce transactions, this identifies the level of security used
               #     in obtaining the customer's payment credential. For mail or telephone order
               #     transactions, identifies the type of mail or telephone order.
+              #
+              #   @param fleet [Increase::Models::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet, nil]
+              #     Fleet details reported by the merchant with the authorization request. The
+              #     quantity and type of fuel are not known until fueling completes and are reported
+              #     on the Card Fuel Confirmation and Card Settlement.
               #
               #   @param point_of_service_entry_mode [Symbol, Increase::Models::CardPayment::Element::CardValidation::NetworkDetails::Visa::PointOfServiceEntryMode, nil]
               #     The method used to enter the cardholder's primary account number and card
@@ -16509,6 +17398,31 @@ module Increase
 
                 # @!method self.values
                 #   @return [Array<Symbol>]
+              end
+
+              # @see Increase::Models::CardPayment::Element::CardValidation::NetworkDetails::Visa#fleet
+              class Fleet < Increase::Internal::Type::BaseModel
+                # @!attribute driver_or_vehicle_identifier
+                #   The driver or vehicle identifier entered at the terminal.
+                #
+                #   @return [String, nil]
+                required :driver_or_vehicle_identifier, String, nil?: true
+
+                # @!attribute odometer_reading
+                #   The odometer reading entered at the terminal.
+                #
+                #   @return [Integer, nil]
+                required :odometer_reading, Integer, nil?: true
+
+                # @!method initialize(driver_or_vehicle_identifier:, odometer_reading:)
+                #   Fleet details reported by the merchant with the authorization request. The
+                #   quantity and type of fuel are not known until fueling completes and are reported
+                #   on the Card Fuel Confirmation and Card Settlement.
+                #
+                #   @param driver_or_vehicle_identifier [String, nil]
+                #     The driver or vehicle identifier entered at the terminal.
+                #
+                #   @param odometer_reading [Integer, nil] The odometer reading entered at the terminal.
               end
 
               # The method used to enter the cardholder's primary account number and card
@@ -16696,8 +17610,8 @@ module Increase
             required :created_at, Time
 
             # @!attribute currency
-            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #   reimbursement.
+            #   The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #   currency.
             #
             #   @return [Symbol, Increase::Models::CardPayment::Element::CardValidation::SchemeFee::Currency]
             required :currency, enum: -> { Increase::CardPayment::Element::CardValidation::SchemeFee::Currency }
@@ -16730,8 +17644,8 @@ module Increase
             #     created.
             #
             #   @param currency [Symbol, Increase::Models::CardPayment::Element::CardValidation::SchemeFee::Currency]
-            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            #     reimbursement.
+            #     The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            #     currency.
             #
             #   @param fee_type [Symbol, Increase::Models::CardPayment::Element::CardValidation::SchemeFee::FeeType]
             #     The type of fee being assessed.
@@ -16744,8 +17658,8 @@ module Increase
             #     The variable rate component of the fee, if applicable, given as a decimal (e.g.,
             #     0.015 for 1.5%).
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             #
             # @see Increase::Models::CardPayment::Element::CardValidation::SchemeFee#currency
             module Currency
@@ -17085,8 +17999,8 @@ module Increase
         # @see Increase::Models::CardPayment::Element#other
         class Other < Increase::Internal::Type::BaseModel
           # @!method initialize
-          #   If the category of this Transaction source is equal to `other`, this field will
-          #   contain an empty object, otherwise it will contain null.
+          #   If the category of this object is equal to `other`, this field will contain an
+          #   empty object, otherwise it will contain null.
         end
       end
 

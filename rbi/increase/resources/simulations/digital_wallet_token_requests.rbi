@@ -15,7 +15,7 @@ module Increase
           )
         end
         def create(
-          # The identifier of the Card to be authorized.
+          # The identifier of the Card to be added to a digital wallet.
           card_id:,
           request_options: {}
         )

@@ -14,7 +14,7 @@ module Increase
       required :account_number, String
 
       # @!attribute description
-      #   The name you choose for the Account.
+      #   The description you choose to give the external account.
       #
       #   @return [String]
       required :description, String
@@ -43,7 +43,7 @@ module Increase
       # @!method initialize(account_number:, description:, routing_number:, account_holder: nil, funding: nil, request_options: {})
       #   @param account_number [String] The account number for the destination account.
       #
-      #   @param description [String] The name you choose for the Account.
+      #   @param description [String] The description you choose to give the external account.
       #
       #   @param routing_number [String]
       #     The American Bankers' Association (ABA) Routing Transit Number (RTN) for the

@@ -23,7 +23,7 @@ module Increase
           ).returns(Increase::CardPayment)
         end
         def create(
-          # The identifier of the Card to be authorized.
+          # The identifier of the Card to be authenticated.
           card_id:,
           # The category of the card authentication attempt.
           category: nil,

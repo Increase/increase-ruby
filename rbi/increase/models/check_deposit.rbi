@@ -25,7 +25,7 @@ module Increase
       attr_accessor :back_image_file_id
 
       # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-      # the transfer was created.
+      # the Check Deposit was created.
       sig { returns(Time) }
       attr_accessor :created_at
 
@@ -177,7 +177,7 @@ module Increase
         # The ID for the File containing the image of the back of the check.
         back_image_file_id:,
         # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-        # the transfer was created.
+        # the Check Deposit was created.
         created_at:,
         # Once your deposit is successfully parsed and accepted by Increase, this will
         # contain details of the parsed check.

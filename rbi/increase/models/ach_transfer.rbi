@@ -1842,7 +1842,7 @@ module Increase
         attr_accessor :addenda_information
 
         # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-        # the transfer was created.
+        # the return was created.
         sig { returns(Time) }
         attr_accessor :created_at
 
@@ -1895,7 +1895,7 @@ module Increase
           # circumstances.
           addenda_information:,
           # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-          # the transfer was created.
+          # the return was created.
           created_at:,
           # The three character ACH return code, in the range R01 to R85.
           raw_return_reason_code:,

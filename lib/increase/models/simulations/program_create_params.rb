@@ -34,7 +34,7 @@ module Increase
         optional :loan_accounts_require_loan_offers, Increase::Internal::Type::Boolean
 
         # @!attribute reserve_account_id
-        #   The identifier of the Account the Program should be added to.
+        #   The identifier of the Account to use as the Program's reserve account.
         #
         #   @return [String, nil]
         optional :reserve_account_id, String
@@ -52,7 +52,7 @@ module Increase
         #     Whether opening a loan Account under this Program requires an accepted Loan
         #     Offer. Requires `lending_maximum_extendable_credit`. Defaults to `false`.
         #
-        #   @param reserve_account_id [String] The identifier of the Account the Program should be added to.
+        #   @param reserve_account_id [String] The identifier of the Account to use as the Program's reserve account.
         #
         #   @param request_options [Increase::RequestOptions, Hash{Symbol=>Object}]
 

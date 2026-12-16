@@ -17,7 +17,7 @@ module Increase
       required :card_authentication, -> { Increase::RealTimeDecision::CardAuthentication }, nil?: true
 
       # @!attribute card_authentication_challenge
-      #   Fields related to a 3DS authentication attempt.
+      #   Fields related to a 3DS authentication challenge.
       #
       #   @return [Increase::Models::RealTimeDecision::CardAuthenticationChallenge, nil]
       required :card_authentication_challenge,
@@ -95,7 +95,7 @@ module Increase
       #     Fields related to a 3DS authentication attempt.
       #
       #   @param card_authentication_challenge [Increase::Models::RealTimeDecision::CardAuthenticationChallenge, nil]
-      #     Fields related to a 3DS authentication attempt.
+      #     Fields related to a 3DS authentication challenge.
       #
       #   @param card_authorization [Increase::Models::RealTimeDecision::CardAuthorization, nil]
       #     Fields related to a card authorization.
@@ -905,7 +905,7 @@ module Increase
         required :account_id, String
 
         # @!attribute card_id
-        #   The identifier of the Card that is being tokenized.
+        #   The identifier of the Card that is being authenticated.
         #
         #   @return [String]
         required :card_id, String
@@ -934,11 +934,11 @@ module Increase
                  nil?: true
 
         # @!method initialize(account_id:, card_id:, card_payment_id:, one_time_code:, result:)
-        #   Fields related to a 3DS authentication attempt.
+        #   Fields related to a 3DS authentication challenge.
         #
         #   @param account_id [String] The identifier of the Account the card belongs to.
         #
-        #   @param card_id [String] The identifier of the Card that is being tokenized.
+        #   @param card_id [String] The identifier of the Card that is being authenticated.
         #
         #   @param card_payment_id [String]
         #     The identifier of the Card Payment this authentication challenge attempt belongs
@@ -1930,6 +1930,16 @@ module Increase
                      },
                      nil?: true
 
+            # @!attribute fleet
+            #   Fleet details reported by the merchant with the authorization request. The
+            #   quantity and type of fuel are not known until fueling completes and are reported
+            #   on the Card Fuel Confirmation and Card Settlement.
+            #
+            #   @return [Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::Fleet, nil]
+            required :fleet,
+                     -> { Increase::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::Fleet },
+                     nil?: true
+
             # @!attribute point_of_service_entry_mode
             #   The method used to enter the cardholder's primary account number and card
             #   expiration date.
@@ -1966,13 +1976,18 @@ module Increase
                      },
                      nil?: true
 
-            # @!method initialize(electronic_commerce_indicator:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
+            # @!method initialize(electronic_commerce_indicator:, fleet:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
             #   Fields specific to the `visa` network.
             #
             #   @param electronic_commerce_indicator [Symbol, Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::ElectronicCommerceIndicator, nil]
             #     For electronic commerce transactions, this identifies the level of security used
             #     in obtaining the customer's payment credential. For mail or telephone order
             #     transactions, identifies the type of mail or telephone order.
+            #
+            #   @param fleet [Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::Fleet, nil]
+            #     Fleet details reported by the merchant with the authorization request. The
+            #     quantity and type of fuel are not known until fueling completes and are reported
+            #     on the Card Fuel Confirmation and Card Settlement.
             #
             #   @param point_of_service_entry_mode [Symbol, Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::PointOfServiceEntryMode, nil]
             #     The method used to enter the cardholder's primary account number and card
@@ -2024,6 +2039,31 @@ module Increase
 
               # @!method self.values
               #   @return [Array<Symbol>]
+            end
+
+            # @see Increase::Models::RealTimeDecision::CardAuthorization::NetworkDetails::Visa#fleet
+            class Fleet < Increase::Internal::Type::BaseModel
+              # @!attribute driver_or_vehicle_identifier
+              #   The driver or vehicle identifier entered at the terminal.
+              #
+              #   @return [String, nil]
+              required :driver_or_vehicle_identifier, String, nil?: true
+
+              # @!attribute odometer_reading
+              #   The odometer reading entered at the terminal.
+              #
+              #   @return [Integer, nil]
+              required :odometer_reading, Integer, nil?: true
+
+              # @!method initialize(driver_or_vehicle_identifier:, odometer_reading:)
+              #   Fleet details reported by the merchant with the authorization request. The
+              #   quantity and type of fuel are not known until fueling completes and are reported
+              #   on the Card Fuel Confirmation and Card Settlement.
+              #
+              #   @param driver_or_vehicle_identifier [String, nil]
+              #     The driver or vehicle identifier entered at the terminal.
+              #
+              #   @param odometer_reading [Integer, nil] The odometer reading entered at the terminal.
             end
 
             # The method used to enter the cardholder's primary account number and card
@@ -2540,7 +2580,7 @@ module Increase
       # @see Increase::Models::RealTimeDecision#card_balance_inquiry
       class CardBalanceInquiry < Increase::Internal::Type::BaseModel
         # @!attribute account_id
-        #   The identifier of the Account the authorization will debit.
+        #   The identifier of the Account the card belongs to.
         #
         #   @return [String]
         required :account_id, String
@@ -2561,13 +2601,13 @@ module Increase
         required :approval, -> { Increase::RealTimeDecision::CardBalanceInquiry::Approval }, nil?: true
 
         # @!attribute card_id
-        #   The identifier of the Card that is being authorized.
+        #   The identifier of the Card whose balance is being inquired.
         #
         #   @return [String]
         required :card_id, String
 
         # @!attribute decision
-        #   Whether or not the authorization was approved.
+        #   Whether or not the balance inquiry was approved.
         #
         #   @return [Symbol, Increase::Models::RealTimeDecision::CardBalanceInquiry::Decision, nil]
         required :decision, enum: -> { Increase::RealTimeDecision::CardBalanceInquiry::Decision }, nil?: true
@@ -2659,8 +2699,8 @@ module Increase
         required :terminal_id, String, nil?: true
 
         # @!attribute upcoming_card_payment_id
-        #   The identifier of the Card Payment this authorization will belong to. Available
-        #   in the API once the card authorization has completed.
+        #   The identifier of the Card Payment this balance inquiry will belong to.
+        #   Available in the API once the balance inquiry has completed.
         #
         #   @return [String]
         required :upcoming_card_payment_id, String
@@ -2674,7 +2714,7 @@ module Increase
         # @!method initialize(account_id:, additional_amounts:, approval:, card_id:, decision:, digital_wallet_token_id:, merchant_acceptor_id:, merchant_category_code:, merchant_city:, merchant_country:, merchant_descriptor:, merchant_postal_code:, merchant_state:, network_details:, network_identifiers:, network_risk_score:, physical_card_id:, terminal_id:, upcoming_card_payment_id:, verification:)
         #   Fields related to a card balance inquiry.
         #
-        #   @param account_id [String] The identifier of the Account the authorization will debit.
+        #   @param account_id [String] The identifier of the Account the card belongs to.
         #
         #   @param additional_amounts [Increase::Models::RealTimeDecision::CardBalanceInquiry::AdditionalAmounts]
         #     Additional amounts associated with the card authorization, such as ATM surcharge
@@ -2685,10 +2725,10 @@ module Increase
         #     Present if and only if `decision` is `approve`. Contains information related to
         #     the approval of the balance inquiry.
         #
-        #   @param card_id [String] The identifier of the Card that is being authorized.
+        #   @param card_id [String] The identifier of the Card whose balance is being inquired.
         #
         #   @param decision [Symbol, Increase::Models::RealTimeDecision::CardBalanceInquiry::Decision, nil]
-        #     Whether or not the authorization was approved.
+        #     Whether or not the balance inquiry was approved.
         #
         #   @param digital_wallet_token_id [String, nil]
         #     If the authorization was made via a Digital Wallet Token (such as an Apple Pay
@@ -2734,8 +2774,8 @@ module Increase
         #     is transacting with.
         #
         #   @param upcoming_card_payment_id [String]
-        #     The identifier of the Card Payment this authorization will belong to. Available
-        #     in the API once the card authorization has completed.
+        #     The identifier of the Card Payment this balance inquiry will belong to.
+        #     Available in the API once the balance inquiry has completed.
         #
         #   @param verification [Increase::Models::RealTimeDecision::CardBalanceInquiry::Verification]
         #     Fields related to verification of cardholder-provided values.
@@ -3176,7 +3216,7 @@ module Increase
           #     minor unit of the settlement currency.
         end
 
-        # Whether or not the authorization was approved.
+        # Whether or not the balance inquiry was approved.
         #
         # @see Increase::Models::RealTimeDecision::CardBalanceInquiry#decision
         module Decision
@@ -3268,6 +3308,16 @@ module Increase
                      },
                      nil?: true
 
+            # @!attribute fleet
+            #   Fleet details reported by the merchant with the authorization request. The
+            #   quantity and type of fuel are not known until fueling completes and are reported
+            #   on the Card Fuel Confirmation and Card Settlement.
+            #
+            #   @return [Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::Fleet, nil]
+            required :fleet,
+                     -> { Increase::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::Fleet },
+                     nil?: true
+
             # @!attribute point_of_service_entry_mode
             #   The method used to enter the cardholder's primary account number and card
             #   expiration date.
@@ -3304,13 +3354,18 @@ module Increase
                      },
                      nil?: true
 
-            # @!method initialize(electronic_commerce_indicator:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
+            # @!method initialize(electronic_commerce_indicator:, fleet:, point_of_service_entry_mode:, stand_in_processing_reason:, terminal_entry_capability:)
             #   Fields specific to the `visa` network.
             #
             #   @param electronic_commerce_indicator [Symbol, Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::ElectronicCommerceIndicator, nil]
             #     For electronic commerce transactions, this identifies the level of security used
             #     in obtaining the customer's payment credential. For mail or telephone order
             #     transactions, identifies the type of mail or telephone order.
+            #
+            #   @param fleet [Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::Fleet, nil]
+            #     Fleet details reported by the merchant with the authorization request. The
+            #     quantity and type of fuel are not known until fueling completes and are reported
+            #     on the Card Fuel Confirmation and Card Settlement.
             #
             #   @param point_of_service_entry_mode [Symbol, Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::PointOfServiceEntryMode, nil]
             #     The method used to enter the cardholder's primary account number and card
@@ -3362,6 +3417,31 @@ module Increase
 
               # @!method self.values
               #   @return [Array<Symbol>]
+            end
+
+            # @see Increase::Models::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa#fleet
+            class Fleet < Increase::Internal::Type::BaseModel
+              # @!attribute driver_or_vehicle_identifier
+              #   The driver or vehicle identifier entered at the terminal.
+              #
+              #   @return [String, nil]
+              required :driver_or_vehicle_identifier, String, nil?: true
+
+              # @!attribute odometer_reading
+              #   The odometer reading entered at the terminal.
+              #
+              #   @return [Integer, nil]
+              required :odometer_reading, Integer, nil?: true
+
+              # @!method initialize(driver_or_vehicle_identifier:, odometer_reading:)
+              #   Fleet details reported by the merchant with the authorization request. The
+              #   quantity and type of fuel are not known until fueling completes and are reported
+              #   on the Card Fuel Confirmation and Card Settlement.
+              #
+              #   @param driver_or_vehicle_identifier [String, nil]
+              #     The driver or vehicle identifier entered at the terminal.
+              #
+              #   @param odometer_reading [Integer, nil] The odometer reading entered at the terminal.
             end
 
             # The method used to enter the cardholder's primary account number and card

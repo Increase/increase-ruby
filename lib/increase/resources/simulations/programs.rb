@@ -23,7 +23,7 @@ module Increase
         #   Whether opening a loan Account under this Program requires an accepted Loan
         #   Offer. Requires `lending_maximum_extendable_credit`. Defaults to `false`.
         #
-        # @param reserve_account_id [String] The identifier of the Account the Program should be added to.
+        # @param reserve_account_id [String] The identifier of the Account to use as the Program's reserve account.
         #
         # @param request_options [Increase::RequestOptions, Hash{Symbol=>Object}, nil]
         #

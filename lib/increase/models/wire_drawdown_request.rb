@@ -95,7 +95,7 @@ module Increase
 
       # @!attribute fulfillment_inbound_wire_transfer_id
       #   If the recipient fulfills the drawdown request by sending funds, then this will
-      #   be the identifier of the corresponding Transaction.
+      #   be the identifier of the corresponding Inbound Wire Transfer.
       #
       #   @return [String, nil]
       required :fulfillment_inbound_wire_transfer_id, String, nil?: true
@@ -197,7 +197,7 @@ module Increase
       #
       #   @param fulfillment_inbound_wire_transfer_id [String, nil]
       #     If the recipient fulfills the drawdown request by sending funds, then this will
-      #     be the identifier of the corresponding Transaction.
+      #     be the identifier of the corresponding Inbound Wire Transfer.
       #
       #   @param idempotency_key [String, nil]
       #     The idempotency key you chose for this object. This value is unique across

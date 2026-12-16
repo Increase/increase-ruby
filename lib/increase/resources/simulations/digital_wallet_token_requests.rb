@@ -9,7 +9,7 @@ module Increase
         #
         # @overload create(card_id:, request_options: {})
         #
-        # @param card_id [String] The identifier of the Card to be authorized.
+        # @param card_id [String] The identifier of the Card to be added to a digital wallet.
         #
         # @param request_options [Increase::RequestOptions, Hash{Symbol=>Object}, nil]
         #

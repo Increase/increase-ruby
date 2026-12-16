@@ -62,7 +62,8 @@ module Increase
           # A free-form address field set by the sender representing the second line of the
           # debtor's address.
           debtor_address_line2: nil,
-          # A free-form address field set by the sender.
+          # A free-form address field set by the sender representing the third line of the
+          # debtor's address.
           debtor_address_line3: nil,
           # A free-form name field set by the sender representing the debtor's name.
           debtor_name: nil,

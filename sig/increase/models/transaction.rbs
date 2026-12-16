@@ -128,6 +128,8 @@ module Increase
           interest_payment: Increase::Transaction::Source::InterestPayment?,
           internal_source: Increase::Transaction::Source::InternalSource?,
           loan_distribution: Increase::Transaction::Source::LoanDistribution?,
+          loan_draw: ::Hash[Symbol, top]?,
+          loan_payment: ::Hash[Symbol, top]?,
           loan_purchase: Increase::Transaction::Source::LoanPurchase?,
           other: Increase::Transaction::Source::Other?,
           real_time_payments_transfer_acknowledgement: Increase::Transaction::Source::RealTimePaymentsTransferAcknowledgement?,
@@ -214,6 +216,10 @@ module Increase
 
         attr_accessor loan_distribution: Increase::Transaction::Source::LoanDistribution?
 
+        attr_accessor loan_draw: ::Hash[Symbol, top]?
+
+        attr_accessor loan_payment: ::Hash[Symbol, top]?
+
         attr_accessor loan_purchase: Increase::Transaction::Source::LoanPurchase?
 
         attr_accessor other: Increase::Transaction::Source::Other?
@@ -270,6 +276,8 @@ module Increase
           ?interest_payment: Increase::Transaction::Source::InterestPayment?,
           ?internal_source: Increase::Transaction::Source::InternalSource?,
           ?loan_distribution: Increase::Transaction::Source::LoanDistribution?,
+          ?loan_draw: ::Hash[Symbol, top]?,
+          ?loan_payment: ::Hash[Symbol, top]?,
           ?loan_purchase: Increase::Transaction::Source::LoanPurchase?,
           ?other: Increase::Transaction::Source::Other?,
           ?real_time_payments_transfer_acknowledgement: Increase::Transaction::Source::RealTimePaymentsTransferAcknowledgement?,
@@ -319,6 +327,8 @@ module Increase
           interest_payment: Increase::Transaction::Source::InterestPayment?,
           internal_source: Increase::Transaction::Source::InternalSource?,
           loan_distribution: Increase::Transaction::Source::LoanDistribution?,
+          loan_draw: ::Hash[Symbol, top]?,
+          loan_payment: ::Hash[Symbol, top]?,
           loan_purchase: Increase::Transaction::Source::LoanPurchase?,
           other: Increase::Transaction::Source::Other?,
           real_time_payments_transfer_acknowledgement: Increase::Transaction::Source::RealTimePaymentsTransferAcknowledgement?,
@@ -375,6 +385,8 @@ module Increase
           | :sepa_instant_transfer_acceptance
           | :loan_purchase
           | :loan_distribution
+          | :loan_draw
+          | :loan_payment
           | :other
 
         module Category
@@ -511,6 +523,12 @@ module Increase
 
           # Loan Distribution: details will be under the `loan_distribution` object.
           LOAN_DISTRIBUTION: :loan_distribution
+
+          # Loan Draw Account Settlement: details will be under the `loan_draw` object.
+          LOAN_DRAW: :loan_draw
+
+          # Loan Payment Account Settlement: details will be under the `loan_payment` object.
+          LOAN_PAYMENT: :loan_payment
 
           # The Transaction was made for an undocumented or deprecated reason.
           OTHER: :other
@@ -1654,6 +1672,7 @@ module Increase
             type visa =
               {
                 electronic_commerce_indicator: Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::electronic_commerce_indicator?,
+                fleet: Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet?,
                 point_of_service_entry_mode: Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::point_of_service_entry_mode?,
                 stand_in_processing_reason: Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::stand_in_processing_reason?,
                 terminal_entry_capability: Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::terminal_entry_capability?
@@ -1661,6 +1680,8 @@ module Increase
 
             class Visa < Increase::Internal::Type::BaseModel
               attr_accessor electronic_commerce_indicator: Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::electronic_commerce_indicator?
+
+              attr_accessor fleet: Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet?
 
               attr_accessor point_of_service_entry_mode: Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::point_of_service_entry_mode?
 
@@ -1670,6 +1691,7 @@ module Increase
 
               def initialize: (
                 electronic_commerce_indicator: Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::electronic_commerce_indicator?,
+                fleet: Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet?,
                 point_of_service_entry_mode: Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::point_of_service_entry_mode?,
                 stand_in_processing_reason: Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::stand_in_processing_reason?,
                 terminal_entry_capability: Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::terminal_entry_capability?
@@ -1677,6 +1699,7 @@ module Increase
 
               def to_hash: -> {
                 electronic_commerce_indicator: Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::electronic_commerce_indicator?,
+                fleet: Increase::Transaction::Source::CardFinancial::NetworkDetails::Visa::Fleet?,
                 point_of_service_entry_mode: Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::point_of_service_entry_mode?,
                 stand_in_processing_reason: Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::stand_in_processing_reason?,
                 terminal_entry_capability: Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::terminal_entry_capability?
@@ -1720,6 +1743,28 @@ module Increase
                 NON_SECURE_TRANSACTION: :non_secure_transaction
 
                 def self?.values: -> ::Array[Increase::Models::Transaction::Source::CardFinancial::NetworkDetails::Visa::electronic_commerce_indicator]
+              end
+
+              type fleet =
+                {
+                  driver_or_vehicle_identifier: String?,
+                  odometer_reading: Integer?
+                }
+
+              class Fleet < Increase::Internal::Type::BaseModel
+                attr_accessor driver_or_vehicle_identifier: String?
+
+                attr_accessor odometer_reading: Integer?
+
+                def initialize: (
+                  driver_or_vehicle_identifier: String?,
+                  odometer_reading: Integer?
+                ) -> void
+
+                def to_hash: -> {
+                  driver_or_vehicle_identifier: String?,
+                  odometer_reading: Integer?
+                }
               end
 
               type point_of_service_entry_mode =

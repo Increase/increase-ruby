@@ -24,7 +24,7 @@ module Increase
       end
       attr_writer :card_authentication
 
-      # Fields related to a 3DS authentication attempt.
+      # Fields related to a 3DS authentication challenge.
       sig do
         returns(
           T.nilable(Increase::RealTimeDecision::CardAuthenticationChallenge)
@@ -154,7 +154,7 @@ module Increase
         id:,
         # Fields related to a 3DS authentication attempt.
         card_authentication:,
-        # Fields related to a 3DS authentication attempt.
+        # Fields related to a 3DS authentication challenge.
         card_authentication_challenge:,
         # Fields related to a card authorization.
         card_authorization:,
@@ -1580,7 +1580,7 @@ module Increase
         sig { returns(String) }
         attr_accessor :account_id
 
-        # The identifier of the Card that is being tokenized.
+        # The identifier of the Card that is being authenticated.
         sig { returns(String) }
         attr_accessor :card_id
 
@@ -1603,7 +1603,7 @@ module Increase
         end
         attr_accessor :result
 
-        # Fields related to a 3DS authentication attempt.
+        # Fields related to a 3DS authentication challenge.
         sig do
           params(
             account_id: String,
@@ -1619,7 +1619,7 @@ module Increase
         def self.new(
           # The identifier of the Account the card belongs to.
           account_id:,
-          # The identifier of the Card that is being tokenized.
+          # The identifier of the Card that is being authenticated.
           card_id:,
           # The identifier of the Card Payment this authentication challenge attempt belongs
           # to.
@@ -3409,6 +3409,28 @@ module Increase
             end
             attr_accessor :electronic_commerce_indicator
 
+            # Fleet details reported by the merchant with the authorization request. The
+            # quantity and type of fuel are not known until fueling completes and are reported
+            # on the Card Fuel Confirmation and Card Settlement.
+            sig do
+              returns(
+                T.nilable(
+                  Increase::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::Fleet
+                )
+              )
+            end
+            attr_reader :fleet
+
+            sig do
+              params(
+                fleet:
+                  T.nilable(
+                    Increase::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::Fleet::OrHash
+                  )
+              ).void
+            end
+            attr_writer :fleet
+
             # The method used to enter the cardholder's primary account number and card
             # expiration date.
             sig do
@@ -3452,6 +3474,10 @@ module Increase
                   T.nilable(
                     Increase::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::ElectronicCommerceIndicator::OrSymbol
                   ),
+                fleet:
+                  T.nilable(
+                    Increase::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::Fleet::OrHash
+                  ),
                 point_of_service_entry_mode:
                   T.nilable(
                     Increase::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::PointOfServiceEntryMode::OrSymbol
@@ -3471,6 +3497,10 @@ module Increase
               # in obtaining the customer's payment credential. For mail or telephone order
               # transactions, identifies the type of mail or telephone order.
               electronic_commerce_indicator:,
+              # Fleet details reported by the merchant with the authorization request. The
+              # quantity and type of fuel are not known until fueling completes and are reported
+              # on the Card Fuel Confirmation and Card Settlement.
+              fleet:,
               # The method used to enter the cardholder's primary account number and card
               # expiration date.
               point_of_service_entry_mode:,
@@ -3492,6 +3522,10 @@ module Increase
                   electronic_commerce_indicator:
                     T.nilable(
                       Increase::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::ElectronicCommerceIndicator::TaggedSymbol
+                    ),
+                  fleet:
+                    T.nilable(
+                      Increase::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::Fleet
                     ),
                   point_of_service_entry_mode:
                     T.nilable(
@@ -3590,6 +3624,52 @@ module Increase
                 )
               end
               def self.values
+              end
+            end
+
+            class Fleet < Increase::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    Increase::RealTimeDecision::CardAuthorization::NetworkDetails::Visa::Fleet,
+                    Increase::Internal::AnyHash
+                  )
+                end
+
+              # The driver or vehicle identifier entered at the terminal.
+              sig { returns(T.nilable(String)) }
+              attr_accessor :driver_or_vehicle_identifier
+
+              # The odometer reading entered at the terminal.
+              sig { returns(T.nilable(Integer)) }
+              attr_accessor :odometer_reading
+
+              # Fleet details reported by the merchant with the authorization request. The
+              # quantity and type of fuel are not known until fueling completes and are reported
+              # on the Card Fuel Confirmation and Card Settlement.
+              sig do
+                params(
+                  driver_or_vehicle_identifier: T.nilable(String),
+                  odometer_reading: T.nilable(Integer)
+                ).returns(T.attached_class)
+              end
+              def self.new(
+                # The driver or vehicle identifier entered at the terminal.
+                driver_or_vehicle_identifier:,
+                # The odometer reading entered at the terminal.
+                odometer_reading:
+              )
+              end
+
+              sig do
+                override.returns(
+                  {
+                    driver_or_vehicle_identifier: T.nilable(String),
+                    odometer_reading: T.nilable(Integer)
+                  }
+                )
+              end
+              def to_hash
               end
             end
 
@@ -4672,7 +4752,7 @@ module Increase
             )
           end
 
-        # The identifier of the Account the authorization will debit.
+        # The identifier of the Account the card belongs to.
         sig { returns(String) }
         attr_accessor :account_id
 
@@ -4713,11 +4793,11 @@ module Increase
         end
         attr_writer :approval
 
-        # The identifier of the Card that is being authorized.
+        # The identifier of the Card whose balance is being inquired.
         sig { returns(String) }
         attr_accessor :card_id
 
-        # Whether or not the authorization was approved.
+        # Whether or not the balance inquiry was approved.
         sig do
           returns(
             T.nilable(
@@ -4811,8 +4891,8 @@ module Increase
         sig { returns(T.nilable(String)) }
         attr_accessor :terminal_id
 
-        # The identifier of the Card Payment this authorization will belong to. Available
-        # in the API once the card authorization has completed.
+        # The identifier of the Card Payment this balance inquiry will belong to.
+        # Available in the API once the balance inquiry has completed.
         sig { returns(String) }
         attr_accessor :upcoming_card_payment_id
 
@@ -4866,7 +4946,7 @@ module Increase
           ).returns(T.attached_class)
         end
         def self.new(
-          # The identifier of the Account the authorization will debit.
+          # The identifier of the Account the card belongs to.
           account_id:,
           # Additional amounts associated with the card authorization, such as ATM surcharge
           # fees. These are usually a subset of the `amount` field and are used to provide
@@ -4875,9 +4955,9 @@ module Increase
           # Present if and only if `decision` is `approve`. Contains information related to
           # the approval of the balance inquiry.
           approval:,
-          # The identifier of the Card that is being authorized.
+          # The identifier of the Card whose balance is being inquired.
           card_id:,
-          # Whether or not the authorization was approved.
+          # Whether or not the balance inquiry was approved.
           decision:,
           # If the authorization was made via a Digital Wallet Token (such as an Apple Pay
           # purchase), the identifier of the token that was used.
@@ -4913,8 +4993,8 @@ module Increase
           # The terminal identifier (commonly abbreviated as TID) of the terminal the card
           # is transacting with.
           terminal_id:,
-          # The identifier of the Card Payment this authorization will belong to. Available
-          # in the API once the card authorization has completed.
+          # The identifier of the Card Payment this balance inquiry will belong to.
+          # Available in the API once the balance inquiry has completed.
           upcoming_card_payment_id:,
           # Fields related to verification of cardholder-provided values.
           verification:
@@ -5739,7 +5819,7 @@ module Increase
           end
         end
 
-        # Whether or not the authorization was approved.
+        # Whether or not the balance inquiry was approved.
         module Decision
           extend Increase::Internal::Type::Enum
 
@@ -5956,6 +6036,28 @@ module Increase
             end
             attr_accessor :electronic_commerce_indicator
 
+            # Fleet details reported by the merchant with the authorization request. The
+            # quantity and type of fuel are not known until fueling completes and are reported
+            # on the Card Fuel Confirmation and Card Settlement.
+            sig do
+              returns(
+                T.nilable(
+                  Increase::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::Fleet
+                )
+              )
+            end
+            attr_reader :fleet
+
+            sig do
+              params(
+                fleet:
+                  T.nilable(
+                    Increase::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::Fleet::OrHash
+                  )
+              ).void
+            end
+            attr_writer :fleet
+
             # The method used to enter the cardholder's primary account number and card
             # expiration date.
             sig do
@@ -5999,6 +6101,10 @@ module Increase
                   T.nilable(
                     Increase::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::ElectronicCommerceIndicator::OrSymbol
                   ),
+                fleet:
+                  T.nilable(
+                    Increase::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::Fleet::OrHash
+                  ),
                 point_of_service_entry_mode:
                   T.nilable(
                     Increase::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::PointOfServiceEntryMode::OrSymbol
@@ -6018,6 +6124,10 @@ module Increase
               # in obtaining the customer's payment credential. For mail or telephone order
               # transactions, identifies the type of mail or telephone order.
               electronic_commerce_indicator:,
+              # Fleet details reported by the merchant with the authorization request. The
+              # quantity and type of fuel are not known until fueling completes and are reported
+              # on the Card Fuel Confirmation and Card Settlement.
+              fleet:,
               # The method used to enter the cardholder's primary account number and card
               # expiration date.
               point_of_service_entry_mode:,
@@ -6039,6 +6149,10 @@ module Increase
                   electronic_commerce_indicator:
                     T.nilable(
                       Increase::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::ElectronicCommerceIndicator::TaggedSymbol
+                    ),
+                  fleet:
+                    T.nilable(
+                      Increase::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::Fleet
                     ),
                   point_of_service_entry_mode:
                     T.nilable(
@@ -6137,6 +6251,52 @@ module Increase
                 )
               end
               def self.values
+              end
+            end
+
+            class Fleet < Increase::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    Increase::RealTimeDecision::CardBalanceInquiry::NetworkDetails::Visa::Fleet,
+                    Increase::Internal::AnyHash
+                  )
+                end
+
+              # The driver or vehicle identifier entered at the terminal.
+              sig { returns(T.nilable(String)) }
+              attr_accessor :driver_or_vehicle_identifier
+
+              # The odometer reading entered at the terminal.
+              sig { returns(T.nilable(Integer)) }
+              attr_accessor :odometer_reading
+
+              # Fleet details reported by the merchant with the authorization request. The
+              # quantity and type of fuel are not known until fueling completes and are reported
+              # on the Card Fuel Confirmation and Card Settlement.
+              sig do
+                params(
+                  driver_or_vehicle_identifier: T.nilable(String),
+                  odometer_reading: T.nilable(Integer)
+                ).returns(T.attached_class)
+              end
+              def self.new(
+                # The driver or vehicle identifier entered at the terminal.
+                driver_or_vehicle_identifier:,
+                # The odometer reading entered at the terminal.
+                odometer_reading:
+              )
+              end
+
+              sig do
+                override.returns(
+                  {
+                    driver_or_vehicle_identifier: T.nilable(String),
+                    odometer_reading: T.nilable(Integer)
+                  }
+                )
+              end
+              def to_hash
               end
             end
 

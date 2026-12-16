@@ -15,7 +15,7 @@ module Increase
             )
           end
 
-        # The identifier of the Card to be authorized.
+        # The identifier of the Card to be authenticated.
         sig { returns(String) }
         attr_accessor :card_id
 
@@ -108,7 +108,7 @@ module Increase
           ).returns(T.attached_class)
         end
         def self.new(
-          # The identifier of the Card to be authorized.
+          # The identifier of the Card to be authenticated.
           card_id:,
           # The category of the card authentication attempt.
           category: nil,

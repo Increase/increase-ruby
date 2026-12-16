@@ -12,7 +12,7 @@ module Increase
       sig { returns(String) }
       attr_accessor :id
 
-      # The identifier for the Account the Transaction belongs to.
+      # The identifier for the Account the Card Payment belongs to.
       sig { returns(String) }
       attr_accessor :account_id
 
@@ -69,7 +69,7 @@ module Increase
       def self.new(
         # The Card Payment identifier.
         id:,
-        # The identifier for the Account the Transaction belongs to.
+        # The identifier for the Account the Card Payment belongs to.
         account_id:,
         # The Card identifier for this payment.
         card_id:,
@@ -340,8 +340,8 @@ module Increase
         end
         attr_writer :card_validation
 
-        # If the category of this Transaction source is equal to `other`, this field will
-        # contain an empty object, otherwise it will contain null.
+        # If the category of this object is equal to `other`, this field will contain an
+        # empty object, otherwise it will contain null.
         sig { returns(T.nilable(Increase::CardPayment::Element::Other)) }
         attr_reader :other
 
@@ -462,8 +462,8 @@ module Increase
           # Validations are requests from a merchant to verify that a card number and
           # optionally its address and/or Card Verification Value are valid.
           card_validation: nil,
-          # If the category of this Transaction source is equal to `other`, this field will
-          # contain an empty object, otherwise it will contain null.
+          # If the category of this object is equal to `other`, this field will contain an
+          # empty object, otherwise it will contain null.
           other: nil
         )
         end
@@ -4008,6 +4008,28 @@ module Increase
               end
               attr_accessor :electronic_commerce_indicator
 
+              # Fleet details reported by the merchant with the authorization request. The
+              # quantity and type of fuel are not known until fueling completes and are reported
+              # on the Card Fuel Confirmation and Card Settlement.
+              sig do
+                returns(
+                  T.nilable(
+                    Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet
+                  )
+                )
+              end
+              attr_reader :fleet
+
+              sig do
+                params(
+                  fleet:
+                    T.nilable(
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::OrHash
+                    )
+                ).void
+              end
+              attr_writer :fleet
+
               # The method used to enter the cardholder's primary account number and card
               # expiration date.
               sig do
@@ -4051,6 +4073,10 @@ module Increase
                     T.nilable(
                       Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::ElectronicCommerceIndicator::OrSymbol
                     ),
+                  fleet:
+                    T.nilable(
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::OrHash
+                    ),
                   point_of_service_entry_mode:
                     T.nilable(
                       Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::PointOfServiceEntryMode::OrSymbol
@@ -4070,6 +4096,10 @@ module Increase
                 # in obtaining the customer's payment credential. For mail or telephone order
                 # transactions, identifies the type of mail or telephone order.
                 electronic_commerce_indicator:,
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                fleet:,
                 # The method used to enter the cardholder's primary account number and card
                 # expiration date.
                 point_of_service_entry_mode:,
@@ -4091,6 +4121,10 @@ module Increase
                     electronic_commerce_indicator:
                       T.nilable(
                         Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::ElectronicCommerceIndicator::TaggedSymbol
+                      ),
+                    fleet:
+                      T.nilable(
+                        Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet
                       ),
                     point_of_service_entry_mode:
                       T.nilable(
@@ -4189,6 +4223,52 @@ module Increase
                   )
                 end
                 def self.values
+                end
+              end
+
+              class Fleet < Increase::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet,
+                      Increase::Internal::AnyHash
+                    )
+                  end
+
+                # The driver or vehicle identifier entered at the terminal.
+                sig { returns(T.nilable(String)) }
+                attr_accessor :driver_or_vehicle_identifier
+
+                # The odometer reading entered at the terminal.
+                sig { returns(T.nilable(Integer)) }
+                attr_accessor :odometer_reading
+
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                sig do
+                  params(
+                    driver_or_vehicle_identifier: T.nilable(String),
+                    odometer_reading: T.nilable(Integer)
+                  ).returns(T.attached_class)
+                end
+                def self.new(
+                  # The driver or vehicle identifier entered at the terminal.
+                  driver_or_vehicle_identifier:,
+                  # The odometer reading entered at the terminal.
+                  odometer_reading:
+                )
+                end
+
+                sig do
+                  override.returns(
+                    {
+                      driver_or_vehicle_identifier: T.nilable(String),
+                      odometer_reading: T.nilable(Integer)
+                    }
+                  )
+                end
+                def to_hash
                 end
               end
 
@@ -4644,8 +4724,8 @@ module Increase
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             sig do
               returns(
                 Increase::CardPayment::Element::CardAuthorization::SchemeFee::Currency::TaggedSymbol
@@ -4689,8 +4769,8 @@ module Increase
               # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
               # created.
               created_at:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-              # reimbursement.
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+              # currency.
               currency:,
               # The type of fee being assessed.
               fee_type:,
@@ -4720,8 +4800,8 @@ module Increase
             def to_hash
             end
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             module Currency
               extend Increase::Internal::Type::Enum
 
@@ -5460,8 +5540,8 @@ module Increase
           sig { returns(String) }
           attr_accessor :card_authorization_id
 
-          # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the reversal's
-          # currency.
+          # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the
+          # authorization expiration's currency.
           sig do
             returns(
               Increase::CardPayment::Element::CardAuthorizationExpiration::Currency::TaggedSymbol
@@ -5513,8 +5593,8 @@ module Increase
             id:,
             # The identifier for the Card Authorization this reverses.
             card_authorization_id:,
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the reversal's
-            # currency.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the
+            # authorization expiration's currency.
             currency:,
             # The amount of this authorization expiration in the minor unit of the
             # transaction's currency. For dollars, for example, this is cents.
@@ -5545,8 +5625,8 @@ module Increase
           def to_hash
           end
 
-          # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the reversal's
-          # currency.
+          # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the
+          # authorization expiration's currency.
           module Currency
             extend Increase::Internal::Type::Enum
 
@@ -6923,6 +7003,28 @@ module Increase
               end
               attr_accessor :electronic_commerce_indicator
 
+              # Fleet details reported by the merchant with the authorization request. The
+              # quantity and type of fuel are not known until fueling completes and are reported
+              # on the Card Fuel Confirmation and Card Settlement.
+              sig do
+                returns(
+                  T.nilable(
+                    Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet
+                  )
+                )
+              end
+              attr_reader :fleet
+
+              sig do
+                params(
+                  fleet:
+                    T.nilable(
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::OrHash
+                    )
+                ).void
+              end
+              attr_writer :fleet
+
               # The method used to enter the cardholder's primary account number and card
               # expiration date.
               sig do
@@ -6966,6 +7068,10 @@ module Increase
                     T.nilable(
                       Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::ElectronicCommerceIndicator::OrSymbol
                     ),
+                  fleet:
+                    T.nilable(
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::OrHash
+                    ),
                   point_of_service_entry_mode:
                     T.nilable(
                       Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::PointOfServiceEntryMode::OrSymbol
@@ -6985,6 +7091,10 @@ module Increase
                 # in obtaining the customer's payment credential. For mail or telephone order
                 # transactions, identifies the type of mail or telephone order.
                 electronic_commerce_indicator:,
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                fleet:,
                 # The method used to enter the cardholder's primary account number and card
                 # expiration date.
                 point_of_service_entry_mode:,
@@ -7006,6 +7116,10 @@ module Increase
                     electronic_commerce_indicator:
                       T.nilable(
                         Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::ElectronicCommerceIndicator::TaggedSymbol
+                      ),
+                    fleet:
+                      T.nilable(
+                        Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet
                       ),
                     point_of_service_entry_mode:
                       T.nilable(
@@ -7104,6 +7218,52 @@ module Increase
                   )
                 end
                 def self.values
+                end
+              end
+
+              class Fleet < Increase::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet,
+                      Increase::Internal::AnyHash
+                    )
+                  end
+
+                # The driver or vehicle identifier entered at the terminal.
+                sig { returns(T.nilable(String)) }
+                attr_accessor :driver_or_vehicle_identifier
+
+                # The odometer reading entered at the terminal.
+                sig { returns(T.nilable(Integer)) }
+                attr_accessor :odometer_reading
+
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                sig do
+                  params(
+                    driver_or_vehicle_identifier: T.nilable(String),
+                    odometer_reading: T.nilable(Integer)
+                  ).returns(T.attached_class)
+                end
+                def self.new(
+                  # The driver or vehicle identifier entered at the terminal.
+                  driver_or_vehicle_identifier:,
+                  # The odometer reading entered at the terminal.
+                  odometer_reading:
+                )
+                end
+
+                sig do
+                  override.returns(
+                    {
+                      driver_or_vehicle_identifier: T.nilable(String),
+                      odometer_reading: T.nilable(Integer)
+                    }
+                  )
+                end
+                def to_hash
                 end
               end
 
@@ -7457,8 +7617,8 @@ module Increase
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             sig do
               returns(
                 Increase::CardPayment::Element::CardBalanceInquiry::SchemeFee::Currency::TaggedSymbol
@@ -7502,8 +7662,8 @@ module Increase
               # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
               # created.
               created_at:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-              # reimbursement.
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+              # currency.
               currency:,
               # The type of fee being assessed.
               fee_type:,
@@ -7533,8 +7693,8 @@ module Increase
             def to_hash
             end
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             module Currency
               extend Increase::Internal::Type::Enum
 
@@ -9712,6 +9872,28 @@ module Increase
               end
               attr_accessor :electronic_commerce_indicator
 
+              # Fleet details reported by the merchant with the authorization request. The
+              # quantity and type of fuel are not known until fueling completes and are reported
+              # on the Card Fuel Confirmation and Card Settlement.
+              sig do
+                returns(
+                  T.nilable(
+                    Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet
+                  )
+                )
+              end
+              attr_reader :fleet
+
+              sig do
+                params(
+                  fleet:
+                    T.nilable(
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::OrHash
+                    )
+                ).void
+              end
+              attr_writer :fleet
+
               # The method used to enter the cardholder's primary account number and card
               # expiration date.
               sig do
@@ -9755,6 +9937,10 @@ module Increase
                     T.nilable(
                       Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::ElectronicCommerceIndicator::OrSymbol
                     ),
+                  fleet:
+                    T.nilable(
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::OrHash
+                    ),
                   point_of_service_entry_mode:
                     T.nilable(
                       Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::PointOfServiceEntryMode::OrSymbol
@@ -9774,6 +9960,10 @@ module Increase
                 # in obtaining the customer's payment credential. For mail or telephone order
                 # transactions, identifies the type of mail or telephone order.
                 electronic_commerce_indicator:,
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                fleet:,
                 # The method used to enter the cardholder's primary account number and card
                 # expiration date.
                 point_of_service_entry_mode:,
@@ -9795,6 +9985,10 @@ module Increase
                     electronic_commerce_indicator:
                       T.nilable(
                         Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::ElectronicCommerceIndicator::TaggedSymbol
+                      ),
+                    fleet:
+                      T.nilable(
+                        Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet
                       ),
                     point_of_service_entry_mode:
                       T.nilable(
@@ -9893,6 +10087,52 @@ module Increase
                   )
                 end
                 def self.values
+                end
+              end
+
+              class Fleet < Increase::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet,
+                      Increase::Internal::AnyHash
+                    )
+                  end
+
+                # The driver or vehicle identifier entered at the terminal.
+                sig { returns(T.nilable(String)) }
+                attr_accessor :driver_or_vehicle_identifier
+
+                # The odometer reading entered at the terminal.
+                sig { returns(T.nilable(Integer)) }
+                attr_accessor :odometer_reading
+
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                sig do
+                  params(
+                    driver_or_vehicle_identifier: T.nilable(String),
+                    odometer_reading: T.nilable(Integer)
+                  ).returns(T.attached_class)
+                end
+                def self.new(
+                  # The driver or vehicle identifier entered at the terminal.
+                  driver_or_vehicle_identifier:,
+                  # The odometer reading entered at the terminal.
+                  odometer_reading:
+                )
+                end
+
+                sig do
+                  override.returns(
+                    {
+                      driver_or_vehicle_identifier: T.nilable(String),
+                      odometer_reading: T.nilable(Integer)
+                    }
+                  )
+                end
+                def to_hash
                 end
               end
 
@@ -10593,8 +10833,8 @@ module Increase
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             sig do
               returns(
                 Increase::CardPayment::Element::CardDecline::SchemeFee::Currency::TaggedSymbol
@@ -10638,8 +10878,8 @@ module Increase
               # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
               # created.
               created_at:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-              # reimbursement.
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+              # currency.
               currency:,
               # The type of fee being assessed.
               fee_type:,
@@ -10669,8 +10909,8 @@ module Increase
             def to_hash
             end
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             module Currency
               extend Increase::Internal::Type::Enum
 
@@ -11402,8 +11642,8 @@ module Increase
           end
           attr_writer :additional_amounts
 
-          # The pending amount in the minor unit of the transaction's currency. For dollars,
-          # for example, this is cents.
+          # The amount in the minor unit of the transaction's currency. For dollars, for
+          # example, this is cents.
           sig { returns(Integer) }
           attr_accessor :amount
 
@@ -11508,7 +11748,7 @@ module Increase
           sig { returns(T.nilable(String)) }
           attr_accessor :physical_card_id
 
-          # The pending amount in the minor unit of the transaction's presentment currency.
+          # The amount in the minor unit of the transaction's presentment currency.
           sig { returns(Integer) }
           attr_accessor :presentment_amount
 
@@ -11634,8 +11874,8 @@ module Increase
             # fees. These are usually a subset of the `amount` field and are used to provide
             # more detailed information about the transaction.
             additional_amounts:,
-            # The pending amount in the minor unit of the transaction's currency. For dollars,
-            # for example, this is cents.
+            # The amount in the minor unit of the transaction's currency. For dollars, for
+            # example, this is cents.
             amount:,
             # The ID of the Card Payment this transaction belongs to.
             card_payment_id:,
@@ -11676,7 +11916,7 @@ module Increase
             # If the authorization was made in-person with a physical card, the Physical Card
             # that was used.
             physical_card_id:,
-            # The pending amount in the minor unit of the transaction's presentment currency.
+            # The amount in the minor unit of the transaction's presentment currency.
             presentment_amount:,
             # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the
             # transaction's presentment currency.
@@ -12798,6 +13038,28 @@ module Increase
               end
               attr_accessor :electronic_commerce_indicator
 
+              # Fleet details reported by the merchant with the authorization request. The
+              # quantity and type of fuel are not known until fueling completes and are reported
+              # on the Card Fuel Confirmation and Card Settlement.
+              sig do
+                returns(
+                  T.nilable(
+                    Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet
+                  )
+                )
+              end
+              attr_reader :fleet
+
+              sig do
+                params(
+                  fleet:
+                    T.nilable(
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::OrHash
+                    )
+                ).void
+              end
+              attr_writer :fleet
+
               # The method used to enter the cardholder's primary account number and card
               # expiration date.
               sig do
@@ -12841,6 +13103,10 @@ module Increase
                     T.nilable(
                       Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::ElectronicCommerceIndicator::OrSymbol
                     ),
+                  fleet:
+                    T.nilable(
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::OrHash
+                    ),
                   point_of_service_entry_mode:
                     T.nilable(
                       Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::PointOfServiceEntryMode::OrSymbol
@@ -12860,6 +13126,10 @@ module Increase
                 # in obtaining the customer's payment credential. For mail or telephone order
                 # transactions, identifies the type of mail or telephone order.
                 electronic_commerce_indicator:,
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                fleet:,
                 # The method used to enter the cardholder's primary account number and card
                 # expiration date.
                 point_of_service_entry_mode:,
@@ -12881,6 +13151,10 @@ module Increase
                     electronic_commerce_indicator:
                       T.nilable(
                         Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::ElectronicCommerceIndicator::TaggedSymbol
+                      ),
+                    fleet:
+                      T.nilable(
+                        Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet
                       ),
                     point_of_service_entry_mode:
                       T.nilable(
@@ -12979,6 +13253,52 @@ module Increase
                   )
                 end
                 def self.values
+                end
+              end
+
+              class Fleet < Increase::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet,
+                      Increase::Internal::AnyHash
+                    )
+                  end
+
+                # The driver or vehicle identifier entered at the terminal.
+                sig { returns(T.nilable(String)) }
+                attr_accessor :driver_or_vehicle_identifier
+
+                # The odometer reading entered at the terminal.
+                sig { returns(T.nilable(Integer)) }
+                attr_accessor :odometer_reading
+
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                sig do
+                  params(
+                    driver_or_vehicle_identifier: T.nilable(String),
+                    odometer_reading: T.nilable(Integer)
+                  ).returns(T.attached_class)
+                end
+                def self.new(
+                  # The driver or vehicle identifier entered at the terminal.
+                  driver_or_vehicle_identifier:,
+                  # The odometer reading entered at the terminal.
+                  odometer_reading:
+                )
+                end
+
+                sig do
+                  override.returns(
+                    {
+                      driver_or_vehicle_identifier: T.nilable(String),
+                      odometer_reading: T.nilable(Integer)
+                    }
+                  )
+                end
+                def to_hash
                 end
               end
 
@@ -13434,8 +13754,8 @@ module Increase
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             sig do
               returns(
                 Increase::CardPayment::Element::CardFinancial::SchemeFee::Currency::TaggedSymbol
@@ -13479,8 +13799,8 @@ module Increase
               # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
               # created.
               created_at:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-              # reimbursement.
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+              # currency.
               currency:,
               # The type of fee being assessed.
               fee_type:,
@@ -13510,8 +13830,8 @@ module Increase
             def to_hash
             end
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             module Currency
               extend Increase::Internal::Type::Enum
 
@@ -14250,8 +14570,8 @@ module Increase
           sig { returns(String) }
           attr_accessor :card_authorization_id
 
-          # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the increment's
-          # currency.
+          # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fuel
+          # confirmation's currency.
           sig do
             returns(
               Increase::CardPayment::Element::CardFuelConfirmation::Currency::TaggedSymbol
@@ -14266,6 +14586,22 @@ module Increase
             )
           end
           attr_accessor :network
+
+          # Fields specific to the `network`.
+          sig do
+            returns(
+              Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails
+            )
+          end
+          attr_reader :network_details
+
+          sig do
+            params(
+              network_details:
+                Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::OrHash
+            ).void
+          end
+          attr_writer :network_details
 
           # Network-specific identifiers for a specific request or transaction.
           sig do
@@ -14324,6 +14660,8 @@ module Increase
                 Increase::CardPayment::Element::CardFuelConfirmation::Currency::OrSymbol,
               network:
                 Increase::CardPayment::Element::CardFuelConfirmation::Network::OrSymbol,
+              network_details:
+                Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::OrHash,
               network_identifiers:
                 Increase::CardPayment::Element::CardFuelConfirmation::NetworkIdentifiers::OrHash,
               pending_transaction_id: T.nilable(String),
@@ -14341,11 +14679,13 @@ module Increase
             id:,
             # The identifier for the Card Authorization this updates.
             card_authorization_id:,
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the increment's
-            # currency.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fuel
+            # confirmation's currency.
             currency:,
             # The card network used to process this card authorization.
             network:,
+            # Fields specific to the `network`.
+            network_details:,
             # Network-specific identifiers for a specific request or transaction.
             network_identifiers:,
             # The identifier of the Pending Transaction associated with this Card Fuel
@@ -14371,6 +14711,8 @@ module Increase
                   Increase::CardPayment::Element::CardFuelConfirmation::Currency::TaggedSymbol,
                 network:
                   Increase::CardPayment::Element::CardFuelConfirmation::Network::TaggedSymbol,
+                network_details:
+                  Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails,
                 network_identifiers:
                   Increase::CardPayment::Element::CardFuelConfirmation::NetworkIdentifiers,
                 pending_transaction_id: T.nilable(String),
@@ -14387,8 +14729,8 @@ module Increase
           def to_hash
           end
 
-          # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the increment's
-          # currency.
+          # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fuel
+          # confirmation's currency.
           module Currency
             extend Increase::Internal::Type::Enum
 
@@ -14454,6 +14796,1501 @@ module Increase
               )
             end
             def self.values
+            end
+          end
+
+          class NetworkDetails < Increase::Internal::Type::BaseModel
+            OrHash =
+              T.type_alias do
+                T.any(
+                  Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails,
+                  Increase::Internal::AnyHash
+                )
+              end
+
+            # The payment network used to process this card fuel confirmation.
+            sig do
+              returns(
+                Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Category::TaggedSymbol
+              )
+            end
+            attr_accessor :category
+
+            # Fields specific to the `pulse` network.
+            sig do
+              returns(
+                T.nilable(
+                  Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Pulse
+                )
+              )
+            end
+            attr_reader :pulse
+
+            sig do
+              params(
+                pulse:
+                  T.nilable(
+                    Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Pulse::OrHash
+                  )
+              ).void
+            end
+            attr_writer :pulse
+
+            # Fields specific to the `visa` network.
+            sig do
+              returns(
+                T.nilable(
+                  Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa
+                )
+              )
+            end
+            attr_reader :visa
+
+            sig do
+              params(
+                visa:
+                  T.nilable(
+                    Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::OrHash
+                  )
+              ).void
+            end
+            attr_writer :visa
+
+            # Fields specific to the `network`.
+            sig do
+              params(
+                category:
+                  Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Category::OrSymbol,
+                pulse:
+                  T.nilable(
+                    Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Pulse::OrHash
+                  ),
+                visa:
+                  T.nilable(
+                    Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::OrHash
+                  )
+              ).returns(T.attached_class)
+            end
+            def self.new(
+              # The payment network used to process this card fuel confirmation.
+              category:,
+              # Fields specific to the `pulse` network.
+              pulse:,
+              # Fields specific to the `visa` network.
+              visa:
+            )
+            end
+
+            sig do
+              override.returns(
+                {
+                  category:
+                    Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Category::TaggedSymbol,
+                  pulse:
+                    T.nilable(
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Pulse
+                    ),
+                  visa:
+                    T.nilable(
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa
+                    )
+                }
+              )
+            end
+            def to_hash
+            end
+
+            # The payment network used to process this card fuel confirmation.
+            module Category
+              extend Increase::Internal::Type::Enum
+
+              TaggedSymbol =
+                T.type_alias do
+                  T.all(
+                    Symbol,
+                    Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Category
+                  )
+                end
+              OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+              # Visa
+              VISA =
+                T.let(
+                  :visa,
+                  Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Category::TaggedSymbol
+                )
+
+              # Pulse
+              PULSE =
+                T.let(
+                  :pulse,
+                  Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Category::TaggedSymbol
+                )
+
+              sig do
+                override.returns(
+                  T::Array[
+                    Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Category::TaggedSymbol
+                  ]
+                )
+              end
+              def self.values
+              end
+            end
+
+            class Pulse < Increase::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Pulse,
+                    Increase::Internal::AnyHash
+                  )
+                end
+
+              # Fields specific to the `pulse` network.
+              sig { returns(T.attached_class) }
+              def self.new
+              end
+
+              sig { override.returns({}) }
+              def to_hash
+              end
+            end
+
+            class Visa < Increase::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa,
+                    Increase::Internal::AnyHash
+                  )
+                end
+
+              # Fleet and fuel details reported by the merchant once fueling completed, such as
+              # the quantity and type of fuel dispensed.
+              sig do
+                returns(
+                  T.nilable(
+                    Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet
+                  )
+                )
+              end
+              attr_reader :fleet
+
+              sig do
+                params(
+                  fleet:
+                    T.nilable(
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::OrHash
+                    )
+                ).void
+              end
+              attr_writer :fleet
+
+              # Fields specific to the `visa` network.
+              sig do
+                params(
+                  fleet:
+                    T.nilable(
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::OrHash
+                    )
+                ).returns(T.attached_class)
+              end
+              def self.new(
+                # Fleet and fuel details reported by the merchant once fueling completed, such as
+                # the quantity and type of fuel dispensed.
+                fleet:
+              )
+              end
+
+              sig do
+                override.returns(
+                  {
+                    fleet:
+                      T.nilable(
+                        Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet
+                      )
+                  }
+                )
+              end
+              def to_hash
+              end
+
+              class Fleet < Increase::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet,
+                      Increase::Internal::AnyHash
+                    )
+                  end
+
+                # The driver or vehicle identifier entered at the terminal.
+                sig { returns(T.nilable(String)) }
+                attr_accessor :driver_or_vehicle_identifier
+
+                # The quantity of fuel purchased, given as a string containing a decimal number in
+                # the indicated unit of measure.
+                sig { returns(T.nilable(String)) }
+                attr_accessor :fuel_quantity
+
+                # The type of fuel purchased.
+                sig do
+                  returns(
+                    T.nilable(
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+                  )
+                end
+                attr_accessor :fuel_type
+
+                # The cost per unit of fuel in minor units.
+                sig { returns(T.nilable(Integer)) }
+                attr_accessor :fuel_unit_cost_amount
+
+                # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fuel unit
+                # cost.
+                sig { returns(T.nilable(String)) }
+                attr_accessor :fuel_unit_cost_currency
+
+                # The unit of measure for the fuel quantity.
+                sig do
+                  returns(
+                    T.nilable(
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelUnitOfMeasure::TaggedSymbol
+                    )
+                  )
+                end
+                attr_accessor :fuel_unit_of_measure
+
+                # The gross fuel price in minor units.
+                sig { returns(T.nilable(Integer)) }
+                attr_accessor :gross_fuel_price_amount
+
+                # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the gross fuel
+                # price.
+                sig { returns(T.nilable(String)) }
+                attr_accessor :gross_fuel_price_currency
+
+                # The gross non-fuel price in minor units.
+                sig { returns(T.nilable(Integer)) }
+                attr_accessor :gross_non_fuel_price_amount
+
+                # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the gross
+                # non-fuel price.
+                sig { returns(T.nilable(String)) }
+                attr_accessor :gross_non_fuel_price_currency
+
+                # The net non-fuel price in minor units.
+                sig { returns(T.nilable(Integer)) }
+                attr_accessor :net_non_fuel_price_amount
+
+                # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the net non-fuel
+                # price.
+                sig { returns(T.nilable(String)) }
+                attr_accessor :net_non_fuel_price_currency
+
+                # The odometer reading reported by the merchant.
+                sig { returns(T.nilable(Integer)) }
+                attr_accessor :odometer_reading
+
+                # The type of fleet purchase.
+                sig do
+                  returns(
+                    T.nilable(
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::PurchaseType::TaggedSymbol
+                    )
+                  )
+                end
+                attr_accessor :purchase_type
+
+                # The type of service provided.
+                sig do
+                  returns(
+                    T.nilable(
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::ServiceType::TaggedSymbol
+                    )
+                  )
+                end
+                attr_accessor :service_type
+
+                # Fleet and fuel details reported by the merchant once fueling completed, such as
+                # the quantity and type of fuel dispensed.
+                sig do
+                  params(
+                    driver_or_vehicle_identifier: T.nilable(String),
+                    fuel_quantity: T.nilable(String),
+                    fuel_type:
+                      T.nilable(
+                        Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::OrSymbol
+                      ),
+                    fuel_unit_cost_amount: T.nilable(Integer),
+                    fuel_unit_cost_currency: T.nilable(String),
+                    fuel_unit_of_measure:
+                      T.nilable(
+                        Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelUnitOfMeasure::OrSymbol
+                      ),
+                    gross_fuel_price_amount: T.nilable(Integer),
+                    gross_fuel_price_currency: T.nilable(String),
+                    gross_non_fuel_price_amount: T.nilable(Integer),
+                    gross_non_fuel_price_currency: T.nilable(String),
+                    net_non_fuel_price_amount: T.nilable(Integer),
+                    net_non_fuel_price_currency: T.nilable(String),
+                    odometer_reading: T.nilable(Integer),
+                    purchase_type:
+                      T.nilable(
+                        Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::PurchaseType::OrSymbol
+                      ),
+                    service_type:
+                      T.nilable(
+                        Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::ServiceType::OrSymbol
+                      )
+                  ).returns(T.attached_class)
+                end
+                def self.new(
+                  # The driver or vehicle identifier entered at the terminal.
+                  driver_or_vehicle_identifier:,
+                  # The quantity of fuel purchased, given as a string containing a decimal number in
+                  # the indicated unit of measure.
+                  fuel_quantity:,
+                  # The type of fuel purchased.
+                  fuel_type:,
+                  # The cost per unit of fuel in minor units.
+                  fuel_unit_cost_amount:,
+                  # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fuel unit
+                  # cost.
+                  fuel_unit_cost_currency:,
+                  # The unit of measure for the fuel quantity.
+                  fuel_unit_of_measure:,
+                  # The gross fuel price in minor units.
+                  gross_fuel_price_amount:,
+                  # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the gross fuel
+                  # price.
+                  gross_fuel_price_currency:,
+                  # The gross non-fuel price in minor units.
+                  gross_non_fuel_price_amount:,
+                  # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the gross
+                  # non-fuel price.
+                  gross_non_fuel_price_currency:,
+                  # The net non-fuel price in minor units.
+                  net_non_fuel_price_amount:,
+                  # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the net non-fuel
+                  # price.
+                  net_non_fuel_price_currency:,
+                  # The odometer reading reported by the merchant.
+                  odometer_reading:,
+                  # The type of fleet purchase.
+                  purchase_type:,
+                  # The type of service provided.
+                  service_type:
+                )
+                end
+
+                sig do
+                  override.returns(
+                    {
+                      driver_or_vehicle_identifier: T.nilable(String),
+                      fuel_quantity: T.nilable(String),
+                      fuel_type:
+                        T.nilable(
+                          Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                        ),
+                      fuel_unit_cost_amount: T.nilable(Integer),
+                      fuel_unit_cost_currency: T.nilable(String),
+                      fuel_unit_of_measure:
+                        T.nilable(
+                          Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelUnitOfMeasure::TaggedSymbol
+                        ),
+                      gross_fuel_price_amount: T.nilable(Integer),
+                      gross_fuel_price_currency: T.nilable(String),
+                      gross_non_fuel_price_amount: T.nilable(Integer),
+                      gross_non_fuel_price_currency: T.nilable(String),
+                      net_non_fuel_price_amount: T.nilable(Integer),
+                      net_non_fuel_price_currency: T.nilable(String),
+                      odometer_reading: T.nilable(Integer),
+                      purchase_type:
+                        T.nilable(
+                          Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::PurchaseType::TaggedSymbol
+                        ),
+                      service_type:
+                        T.nilable(
+                          Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::ServiceType::TaggedSymbol
+                        )
+                    }
+                  )
+                end
+                def to_hash
+                end
+
+                # The type of fuel purchased.
+                module FuelType
+                  extend Increase::Internal::Type::Enum
+
+                  TaggedSymbol =
+                    T.type_alias do
+                      T.all(
+                        Symbol,
+                        Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType
+                      )
+                    end
+                  OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                  # Regular
+                  REGULAR =
+                    T.let(
+                      :regular,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Mid or plus
+                  MID_OR_PLUS =
+                    T.let(
+                      :mid_or_plus,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Premium or super
+                  PREMIUM_OR_SUPER =
+                    T.let(
+                      :premium_or_super,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Mid or plus 2
+                  MID_OR_PLUS_2 =
+                    T.let(
+                      :mid_or_plus_2,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Premium or super 2
+                  PREMIUM_OR_SUPER_2 =
+                    T.let(
+                      :premium_or_super_2,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Regular ethanol 5% blend outside the United States
+                  REGULAR_ETHANOL_5_BLEND_NON_US =
+                    T.let(
+                      :regular_ethanol_5_blend_non_us,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Mid or plus ethanol 5% blend outside the United States
+                  MID_OR_PLUS_ETHANOL_5_BLEND_NON_US =
+                    T.let(
+                      :mid_or_plus_ethanol_5_blend_non_us,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Premium or super ethanol 5% blend outside the United States
+                  PREMIUM_OR_SUPER_ETHANOL_5_BLEND_NON_US =
+                    T.let(
+                      :premium_or_super_ethanol_5_blend_non_us,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Ethanol 7.7% blend
+                  ETHANOL_7_7_BLEND =
+                    T.let(
+                      :ethanol_7_7_blend,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Mid or plus 2 ethanol 5% blend outside the United States
+                  MID_OR_PLUS_2_ETHANOL_5_BLEND_NON_US =
+                    T.let(
+                      :mid_or_plus_2_ethanol_5_blend_non_us,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Green gasoline regular
+                  GREEN_GASOLINE_REGULAR =
+                    T.let(
+                      :green_gasoline_regular,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Green gasoline mid or plus
+                  GREEN_GASOLINE_MID_OR_PLUS =
+                    T.let(
+                      :green_gasoline_mid_or_plus,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Green gasoline premium or super
+                  GREEN_GASOLINE_PREMIUM_OR_SUPER =
+                    T.let(
+                      :green_gasoline_premium_or_super,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Regular diesel 2
+                  REGULAR_DIESEL_2 =
+                    T.let(
+                      :regular_diesel_2,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Premium diesel 2
+                  PREMIUM_DIESEL_2 =
+                    T.let(
+                      :premium_diesel_2,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Regular diesel 1
+                  REGULAR_DIESEL_1 =
+                    T.let(
+                      :regular_diesel_1,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Compressed natural gas
+                  COMPRESSED_NATURAL_GAS =
+                    T.let(
+                      :compressed_natural_gas,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Liquid propane gas
+                  LIQUID_PROPANE_GAS =
+                    T.let(
+                      :liquid_propane_gas,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Liquid natural gas
+                  LIQUID_NATURAL_GAS =
+                    T.let(
+                      :liquid_natural_gas,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # E85
+                  E85 =
+                    T.let(
+                      :e85,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Regular reformulated
+                  REGULAR_REFORMULATED =
+                    T.let(
+                      :regular_reformulated,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Mid or plus reformulated
+                  MID_OR_PLUS_REFORMULATED =
+                    T.let(
+                      :mid_or_plus_reformulated,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Premium or super reformulated
+                  PREMIUM_OR_SUPER_REFORMULATED =
+                    T.let(
+                      :premium_or_super_reformulated,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Mid or plus 2 reformulated
+                  MID_OR_PLUS_2_REFORMULATED =
+                    T.let(
+                      :mid_or_plus_2_reformulated,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Premium or super 2 reformulated
+                  PREMIUM_OR_SUPER_2_REFORMULATED =
+                    T.let(
+                      :premium_or_super_2_reformulated,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Diesel off-road 1/2 non-taxable
+                  DIESEL_OFF_ROAD_1_2_NON_TAXABLE =
+                    T.let(
+                      :diesel_off_road_1_2_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Diesel off-road non-taxable
+                  DIESEL_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :diesel_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Biodiesel blend off-road non-taxable
+                  BIODIESEL_BLEND_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :biodiesel_blend_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Racing fuel
+                  RACING_FUEL =
+                    T.let(
+                      :racing_fuel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Mid or plus 2 ethanol 10% blend
+                  MID_OR_PLUS_2_ETHANOL_10_BLEND =
+                    T.let(
+                      :mid_or_plus_2_ethanol_10_blend,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Premium or super 2 ethanol 10% blend
+                  PREMIUM_OR_SUPER_2_ETHANOL_10_BLEND =
+                    T.let(
+                      :premium_or_super_2_ethanol_10_blend,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Mid or plus ethanol 2–15% blend
+                  MID_OR_PLUS_ETHANOL_2_15_BLEND =
+                    T.let(
+                      :mid_or_plus_ethanol_2_15_blend,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Premium or super ethanol 2–15% blend
+                  PREMIUM_OR_SUPER_ETHANOL_2_15_BLEND =
+                    T.let(
+                      :premium_or_super_ethanol_2_15_blend,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Premium or super 2 ethanol 5% blend outside the United States
+                  PREMIUM_OR_SUPER_2_ETHANOL_5_BLEND_NON_US =
+                    T.let(
+                      :premium_or_super_2_ethanol_5_blend_non_us,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Regular ethanol 10% blend
+                  REGULAR_ETHANOL_10_BLEND =
+                    T.let(
+                      :regular_ethanol_10_blend,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Mid or plus ethanol 10% blend
+                  MID_OR_PLUS_ETHANOL_10_BLEND =
+                    T.let(
+                      :mid_or_plus_ethanol_10_blend,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Premium or super ethanol 10% blend
+                  PREMIUM_OR_SUPER_ETHANOL_10_BLEND =
+                    T.let(
+                      :premium_or_super_ethanol_10_blend,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # B2 diesel blend 2% biodiesel
+                  B2_DIESEL_BLEND_2_BIODIESEL =
+                    T.let(
+                      :b2_diesel_blend_2_biodiesel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # B5 diesel blend 5% biodiesel
+                  B5_DIESEL_BLEND_5_BIODIESEL =
+                    T.let(
+                      :b5_diesel_blend_5_biodiesel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # B10 diesel blend 10% biodiesel
+                  B10_DIESEL_BLEND_10_BIODIESEL =
+                    T.let(
+                      :b10_diesel_blend_10_biodiesel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # B11 diesel blend 11% biodiesel
+                  B11_DIESEL_BLEND_11_BIODIESEL =
+                    T.let(
+                      :b11_diesel_blend_11_biodiesel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # B15 diesel blend 15% biodiesel
+                  B15_DIESEL_BLEND_15_BIODIESEL =
+                    T.let(
+                      :b15_diesel_blend_15_biodiesel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # B20 diesel blend 20% biodiesel
+                  B20_DIESEL_BLEND_20_BIODIESEL =
+                    T.let(
+                      :b20_diesel_blend_20_biodiesel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # B100 diesel blend 100% biodiesel
+                  B100_DIESEL_BLEND_100_BIODIESEL =
+                    T.let(
+                      :b100_diesel_blend_100_biodiesel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # B1 diesel blend 1% biodiesel
+                  B1_DIESEL_BLEND_1_BIODIESEL =
+                    T.let(
+                      :b1_diesel_blend_1_biodiesel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Additized diesel 2
+                  ADDITIZED_DIESEL_2 =
+                    T.let(
+                      :additized_diesel_2,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Additized diesel 3
+                  ADDITIZED_DIESEL_3 =
+                    T.let(
+                      :additized_diesel_3,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # B7 diesel blend 7% biodiesel outside the United States
+                  B7_DIESEL_BLEND_7_BIODIESEL_NON_US =
+                    T.let(
+                      :b7_diesel_blend_7_biodiesel_non_us,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # B7 premium diesel blend 7% biodiesel outside the United States
+                  B7_PREMIUM_DIESEL_BLEND_7_BIODIESEL_NON_US =
+                    T.let(
+                      :b7_premium_diesel_blend_7_biodiesel_non_us,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Renewable diesel R95 or greater
+                  RENEWABLE_DIESEL_R95_OR_GREATER =
+                    T.let(
+                      :renewable_diesel_r95_or_greater,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Renewable diesel biodiesel 6% to 20%
+                  RENEWABLE_DIESEL_BIODIESEL_6_TO_20 =
+                    T.let(
+                      :renewable_diesel_biodiesel_6_to_20,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Diesel exhaust fluid pump
+                  DIESEL_EXHAUST_FLUID_PUMP =
+                    T.let(
+                      :diesel_exhaust_fluid_pump,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Premium diesel 1
+                  PREMIUM_DIESEL_1 =
+                    T.let(
+                      :premium_diesel_1,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Regular ethanol 15% blend
+                  REGULAR_ETHANOL_15_BLEND =
+                    T.let(
+                      :regular_ethanol_15_blend,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Mid or plus ethanol 15% blend
+                  MID_OR_PLUS_ETHANOL_15_BLEND =
+                    T.let(
+                      :mid_or_plus_ethanol_15_blend,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Premium or super ethanol 15% blend
+                  PREMIUM_OR_SUPER_ETHANOL_15_BLEND =
+                    T.let(
+                      :premium_or_super_ethanol_15_blend,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Premium diesel blend less than 20% biodiesel
+                  PREMIUM_DIESEL_BLEND_LESS_THAN_20_BIODIESEL =
+                    T.let(
+                      :premium_diesel_blend_less_than_20_biodiesel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Premium diesel blend 20% or more biodiesel
+                  PREMIUM_DIESEL_BLEND_20_OR_MORE_BIODIESEL =
+                    T.let(
+                      :premium_diesel_blend_20_or_more_biodiesel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # B75 diesel blend 75% biodiesel
+                  B75_DIESEL_BLEND_75_BIODIESEL =
+                    T.let(
+                      :b75_diesel_blend_75_biodiesel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # B99 diesel blend 99% biodiesel
+                  B99_DIESEL_BLEND_99_BIODIESEL =
+                    T.let(
+                      :b99_diesel_blend_99_biodiesel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Reserved for preauthorization use only
+                  RESERVED_FOR_PREAUTHORIZATION_USE_ONLY =
+                    T.let(
+                      :reserved_for_preauthorization_use_only,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Undefined fuel reserved for proprietary use
+                  UNDEFINED_FUEL_RESERVED_FOR_PROPRIETARY_USE =
+                    T.let(
+                      :undefined_fuel_reserved_for_proprietary_use,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Miscellaneous fuel
+                  MISCELLANEOUS_FUEL =
+                    T.let(
+                      :miscellaneous_fuel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Jet fuel
+                  JET_FUEL =
+                    T.let(
+                      :jet_fuel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Aviation fuel regular
+                  AVIATION_FUEL_REGULAR =
+                    T.let(
+                      :aviation_fuel_regular,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Aviation fuel premium
+                  AVIATION_FUEL_PREMIUM =
+                    T.let(
+                      :aviation_fuel_premium,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Aviation fuel JP8
+                  AVIATION_FUEL_JP8 =
+                    T.let(
+                      :aviation_fuel_jp8,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Aviation fuel 4
+                  AVIATION_FUEL_4 =
+                    T.let(
+                      :aviation_fuel_4,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Aviation fuel 5
+                  AVIATION_FUEL_5 =
+                    T.let(
+                      :aviation_fuel_5,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Biojet diesel
+                  BIOJET_DIESEL =
+                    T.let(
+                      :biojet_diesel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Aviation biofuel gasoline
+                  AVIATION_BIOFUEL_GASOLINE =
+                    T.let(
+                      :aviation_biofuel_gasoline,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Undefined aviation fuel reserved for proprietary use
+                  UNDEFINED_AVIATION_FUEL_RESERVED_FOR_PROPRIETARY_USE =
+                    T.let(
+                      :undefined_aviation_fuel_reserved_for_proprietary_use,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Miscellaneous aviation fuel
+                  MISCELLANEOUS_AVIATION_FUEL =
+                    T.let(
+                      :miscellaneous_aviation_fuel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Marine fuel 1
+                  MARINE_FUEL_1 =
+                    T.let(
+                      :marine_fuel_1,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Marine fuel 2
+                  MARINE_FUEL_2 =
+                    T.let(
+                      :marine_fuel_2,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Marine fuel 3
+                  MARINE_FUEL_3 =
+                    T.let(
+                      :marine_fuel_3,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Marine fuel 4
+                  MARINE_FUEL_4 =
+                    T.let(
+                      :marine_fuel_4,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Marine fuel 5
+                  MARINE_FUEL_5 =
+                    T.let(
+                      :marine_fuel_5,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Marine other
+                  MARINE_OTHER =
+                    T.let(
+                      :marine_other,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Marine diesel
+                  MARINE_DIESEL =
+                    T.let(
+                      :marine_diesel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Miscellaneous marine fuel
+                  MISCELLANEOUS_MARINE_FUEL =
+                    T.let(
+                      :miscellaneous_marine_fuel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Kerosene low sulfur
+                  KEROSENE_LOW_SULFUR =
+                    T.let(
+                      :kerosene_low_sulfur,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # White gas
+                  WHITE_GAS =
+                    T.let(
+                      :white_gas,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Heating oil
+                  HEATING_OIL =
+                    T.let(
+                      :heating_oil,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Other fuel non-taxable
+                  OTHER_FUEL_NON_TAXABLE =
+                    T.let(
+                      :other_fuel_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Kerosene ultra low sulfur
+                  KEROSENE_ULTRA_LOW_SULFUR =
+                    T.let(
+                      :kerosene_ultra_low_sulfur,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Kerosene low sulfur non-taxable
+                  KEROSENE_LOW_SULFUR_NON_TAXABLE =
+                    T.let(
+                      :kerosene_low_sulfur_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Kerosene ultra low sulfur non-taxable
+                  KEROSENE_ULTRA_LOW_SULFUR_NON_TAXABLE =
+                    T.let(
+                      :kerosene_ultra_low_sulfur_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Electric vehicle charging level 1 110 volt
+                  ELECTRIC_VEHICLE_CHARGING_LEVEL_1_110_VOLT =
+                    T.let(
+                      :electric_vehicle_charging_level_1_110_volt,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Electric vehicle charging level 2 240 volt
+                  ELECTRIC_VEHICLE_CHARGING_LEVEL_2_240_VOLT =
+                    T.let(
+                      :electric_vehicle_charging_level_2_240_volt,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Electric vehicle charging level 3 480 volt
+                  ELECTRIC_VEHICLE_CHARGING_LEVEL_3_480_VOLT =
+                    T.let(
+                      :electric_vehicle_charging_level_3_480_volt,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Biodiesel blend 2% off-road non-taxable
+                  BIODIESEL_BLEND_2_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :biodiesel_blend_2_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Biodiesel blend 5% off-road non-taxable
+                  BIODIESEL_BLEND_5_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :biodiesel_blend_5_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Biodiesel blend 10% off-road non-taxable
+                  BIODIESEL_BLEND_10_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :biodiesel_blend_10_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Biodiesel blend 11% off-road non-taxable
+                  BIODIESEL_BLEND_11_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :biodiesel_blend_11_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Biodiesel blend 15% off-road non-taxable
+                  BIODIESEL_BLEND_15_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :biodiesel_blend_15_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Biodiesel blend 20% off-road non-taxable
+                  BIODIESEL_BLEND_20_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :biodiesel_blend_20_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Diesel 1 off-road non-taxable
+                  DIESEL_1_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :diesel_1_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Diesel 2 off-road non-taxable
+                  DIESEL_2_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :diesel_2_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Diesel 1 premium off-road non-taxable
+                  DIESEL_1_PREMIUM_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :diesel_1_premium_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Diesel 2 premium off-road non-taxable
+                  DIESEL_2_PREMIUM_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :diesel_2_premium_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Additive dosage
+                  ADDITIVE_DOSAGE =
+                    T.let(
+                      :additive_dosage,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Ethanol blends E16 to E84
+                  ETHANOL_BLENDS_E16_TO_E84 =
+                    T.let(
+                      :ethanol_blends_e16_to_e84,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Low octane unleaded
+                  LOW_OCTANE_UNLEADED =
+                    T.let(
+                      :low_octane_unleaded,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Blended diesel 1 and 2
+                  BLENDED_DIESEL_1_AND_2 =
+                    T.let(
+                      :blended_diesel_1_and_2,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Off-road regular non-taxable
+                  OFF_ROAD_REGULAR_NON_TAXABLE =
+                    T.let(
+                      :off_road_regular_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Off-road mid or plus non-taxable
+                  OFF_ROAD_MID_OR_PLUS_NON_TAXABLE =
+                    T.let(
+                      :off_road_mid_or_plus_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Off-road premium or super non-taxable
+                  OFF_ROAD_PREMIUM_OR_SUPER_NON_TAXABLE =
+                    T.let(
+                      :off_road_premium_or_super_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Off-road mid or plus 2 non-taxable
+                  OFF_ROAD_MID_OR_PLUS_2_NON_TAXABLE =
+                    T.let(
+                      :off_road_mid_or_plus_2_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Off-road premium or super 2 non-taxable
+                  OFF_ROAD_PREMIUM_OR_SUPER_2_NON_TAXABLE =
+                    T.let(
+                      :off_road_premium_or_super_2_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Recreational fuel 90 octane
+                  RECREATIONAL_FUEL_90_OCTANE =
+                    T.let(
+                      :recreational_fuel_90_octane,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Hydrogen H35
+                  HYDROGEN_H35 =
+                    T.let(
+                      :hydrogen_h35,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Hydrogen H70
+                  HYDROGEN_H70 =
+                    T.let(
+                      :hydrogen_h70,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Renewable diesel R95 or greater off-road non-taxable
+                  RENEWABLE_DIESEL_R95_OR_GREATER_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :renewable_diesel_r95_or_greater_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Biodiesel blend 1% off-road non-taxable
+                  BIODIESEL_BLEND_1_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :biodiesel_blend_1_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Biodiesel blend 75% off-road non-taxable
+                  BIODIESEL_BLEND_75_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :biodiesel_blend_75_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Biodiesel blend 99% off-road non-taxable
+                  BIODIESEL_BLEND_99_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :biodiesel_blend_99_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Biodiesel blend 100% off-road non-taxable
+                  BIODIESEL_BLEND_100_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :biodiesel_blend_100_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Renewable diesel biodiesel 6% to 20% off-road non-taxable
+                  RENEWABLE_DIESEL_BIODIESEL_6_TO_20_OFF_ROAD_NON_TAXABLE =
+                    T.let(
+                      :renewable_diesel_biodiesel_6_to_20_off_road_non_taxable,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Renewable diesel R25 hydrotreated vegetable oil 25% blend
+                  RENEWABLE_DIESEL_R25_HYDROTREATED_VEGETABLE_OIL_25_BLEND =
+                    T.let(
+                      :renewable_diesel_r25_hydrotreated_vegetable_oil_25_blend,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Electric vehicle charging level 4 800 volt
+                  ELECTRIC_VEHICLE_CHARGING_LEVEL_4_800_VOLT =
+                    T.let(
+                      :electric_vehicle_charging_level_4_800_volt,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Electric vehicle charging level 5 megawatt
+                  ELECTRIC_VEHICLE_CHARGING_LEVEL_5_MEGAWATT =
+                    T.let(
+                      :electric_vehicle_charging_level_5_megawatt,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Hydrotreated vegetable oil 100
+                  HYDROTREATED_VEGETABLE_OIL_100 =
+                    T.let(
+                      :hydrotreated_vegetable_oil_100,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Bio compressed natural gas
+                  BIO_COMPRESSED_NATURAL_GAS =
+                    T.let(
+                      :bio_compressed_natural_gas,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  # Miscellaneous other fuel
+                  MISCELLANEOUS_OTHER_FUEL =
+                    T.let(
+                      :miscellaneous_other_fuel,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                    )
+
+                  sig do
+                    override.returns(
+                      T::Array[
+                        Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelType::TaggedSymbol
+                      ]
+                    )
+                  end
+                  def self.values
+                  end
+                end
+
+                # The unit of measure for the fuel quantity.
+                module FuelUnitOfMeasure
+                  extend Increase::Internal::Type::Enum
+
+                  TaggedSymbol =
+                    T.type_alias do
+                      T.all(
+                        Symbol,
+                        Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelUnitOfMeasure
+                      )
+                    end
+                  OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                  # Liter
+                  LITER =
+                    T.let(
+                      :liter,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelUnitOfMeasure::TaggedSymbol
+                    )
+
+                  # US gallon
+                  US_GALLON =
+                    T.let(
+                      :us_gallon,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelUnitOfMeasure::TaggedSymbol
+                    )
+
+                  # Imperial gallon
+                  IMPERIAL_GALLON =
+                    T.let(
+                      :imperial_gallon,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelUnitOfMeasure::TaggedSymbol
+                    )
+
+                  # Kilogram
+                  KILOGRAM =
+                    T.let(
+                      :kilogram,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelUnitOfMeasure::TaggedSymbol
+                    )
+
+                  # Pound
+                  POUND =
+                    T.let(
+                      :pound,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelUnitOfMeasure::TaggedSymbol
+                    )
+
+                  # Charging minutes
+                  CHARGING_MINUTES =
+                    T.let(
+                      :charging_minutes,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelUnitOfMeasure::TaggedSymbol
+                    )
+
+                  # Kilowatt hour
+                  KILOWATT_HOUR =
+                    T.let(
+                      :kilowatt_hour,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelUnitOfMeasure::TaggedSymbol
+                    )
+
+                  sig do
+                    override.returns(
+                      T::Array[
+                        Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::FuelUnitOfMeasure::TaggedSymbol
+                      ]
+                    )
+                  end
+                  def self.values
+                  end
+                end
+
+                # The type of fleet purchase.
+                module PurchaseType
+                  extend Increase::Internal::Type::Enum
+
+                  TaggedSymbol =
+                    T.type_alias do
+                      T.all(
+                        Symbol,
+                        Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::PurchaseType
+                      )
+                    end
+                  OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                  # Fuel purchase
+                  FUEL_PURCHASE =
+                    T.let(
+                      :fuel_purchase,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::PurchaseType::TaggedSymbol
+                    )
+
+                  # Non-fuel purchase
+                  NON_FUEL_PURCHASE =
+                    T.let(
+                      :non_fuel_purchase,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::PurchaseType::TaggedSymbol
+                    )
+
+                  # Fuel and non-fuel purchase
+                  FUEL_AND_NON_FUEL_PURCHASE =
+                    T.let(
+                      :fuel_and_non_fuel_purchase,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::PurchaseType::TaggedSymbol
+                    )
+
+                  # Fuel purchase with multiple fuel types
+                  FUEL_PURCHASE_WITH_MULTIPLE_FUEL_TYPES =
+                    T.let(
+                      :fuel_purchase_with_multiple_fuel_types,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::PurchaseType::TaggedSymbol
+                    )
+
+                  sig do
+                    override.returns(
+                      T::Array[
+                        Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::PurchaseType::TaggedSymbol
+                      ]
+                    )
+                  end
+                  def self.values
+                  end
+                end
+
+                # The type of service provided.
+                module ServiceType
+                  extend Increase::Internal::Type::Enum
+
+                  TaggedSymbol =
+                    T.type_alias do
+                      T.all(
+                        Symbol,
+                        Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::ServiceType
+                      )
+                    end
+                  OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                  # Full service
+                  FULL_SERVICE =
+                    T.let(
+                      :full_service,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::ServiceType::TaggedSymbol
+                    )
+
+                  # Self service
+                  SELF_SERVICE =
+                    T.let(
+                      :self_service,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::ServiceType::TaggedSymbol
+                    )
+
+                  # High speed dispense
+                  HIGH_SPEED_DISPENSE =
+                    T.let(
+                      :high_speed_dispense,
+                      Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::ServiceType::TaggedSymbol
+                    )
+
+                  sig do
+                    override.returns(
+                      T::Array[
+                        Increase::CardPayment::Element::CardFuelConfirmation::NetworkDetails::Visa::Fleet::ServiceType::TaggedSymbol
+                      ]
+                    )
+                  end
+                  def self.values
+                  end
+                end
+              end
             end
           end
 
@@ -14545,8 +16382,8 @@ module Increase
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             sig do
               returns(
                 Increase::CardPayment::Element::CardFuelConfirmation::SchemeFee::Currency::TaggedSymbol
@@ -14590,8 +16427,8 @@ module Increase
               # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
               # created.
               created_at:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-              # reimbursement.
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+              # currency.
               currency:,
               # The type of fee being assessed.
               fee_type:,
@@ -14621,8 +16458,8 @@ module Increase
             def to_hash
             end
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             module Currency
               extend Increase::Internal::Type::Enum
 
@@ -16150,8 +17987,8 @@ module Increase
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             sig do
               returns(
                 Increase::CardPayment::Element::CardIncrement::SchemeFee::Currency::TaggedSymbol
@@ -16195,8 +18032,8 @@ module Increase
               # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
               # created.
               created_at:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-              # reimbursement.
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+              # currency.
               currency:,
               # The type of fee being assessed.
               fee_type:,
@@ -16226,8 +18063,8 @@ module Increase
             def to_hash
             end
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             module Currency
               extend Increase::Internal::Type::Enum
 
@@ -17229,7 +19066,7 @@ module Increase
             sig { returns(String) }
             attr_accessor :acquirer_business_id
 
-            # A globally unique identifier for this settlement.
+            # A globally unique identifier for this refund.
             sig { returns(String) }
             attr_accessor :acquirer_reference_number
 
@@ -17256,7 +19093,7 @@ module Increase
               # A network assigned business ID that identifies the acquirer that processed this
               # transaction.
               acquirer_business_id:,
-              # A globally unique identifier for this settlement.
+              # A globally unique identifier for this refund.
               acquirer_reference_number:,
               # The randomly generated 6-character Authorization Identification Response code
               # sent back to the acquirer in an approved response.
@@ -17367,7 +19204,7 @@ module Increase
             sig { returns(T.nilable(Integer)) }
             attr_accessor :national_tax_amount
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
             # assessed.
             sig { returns(T.nilable(String)) }
             attr_accessor :national_tax_currency
@@ -17454,7 +19291,7 @@ module Increase
               lodging:,
               # The national tax amount in minor units.
               national_tax_amount:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
               # assessed.
               national_tax_currency:,
               # An identifier from the merchant for the purchase to the issuer and cardholder.
@@ -21952,8 +23789,8 @@ module Increase
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             sig do
               returns(
                 Increase::CardPayment::Element::CardRefund::SchemeFee::Currency::TaggedSymbol
@@ -21997,8 +23834,8 @@ module Increase
               # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
               # created.
               created_at:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-              # reimbursement.
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+              # currency.
               currency:,
               # The type of fee being assessed.
               fee_type:,
@@ -22028,8 +23865,8 @@ module Increase
             def to_hash
             end
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             module Currency
               extend Increase::Internal::Type::Enum
 
@@ -22850,8 +24687,8 @@ module Increase
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             sig do
               returns(
                 Increase::CardPayment::Element::CardReversal::SchemeFee::Currency::TaggedSymbol
@@ -22895,8 +24732,8 @@ module Increase
               # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
               # created.
               created_at:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-              # reimbursement.
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+              # currency.
               currency:,
               # The type of fee being assessed.
               fee_type:,
@@ -22926,8 +24763,8 @@ module Increase
             def to_hash
             end
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             module Currency
               extend Increase::Internal::Type::Enum
 
@@ -23374,7 +25211,7 @@ module Increase
           end
           attr_accessor :network
 
-          # Network-specific identifiers for this refund.
+          # Network-specific identifiers for this settlement.
           sig do
             returns(
               Increase::CardPayment::Element::CardSettlement::NetworkIdentifiers
@@ -23557,7 +25394,7 @@ module Increase
             merchant_state:,
             # The card network on which this transaction was processed.
             network:,
-            # Network-specific identifiers for this refund.
+            # Network-specific identifiers for this settlement.
             network_identifiers:,
             # The identifier of the Pending Transaction associated with this Transaction.
             pending_transaction_id:,
@@ -24002,7 +25839,7 @@ module Increase
             sig { returns(T.nilable(String)) }
             attr_accessor :transaction_id
 
-            # Network-specific identifiers for this refund.
+            # Network-specific identifiers for this settlement.
             sig do
               params(
                 acquirer_business_id: String,
@@ -24126,7 +25963,7 @@ module Increase
             sig { returns(T.nilable(Integer)) }
             attr_accessor :national_tax_amount
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
             # assessed.
             sig { returns(T.nilable(String)) }
             attr_accessor :national_tax_currency
@@ -24213,7 +26050,7 @@ module Increase
               lodging:,
               # The national tax amount in minor units.
               national_tax_amount:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
               # assessed.
               national_tax_currency:,
               # An identifier from the merchant for the purchase to the issuer and cardholder.
@@ -28711,8 +30548,8 @@ module Increase
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             sig do
               returns(
                 Increase::CardPayment::Element::CardSettlement::SchemeFee::Currency::TaggedSymbol
@@ -28756,8 +30593,8 @@ module Increase
               # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
               # created.
               created_at:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-              # reimbursement.
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+              # currency.
               currency:,
               # The type of fee being assessed.
               fee_type:,
@@ -28787,8 +30624,8 @@ module Increase
             def to_hash
             end
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             module Currency
               extend Increase::Internal::Type::Enum
 
@@ -30490,6 +32327,28 @@ module Increase
               end
               attr_accessor :electronic_commerce_indicator
 
+              # Fleet details reported by the merchant with the authorization request. The
+              # quantity and type of fuel are not known until fueling completes and are reported
+              # on the Card Fuel Confirmation and Card Settlement.
+              sig do
+                returns(
+                  T.nilable(
+                    Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet
+                  )
+                )
+              end
+              attr_reader :fleet
+
+              sig do
+                params(
+                  fleet:
+                    T.nilable(
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::OrHash
+                    )
+                ).void
+              end
+              attr_writer :fleet
+
               # The method used to enter the cardholder's primary account number and card
               # expiration date.
               sig do
@@ -30533,6 +32392,10 @@ module Increase
                     T.nilable(
                       Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::ElectronicCommerceIndicator::OrSymbol
                     ),
+                  fleet:
+                    T.nilable(
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::OrHash
+                    ),
                   point_of_service_entry_mode:
                     T.nilable(
                       Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::PointOfServiceEntryMode::OrSymbol
@@ -30552,6 +32415,10 @@ module Increase
                 # in obtaining the customer's payment credential. For mail or telephone order
                 # transactions, identifies the type of mail or telephone order.
                 electronic_commerce_indicator:,
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                fleet:,
                 # The method used to enter the cardholder's primary account number and card
                 # expiration date.
                 point_of_service_entry_mode:,
@@ -30573,6 +32440,10 @@ module Increase
                     electronic_commerce_indicator:
                       T.nilable(
                         Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::ElectronicCommerceIndicator::TaggedSymbol
+                      ),
+                    fleet:
+                      T.nilable(
+                        Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet
                       ),
                     point_of_service_entry_mode:
                       T.nilable(
@@ -30671,6 +32542,52 @@ module Increase
                   )
                 end
                 def self.values
+                end
+              end
+
+              class Fleet < Increase::Internal::Type::BaseModel
+                OrHash =
+                  T.type_alias do
+                    T.any(
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet,
+                      Increase::Internal::AnyHash
+                    )
+                  end
+
+                # The driver or vehicle identifier entered at the terminal.
+                sig { returns(T.nilable(String)) }
+                attr_accessor :driver_or_vehicle_identifier
+
+                # The odometer reading entered at the terminal.
+                sig { returns(T.nilable(Integer)) }
+                attr_accessor :odometer_reading
+
+                # Fleet details reported by the merchant with the authorization request. The
+                # quantity and type of fuel are not known until fueling completes and are reported
+                # on the Card Fuel Confirmation and Card Settlement.
+                sig do
+                  params(
+                    driver_or_vehicle_identifier: T.nilable(String),
+                    odometer_reading: T.nilable(Integer)
+                  ).returns(T.attached_class)
+                end
+                def self.new(
+                  # The driver or vehicle identifier entered at the terminal.
+                  driver_or_vehicle_identifier:,
+                  # The odometer reading entered at the terminal.
+                  odometer_reading:
+                )
+                end
+
+                sig do
+                  override.returns(
+                    {
+                      driver_or_vehicle_identifier: T.nilable(String),
+                      odometer_reading: T.nilable(Integer)
+                    }
+                  )
+                end
+                def to_hash
                 end
               end
 
@@ -31024,8 +32941,8 @@ module Increase
             sig { returns(Time) }
             attr_accessor :created_at
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             sig do
               returns(
                 Increase::CardPayment::Element::CardValidation::SchemeFee::Currency::TaggedSymbol
@@ -31069,8 +32986,8 @@ module Increase
               # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the fee was
               # created.
               created_at:,
-              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-              # reimbursement.
+              # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+              # currency.
               currency:,
               # The type of fee being assessed.
               fee_type:,
@@ -31100,8 +33017,8 @@ module Increase
             def to_hash
             end
 
-            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-            # reimbursement.
+            # The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+            # currency.
             module Currency
               extend Increase::Internal::Type::Enum
 
@@ -31832,8 +33749,8 @@ module Increase
               )
             end
 
-          # If the category of this Transaction source is equal to `other`, this field will
-          # contain an empty object, otherwise it will contain null.
+          # If the category of this object is equal to `other`, this field will contain an
+          # empty object, otherwise it will contain null.
           sig { returns(T.attached_class) }
           def self.new
           end
