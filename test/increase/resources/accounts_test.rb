@@ -23,7 +23,6 @@ class Increase::Test::Resources::AccountsTest < Increase::Test::ResourceTest
         idempotency_key: String | nil,
         informational_entity_id: String | nil,
         interest_rate: String,
-        loan: Increase::Account::Loan | nil,
         name: String,
         program_id: String,
         status: Increase::Account::Status,
@@ -52,7 +51,6 @@ class Increase::Test::Resources::AccountsTest < Increase::Test::ResourceTest
         idempotency_key: String | nil,
         informational_entity_id: String | nil,
         interest_rate: String,
-        loan: Increase::Account::Loan | nil,
         name: String,
         program_id: String,
         status: Increase::Account::Status,
@@ -81,7 +79,6 @@ class Increase::Test::Resources::AccountsTest < Increase::Test::ResourceTest
         idempotency_key: String | nil,
         informational_entity_id: String | nil,
         interest_rate: String,
-        loan: Increase::Account::Loan | nil,
         name: String,
         program_id: String,
         status: Increase::Account::Status,
@@ -117,7 +114,6 @@ class Increase::Test::Resources::AccountsTest < Increase::Test::ResourceTest
         idempotency_key: String | nil,
         informational_entity_id: String | nil,
         interest_rate: String,
-        loan: Increase::Account::Loan | nil,
         name: String,
         program_id: String,
         status: Increase::Account::Status,
@@ -138,7 +134,6 @@ class Increase::Test::Resources::AccountsTest < Increase::Test::ResourceTest
         account_id: String,
         available_balance: Integer,
         current_balance: Integer,
-        loan: Increase::BalanceLookup::Loan | nil,
         type: Increase::BalanceLookup::Type
       }
     end
@@ -164,7 +159,6 @@ class Increase::Test::Resources::AccountsTest < Increase::Test::ResourceTest
         idempotency_key: String | nil,
         informational_entity_id: String | nil,
         interest_rate: String,
-        loan: Increase::Account::Loan | nil,
         name: String,
         program_id: String,
         status: Increase::Account::Status,
