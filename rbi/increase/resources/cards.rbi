@@ -10,6 +10,7 @@ module Increase
           authorization_controls:
             Increase::CardCreateParams::AuthorizationControls::OrHash,
           billing_address: Increase::CardCreateParams::BillingAddress::OrHash,
+          card_program: Increase::CardCreateParams::CardProgram::OrHash,
           cardholder_name: Increase::CardCreateParams::CardholderName::OrHash,
           description: String,
           digital_wallet: Increase::CardCreateParams::DigitalWallet::OrHash,
@@ -27,6 +28,8 @@ module Increase
         # [validate the address provided by the acquirer](/documentation/address-verification-system-codes-and-overrides).
         # If not provided, the address associated with the account's entity will be used.
         billing_address: nil,
+        # Details about the specific type of card program being created.
+        card_program: nil,
         # The name of the cardholder. Used to respond to Account Name Inquiry requests
         # from acquirers in Card Validations.
         cardholder_name: nil,

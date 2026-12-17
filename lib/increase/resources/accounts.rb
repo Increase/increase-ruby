@@ -18,7 +18,7 @@ module Increase
       #   The identifier of an Entity that, while not owning the Account, is associated
       #   with its activity. This is generally the beneficiary of the funds.
       #
-      # @param loan [Increase::Models::AccountCreateParams::Loan] The loan details for the account.
+      # @param loan [Hash{Symbol=>Object}] The Loan that will fund the Account. Required if `funding` is `loan`.
       #
       # @param program_id [String]
       #   The identifier for the Program that this Account falls under. Required if your
@@ -63,11 +63,9 @@ module Increase
 
       # Update an Account
       #
-      # @overload update(account_id, loan: nil, name: nil, request_options: {})
+      # @overload update(account_id, name: nil, request_options: {})
       #
       # @param account_id [String] The identifier of the Account to update.
-      #
-      # @param loan [Increase::Models::AccountUpdateParams::Loan] The loan details for the account.
       #
       # @param name [String] The new name of the Account.
       #
