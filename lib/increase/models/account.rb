@@ -81,12 +81,6 @@ module Increase
       #   @return [String]
       required :interest_rate, String
 
-      # @!attribute loan
-      #   The Account's loan-related information, if the Account is a loan account.
-      #
-      #   @return [Increase::Models::Account::Loan, nil]
-      required :loan, -> { Increase::Account::Loan }, nil?: true
-
       # @!attribute name
       #   The name you choose for the Account.
       #
@@ -113,7 +107,7 @@ module Increase
       #   @return [Symbol, Increase::Models::Account::Type]
       required :type, enum: -> { Increase::Account::Type }
 
-      # @!method initialize(id:, account_revenue_rate:, bank:, closed_at:, created_at:, currency:, entity_id:, funding:, idempotency_key:, informational_entity_id:, interest_rate:, loan:, name:, program_id:, status:, type:)
+      # @!method initialize(id:, account_revenue_rate:, bank:, closed_at:, created_at:, currency:, entity_id:, funding:, idempotency_key:, informational_entity_id:, interest_rate:, name:, program_id:, status:, type:)
       #   Accounts are your bank accounts with Increase. They store money, receive
       #   transfers, and send payments. They earn interest and have depository insurance.
       #
@@ -157,9 +151,6 @@ module Increase
       #     The interest rate currently being earned on the account, as a string containing
       #     a decimal number. For example, a 1% interest rate would be represented as
       #     "0.01".
-      #
-      #   @param loan [Increase::Models::Account::Loan, nil]
-      #     The Account's loan-related information, if the Account is a loan account.
       #
       #   @param name [String] The name you choose for the Account.
       #
@@ -223,69 +214,6 @@ module Increase
 
         # @!method self.values
         #   @return [Array<Symbol>]
-      end
-
-      # @see Increase::Models::Account#loan
-      class Loan < Increase::Internal::Type::BaseModel
-        # @!attribute credit_limit
-        #   The maximum amount of money that can be borrowed on the Account.
-        #
-        #   @return [Integer]
-        required :credit_limit, Integer
-
-        # @!attribute grace_period_days
-        #   The number of days after the statement date that the Account can be past due
-        #   before being considered delinquent.
-        #
-        #   @return [Integer]
-        required :grace_period_days, Integer
-
-        # @!attribute maturity_date
-        #   The date on which the loan matures.
-        #
-        #   @return [Date, nil]
-        required :maturity_date, Date, nil?: true
-
-        # @!attribute statement_day_of_month
-        #   The day of the month on which the loan statement is generated.
-        #
-        #   @return [Integer]
-        required :statement_day_of_month, Integer
-
-        # @!attribute statement_payment_type
-        #   The type of payment for the loan.
-        #
-        #   @return [Symbol, Increase::Models::Account::Loan::StatementPaymentType]
-        required :statement_payment_type, enum: -> { Increase::Account::Loan::StatementPaymentType }
-
-        # @!method initialize(credit_limit:, grace_period_days:, maturity_date:, statement_day_of_month:, statement_payment_type:)
-        #   The Account's loan-related information, if the Account is a loan account.
-        #
-        #   @param credit_limit [Integer] The maximum amount of money that can be borrowed on the Account.
-        #
-        #   @param grace_period_days [Integer]
-        #     The number of days after the statement date that the Account can be past due
-        #     before being considered delinquent.
-        #
-        #   @param maturity_date [Date, nil] The date on which the loan matures.
-        #
-        #   @param statement_day_of_month [Integer] The day of the month on which the loan statement is generated.
-        #
-        #   @param statement_payment_type [Symbol, Increase::Models::Account::Loan::StatementPaymentType]
-        #     The type of payment for the loan.
-
-        # The type of payment for the loan.
-        #
-        # @see Increase::Models::Account::Loan#statement_payment_type
-        module StatementPaymentType
-          extend Increase::Internal::Type::Enum
-
-          # The borrower must pay the full balance of the loan at the end of the statement period.
-          BALANCE = :balance
-
-          # @!method self.values
-          #   @return [Array<Symbol>]
-        end
       end
 
       # The status of the Account.

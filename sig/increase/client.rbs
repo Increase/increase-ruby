@@ -119,6 +119,8 @@ module Increase
 
     attr_reader real_time_decisions: Increase::Resources::RealTimeDecisions
 
+    attr_reader security_audit_logs: Increase::Resources::SecurityAuditLogs
+
     attr_reader intrafi_account_enrollments: Increase::Resources::IntrafiAccountEnrollments
 
     attr_reader intrafi_balances: Increase::Resources::IntrafiBalances

@@ -34,6 +34,12 @@ module Increase
       #   @return [String]
       required :bin, String
 
+      # @!attribute card_program
+      #   Details about the specific type of card program the Card was created with.
+      #
+      #   @return [Increase::Models::Card::CardProgram]
+      required :card_program, -> { Increase::Card::CardProgram }
+
       # @!attribute cardholder_name
       #   The name of the cardholder. Used to respond to Account Name Inquiry requests
       #   from acquirers in Card Validations.
@@ -120,7 +126,7 @@ module Increase
       #   @return [Symbol, Increase::Models::Card::Type]
       required :type, enum: -> { Increase::Card::Type }
 
-      # @!method initialize(id:, account_id:, authorization_controls:, billing_address:, bin:, cardholder_name:, created_at:, description:, digital_wallet:, entity_id:, expiration_month:, expiration_year:, idempotency_key:, last4:, renewals:, replacement_for:, status:, type:)
+      # @!method initialize(id:, account_id:, authorization_controls:, billing_address:, bin:, card_program:, cardholder_name:, created_at:, description:, digital_wallet:, entity_id:, expiration_month:, expiration_year:, idempotency_key:, last4:, renewals:, replacement_for:, status:, type:)
       #   Cards may operate on credit, debit, or prepaid BINs. They’ll immediately work
       #   for online purchases after you create them. All cards work on a good funds
       #   model, and maintain a maximum limit of 100% of the Account’s available balance
@@ -138,6 +144,9 @@ module Increase
       #   @param billing_address [Increase::Models::Card::BillingAddress] The Card's billing address.
       #
       #   @param bin [String] The Bank Identification Number (BIN) of the Card.
+      #
+      #   @param card_program [Increase::Models::Card::CardProgram]
+      #     Details about the specific type of card program the Card was created with.
       #
       #   @param cardholder_name [Increase::Models::Card::CardholderName, nil]
       #     The name of the cardholder. Used to respond to Account Name Inquiry requests
@@ -643,6 +652,334 @@ module Increase
         #   @param postal_code [String, nil] The postal code of the billing address.
         #
         #   @param state [String, nil] The US state of the billing address.
+      end
+
+      # @see Increase::Models::Card#card_program
+      class CardProgram < Increase::Internal::Type::BaseModel
+        # @!attribute commercial_choice_omni
+        #   Details for a Commercial Choice Omni card. Present if and only if `program_type`
+        #   is equal to `commercial_choice_omni`.
+        #
+        #   @return [Increase::Models::Card::CardProgram::CommercialChoiceOmni, nil]
+        required :commercial_choice_omni, -> { Increase::Card::CardProgram::CommercialChoiceOmni }, nil?: true
+
+        # @!attribute fleet
+        #   Details for a fleet card. Present if and only if `program_type` is equal to
+        #   `fleet`.
+        #
+        #   @return [Increase::Models::Card::CardProgram::Fleet, nil]
+        required :fleet, -> { Increase::Card::CardProgram::Fleet }, nil?: true
+
+        # @!attribute program_type
+        #   The type of card.
+        #
+        #   @return [Symbol, Increase::Models::Card::CardProgram::ProgramType]
+        required :program_type, enum: -> { Increase::Card::CardProgram::ProgramType }
+
+        # @!method initialize(commercial_choice_omni:, fleet:, program_type:)
+        #   Details about the specific type of card program the Card was created with.
+        #
+        #   @param commercial_choice_omni [Increase::Models::Card::CardProgram::CommercialChoiceOmni, nil]
+        #     Details for a Commercial Choice Omni card. Present if and only if `program_type`
+        #     is equal to `commercial_choice_omni`.
+        #
+        #   @param fleet [Increase::Models::Card::CardProgram::Fleet, nil]
+        #     Details for a fleet card. Present if and only if `program_type` is equal to
+        #     `fleet`.
+        #
+        #   @param program_type [Symbol, Increase::Models::Card::CardProgram::ProgramType] The type of card.
+
+        # @see Increase::Models::Card::CardProgram#commercial_choice_omni
+        class CommercialChoiceOmni < Increase::Internal::Type::BaseModel
+          # @!attribute rate
+          #   The interchange rate for the card as a string containing a decimal number. For
+          #   example, 2.5% would be represented as "0.025".
+          #
+          #   @return [String, nil]
+          required :rate, String, nil?: true
+
+          # @!method initialize(rate:)
+          #   Details for a Commercial Choice Omni card. Present if and only if `program_type`
+          #   is equal to `commercial_choice_omni`.
+          #
+          #   @param rate [String, nil]
+          #     The interchange rate for the card as a string containing a decimal number. For
+          #     example, 2.5% would be represented as "0.025".
+        end
+
+        # @see Increase::Models::Card::CardProgram#fleet
+        class Fleet < Increase::Internal::Type::BaseModel
+          # @!attribute prompts
+          #   The data the terminal prompts the cardholder for when the card is used, in
+          #   order. If not present, the cardholder is not prompted.
+          #
+          #   @return [Array<Increase::Models::Card::CardProgram::Fleet::Prompt>, nil]
+          required :prompts,
+                   -> { Increase::Internal::Type::ArrayOf[Increase::Card::CardProgram::Fleet::Prompt] },
+                   nil?: true
+
+          # @!attribute purchase_restrictions
+          #   Restricts what the card can be used to purchase at fuel merchants. If not
+          #   present, the card is not restricted.
+          #
+          #   @return [Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions, nil]
+          required :purchase_restrictions,
+                   -> { Increase::Card::CardProgram::Fleet::PurchaseRestrictions },
+                   nil?: true
+
+          # @!method initialize(prompts:, purchase_restrictions:)
+          #   Details for a fleet card. Present if and only if `program_type` is equal to
+          #   `fleet`.
+          #
+          #   @param prompts [Array<Increase::Models::Card::CardProgram::Fleet::Prompt>, nil]
+          #     The data the terminal prompts the cardholder for when the card is used, in
+          #     order. If not present, the cardholder is not prompted.
+          #
+          #   @param purchase_restrictions [Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions, nil]
+          #     Restricts what the card can be used to purchase at fuel merchants. If not
+          #     present, the card is not restricted.
+
+          class Prompt < Increase::Internal::Type::BaseModel
+            # @!attribute category
+            #   The data to prompt for.
+            #
+            #   @return [Symbol, Increase::Models::Card::CardProgram::Fleet::Prompt::Category]
+            required :category, enum: -> { Increase::Card::CardProgram::Fleet::Prompt::Category }
+
+            # @!method initialize(category:)
+            #   @param category [Symbol, Increase::Models::Card::CardProgram::Fleet::Prompt::Category]
+            #     The data to prompt for.
+
+            # The data to prompt for.
+            #
+            # @see Increase::Models::Card::CardProgram::Fleet::Prompt#category
+            module Category
+              extend Increase::Internal::Type::Enum
+
+              # A generic identifier. The terminal prompts for "User ID".
+              GENERIC_IDENTIFIER = :generic_identifier
+
+              # The identifier of the vehicle.
+              VEHICLE_IDENTIFIER = :vehicle_identifier
+
+              # The identifier of the driver.
+              DRIVER_IDENTIFIER = :driver_identifier
+
+              # The odometer reading of the vehicle.
+              ODOMETER_READING = :odometer_reading
+
+              # The trailer number.
+              TRAILER_NUMBER = :trailer_number
+
+              # The employee number.
+              EMPLOYEE_NUMBER = :employee_number
+
+              # The work order or purchase order number. Do not use this for cards that are also stored on file with merchants.
+              WORK_ORDER_OR_PURCHASE_ORDER_NUMBER = :work_order_or_purchase_order_number
+
+              # @!method self.values
+              #   @return [Array<Symbol>]
+            end
+          end
+
+          # @see Increase::Models::Card::CardProgram::Fleet#purchase_restrictions
+          class PurchaseRestrictions < Increase::Internal::Type::BaseModel
+            # @!attribute allowed_categories
+            #   The categories of products and services the card can be used to purchase.
+            #   Purchases in every other category are restricted.
+            #
+            #   @return [Array<Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory>]
+            required :allowed_categories,
+                     -> { Increase::Internal::Type::ArrayOf[Increase::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory] }
+
+            # @!attribute allowed_gasoline_grades
+            #   The grades of gasoline the card can be used to purchase. If not present, every
+            #   grade is allowed.
+            #
+            #   @return [Array<Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade>, nil]
+            required :allowed_gasoline_grades,
+                     -> {
+                       Increase::Internal::Type::ArrayOf[Increase::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade]
+                     },
+                     nil?: true
+
+            # @!method initialize(allowed_categories:, allowed_gasoline_grades:)
+            #   Restricts what the card can be used to purchase at fuel merchants. If not
+            #   present, the card is not restricted.
+            #
+            #   @param allowed_categories [Array<Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory>]
+            #     The categories of products and services the card can be used to purchase.
+            #     Purchases in every other category are restricted.
+            #
+            #   @param allowed_gasoline_grades [Array<Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade>, nil]
+            #     The grades of gasoline the card can be used to purchase. If not present, every
+            #     grade is allowed.
+
+            class AllowedCategory < Increase::Internal::Type::BaseModel
+              # @!attribute category
+              #   The category that is allowed.
+              #
+              #   @return [Symbol, Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category]
+              required :category,
+                       enum: -> { Increase::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category }
+
+              # @!method initialize(category:)
+              #   @param category [Symbol, Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category]
+              #     The category that is allowed.
+
+              # The category that is allowed.
+              #
+              # @see Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory#category
+              module Category
+                extend Increase::Internal::Type::Enum
+
+                # Dispensed gasoline, including ethanol blends.
+                GASOLINE = :gasoline
+
+                # Dispensed diesel, including biodiesel, diesel exhaust fluid, and heating oil.
+                DIESEL = :diesel
+
+                # Dispensed off-road fuels, such as non-taxable gasoline and diesel and reefer fuel.
+                OFF_ROAD_FUEL = :off_road_fuel
+
+                # Electric vehicle charging.
+                ELECTRIC_VEHICLE_CHARGING = :electric_vehicle_charging
+
+                # Dispensed compressed or liquefied natural gas, including hydrogen blends.
+                NATURAL_GAS = :natural_gas
+
+                # Dispensed kerosene.
+                KEROSENE = :kerosene
+
+                # Aviation fuels.
+                AVIATION_FUEL = :aviation_fuel
+
+                # Marine fuels.
+                MARINE_FUEL = :marine_fuel
+
+                # Packaged fuels sold in bulk, including containers of diesel exhaust fluid.
+                PACKAGED_FUEL = :packaged_fuel
+
+                # Vehicle products and services, such as motor oil, car washes, and repairs.
+                VEHICLE_PRODUCTS_AND_SERVICES = :vehicle_products_and_services
+
+                # Aviation products and services.
+                AVIATION_PRODUCTS_AND_SERVICES = :aviation_products_and_services
+
+                # Marine products and services.
+                MARINE_PRODUCTS_AND_SERVICES = :marine_products_and_services
+
+                # General merchandise.
+                MERCHANDISE = :merchandise
+
+                # Store services.
+                STORE_SERVICES = :store_services
+
+                # Tobacco products.
+                TOBACCO = :tobacco
+
+                # Alcohol.
+                ALCOHOL = :alcohol
+
+                # Food and non-alcoholic beverages.
+                FOOD = :food
+
+                # Lottery tickets.
+                LOTTERY = :lottery
+
+                # Money orders.
+                MONEY_ORDERS = :money_orders
+
+                # Health and beauty care products.
+                HEALTH_AND_BEAUTY = :health_and_beauty
+
+                # General publications, such as newspapers and magazines.
+                GENERAL_PUBLICATIONS = :general_publications
+
+                # Prepaid cards and bill payments.
+                PREPAID_AND_BILL_PAY = :prepaid_and_bill_pay
+
+                # Cannabinoid products.
+                CANNABINOIDS = :cannabinoids
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
+              end
+            end
+
+            class AllowedGasolineGrade < Increase::Internal::Type::BaseModel
+              # @!attribute grade
+              #   The grade of gasoline that is allowed.
+              #
+              #   @return [Symbol, Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::Grade]
+              required :grade,
+                       enum: -> { Increase::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::Grade }
+
+              # @!method initialize(grade:)
+              #   @param grade [Symbol, Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::Grade]
+              #     The grade of gasoline that is allowed.
+
+              # The grade of gasoline that is allowed.
+              #
+              # @see Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade#grade
+              module Grade
+                extend Increase::Internal::Type::Enum
+
+                # Regular gasoline, including blends.
+                REGULAR = :regular
+
+                # Mid-grade or plus gasoline, including blends.
+                MID_OR_PLUS = :mid_or_plus
+
+                # Premium or super gasoline, including blends.
+                PREMIUM_OR_SUPER = :premium_or_super
+
+                # @!method self.values
+                #   @return [Array<Symbol>]
+              end
+            end
+          end
+        end
+
+        # The type of card.
+        #
+        # @see Increase::Models::Card::CardProgram#program_type
+        module ProgramType
+          extend Increase::Internal::Type::Enum
+
+          # A corporate credit card.
+          CORPORATE_CREDIT = :corporate_credit
+
+          # A corporate prepaid card.
+          CORPORATE_PREPAID = :corporate_prepaid
+
+          # A business credit card.
+          BUSINESS_CREDIT = :business_credit
+
+          # A business debit card.
+          BUSINESS_DEBIT = :business_debit
+
+          # A consumer credit card.
+          CONSUMER_CREDIT = :consumer_credit
+
+          # A consumer debit card.
+          CONSUMER_DEBIT = :consumer_debit
+
+          # A prepaid card for workplace benefits (FSA/HRA).
+          WORKPLACE_BENEFITS_PREPAID = :workplace_benefits_prepaid
+
+          # A fleet card for managing fuel and vehicle expenses.
+          FLEET = :fleet
+
+          # A virtual-only commercial card product for custom interchange agreements.
+          COMMERCIAL_CHOICE_OMNI = :commercial_choice_omni
+
+          # A prepaid card for employee benefits, such as a health savings account (HSA).
+          EMPLOYEE_BENEFITS_PREPAID = :employee_benefits_prepaid
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
       end
 
       # @see Increase::Models::Card#cardholder_name

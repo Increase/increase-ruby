@@ -7,6 +7,7 @@ module Increase
         authorization_controls: Increase::Card::AuthorizationControls?,
         billing_address: Increase::Card::BillingAddress,
         bin: String,
+        card_program: Increase::Card::CardProgram,
         cardholder_name: Increase::Card::CardholderName?,
         created_at: Time,
         description: String?,
@@ -32,6 +33,8 @@ module Increase
       attr_accessor billing_address: Increase::Card::BillingAddress
 
       attr_accessor bin: String
+
+      attr_accessor card_program: Increase::Card::CardProgram
 
       attr_accessor cardholder_name: Increase::Card::CardholderName?
 
@@ -65,6 +68,7 @@ module Increase
         authorization_controls: Increase::Card::AuthorizationControls?,
         billing_address: Increase::Card::BillingAddress,
         bin: String,
+        card_program: Increase::Card::CardProgram,
         cardholder_name: Increase::Card::CardholderName?,
         created_at: Time,
         description: String?,
@@ -86,6 +90,7 @@ module Increase
         authorization_controls: Increase::Card::AuthorizationControls?,
         billing_address: Increase::Card::BillingAddress,
         bin: String,
+        card_program: Increase::Card::CardProgram,
         cardholder_name: Increase::Card::CardholderName?,
         created_at: Time,
         description: String?,
@@ -466,6 +471,339 @@ module Increase
           postal_code: String?,
           state: String?
         }
+      end
+
+      type card_program =
+        {
+          commercial_choice_omni: Increase::Card::CardProgram::CommercialChoiceOmni?,
+          fleet: Increase::Card::CardProgram::Fleet?,
+          program_type: Increase::Models::Card::CardProgram::program_type
+        }
+
+      class CardProgram < Increase::Internal::Type::BaseModel
+        attr_accessor commercial_choice_omni: Increase::Card::CardProgram::CommercialChoiceOmni?
+
+        attr_accessor fleet: Increase::Card::CardProgram::Fleet?
+
+        attr_accessor program_type: Increase::Models::Card::CardProgram::program_type
+
+        def initialize: (
+          commercial_choice_omni: Increase::Card::CardProgram::CommercialChoiceOmni?,
+          fleet: Increase::Card::CardProgram::Fleet?,
+          program_type: Increase::Models::Card::CardProgram::program_type
+        ) -> void
+
+        def to_hash: -> {
+          commercial_choice_omni: Increase::Card::CardProgram::CommercialChoiceOmni?,
+          fleet: Increase::Card::CardProgram::Fleet?,
+          program_type: Increase::Models::Card::CardProgram::program_type
+        }
+
+        type commercial_choice_omni = { rate: String? }
+
+        class CommercialChoiceOmni < Increase::Internal::Type::BaseModel
+          attr_accessor rate: String?
+
+          def initialize: (rate: String?) -> void
+
+          def to_hash: -> { rate: String? }
+        end
+
+        type fleet =
+          {
+            prompts: ::Array[Increase::Card::CardProgram::Fleet::Prompt]?,
+            purchase_restrictions: Increase::Card::CardProgram::Fleet::PurchaseRestrictions?
+          }
+
+        class Fleet < Increase::Internal::Type::BaseModel
+          attr_accessor prompts: ::Array[Increase::Card::CardProgram::Fleet::Prompt]?
+
+          attr_accessor purchase_restrictions: Increase::Card::CardProgram::Fleet::PurchaseRestrictions?
+
+          def initialize: (
+            prompts: ::Array[Increase::Card::CardProgram::Fleet::Prompt]?,
+            purchase_restrictions: Increase::Card::CardProgram::Fleet::PurchaseRestrictions?
+          ) -> void
+
+          def to_hash: -> {
+            prompts: ::Array[Increase::Card::CardProgram::Fleet::Prompt]?,
+            purchase_restrictions: Increase::Card::CardProgram::Fleet::PurchaseRestrictions?
+          }
+
+          type prompt =
+            {
+              category: Increase::Models::Card::CardProgram::Fleet::Prompt::category
+            }
+
+          class Prompt < Increase::Internal::Type::BaseModel
+            attr_accessor category: Increase::Models::Card::CardProgram::Fleet::Prompt::category
+
+            def initialize: (
+              category: Increase::Models::Card::CardProgram::Fleet::Prompt::category
+            ) -> void
+
+            def to_hash: -> {
+              category: Increase::Models::Card::CardProgram::Fleet::Prompt::category
+            }
+
+            type category =
+              :generic_identifier
+              | :vehicle_identifier
+              | :driver_identifier
+              | :odometer_reading
+              | :trailer_number
+              | :employee_number
+              | :work_order_or_purchase_order_number
+
+            module Category
+              extend Increase::Internal::Type::Enum
+
+              # A generic identifier. The terminal prompts for "User ID".
+              GENERIC_IDENTIFIER: :generic_identifier
+
+              # The identifier of the vehicle.
+              VEHICLE_IDENTIFIER: :vehicle_identifier
+
+              # The identifier of the driver.
+              DRIVER_IDENTIFIER: :driver_identifier
+
+              # The odometer reading of the vehicle.
+              ODOMETER_READING: :odometer_reading
+
+              # The trailer number.
+              TRAILER_NUMBER: :trailer_number
+
+              # The employee number.
+              EMPLOYEE_NUMBER: :employee_number
+
+              # The work order or purchase order number. Do not use this for cards that are also stored on file with merchants.
+              WORK_ORDER_OR_PURCHASE_ORDER_NUMBER: :work_order_or_purchase_order_number
+
+              def self?.values: -> ::Array[Increase::Models::Card::CardProgram::Fleet::Prompt::category]
+            end
+          end
+
+          type purchase_restrictions =
+            {
+              allowed_categories: ::Array[Increase::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory],
+              allowed_gasoline_grades: ::Array[Increase::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade]?
+            }
+
+          class PurchaseRestrictions < Increase::Internal::Type::BaseModel
+            attr_accessor allowed_categories: ::Array[Increase::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory]
+
+            attr_accessor allowed_gasoline_grades: ::Array[Increase::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade]?
+
+            def initialize: (
+              allowed_categories: ::Array[Increase::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory],
+              allowed_gasoline_grades: ::Array[Increase::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade]?
+            ) -> void
+
+            def to_hash: -> {
+              allowed_categories: ::Array[Increase::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory],
+              allowed_gasoline_grades: ::Array[Increase::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade]?
+            }
+
+            type allowed_category =
+              {
+                category: Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::category
+              }
+
+            class AllowedCategory < Increase::Internal::Type::BaseModel
+              attr_accessor category: Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::category
+
+              def initialize: (
+                category: Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::category
+              ) -> void
+
+              def to_hash: -> {
+                category: Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::category
+              }
+
+              type category =
+                :gasoline
+                | :diesel
+                | :off_road_fuel
+                | :electric_vehicle_charging
+                | :natural_gas
+                | :kerosene
+                | :aviation_fuel
+                | :marine_fuel
+                | :packaged_fuel
+                | :vehicle_products_and_services
+                | :aviation_products_and_services
+                | :marine_products_and_services
+                | :merchandise
+                | :store_services
+                | :tobacco
+                | :alcohol
+                | :food
+                | :lottery
+                | :money_orders
+                | :health_and_beauty
+                | :general_publications
+                | :prepaid_and_bill_pay
+                | :cannabinoids
+
+              module Category
+                extend Increase::Internal::Type::Enum
+
+                # Dispensed gasoline, including ethanol blends.
+                GASOLINE: :gasoline
+
+                # Dispensed diesel, including biodiesel, diesel exhaust fluid, and heating oil.
+                DIESEL: :diesel
+
+                # Dispensed off-road fuels, such as non-taxable gasoline and diesel and reefer fuel.
+                OFF_ROAD_FUEL: :off_road_fuel
+
+                # Electric vehicle charging.
+                ELECTRIC_VEHICLE_CHARGING: :electric_vehicle_charging
+
+                # Dispensed compressed or liquefied natural gas, including hydrogen blends.
+                NATURAL_GAS: :natural_gas
+
+                # Dispensed kerosene.
+                KEROSENE: :kerosene
+
+                # Aviation fuels.
+                AVIATION_FUEL: :aviation_fuel
+
+                # Marine fuels.
+                MARINE_FUEL: :marine_fuel
+
+                # Packaged fuels sold in bulk, including containers of diesel exhaust fluid.
+                PACKAGED_FUEL: :packaged_fuel
+
+                # Vehicle products and services, such as motor oil, car washes, and repairs.
+                VEHICLE_PRODUCTS_AND_SERVICES: :vehicle_products_and_services
+
+                # Aviation products and services.
+                AVIATION_PRODUCTS_AND_SERVICES: :aviation_products_and_services
+
+                # Marine products and services.
+                MARINE_PRODUCTS_AND_SERVICES: :marine_products_and_services
+
+                # General merchandise.
+                MERCHANDISE: :merchandise
+
+                # Store services.
+                STORE_SERVICES: :store_services
+
+                # Tobacco products.
+                TOBACCO: :tobacco
+
+                # Alcohol.
+                ALCOHOL: :alcohol
+
+                # Food and non-alcoholic beverages.
+                FOOD: :food
+
+                # Lottery tickets.
+                LOTTERY: :lottery
+
+                # Money orders.
+                MONEY_ORDERS: :money_orders
+
+                # Health and beauty care products.
+                HEALTH_AND_BEAUTY: :health_and_beauty
+
+                # General publications, such as newspapers and magazines.
+                GENERAL_PUBLICATIONS: :general_publications
+
+                # Prepaid cards and bill payments.
+                PREPAID_AND_BILL_PAY: :prepaid_and_bill_pay
+
+                # Cannabinoid products.
+                CANNABINOIDS: :cannabinoids
+
+                def self?.values: -> ::Array[Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::category]
+              end
+            end
+
+            type allowed_gasoline_grade =
+              {
+                grade: Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::grade
+              }
+
+            class AllowedGasolineGrade < Increase::Internal::Type::BaseModel
+              attr_accessor grade: Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::grade
+
+              def initialize: (
+                grade: Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::grade
+              ) -> void
+
+              def to_hash: -> {
+                grade: Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::grade
+              }
+
+              type grade = :regular | :mid_or_plus | :premium_or_super
+
+              module Grade
+                extend Increase::Internal::Type::Enum
+
+                # Regular gasoline, including blends.
+                REGULAR: :regular
+
+                # Mid-grade or plus gasoline, including blends.
+                MID_OR_PLUS: :mid_or_plus
+
+                # Premium or super gasoline, including blends.
+                PREMIUM_OR_SUPER: :premium_or_super
+
+                def self?.values: -> ::Array[Increase::Models::Card::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::grade]
+              end
+            end
+          end
+        end
+
+        type program_type =
+          :corporate_credit
+          | :corporate_prepaid
+          | :business_credit
+          | :business_debit
+          | :consumer_credit
+          | :consumer_debit
+          | :workplace_benefits_prepaid
+          | :fleet
+          | :commercial_choice_omni
+          | :employee_benefits_prepaid
+
+        module ProgramType
+          extend Increase::Internal::Type::Enum
+
+          # A corporate credit card.
+          CORPORATE_CREDIT: :corporate_credit
+
+          # A corporate prepaid card.
+          CORPORATE_PREPAID: :corporate_prepaid
+
+          # A business credit card.
+          BUSINESS_CREDIT: :business_credit
+
+          # A business debit card.
+          BUSINESS_DEBIT: :business_debit
+
+          # A consumer credit card.
+          CONSUMER_CREDIT: :consumer_credit
+
+          # A consumer debit card.
+          CONSUMER_DEBIT: :consumer_debit
+
+          # A prepaid card for workplace benefits (FSA/HRA).
+          WORKPLACE_BENEFITS_PREPAID: :workplace_benefits_prepaid
+
+          # A fleet card for managing fuel and vehicle expenses.
+          FLEET: :fleet
+
+          # A virtual-only commercial card product for custom interchange agreements.
+          COMMERCIAL_CHOICE_OMNI: :commercial_choice_omni
+
+          # A prepaid card for employee benefits, such as a health savings account (HSA).
+          EMPLOYEE_BENEFITS_PREPAID: :employee_benefits_prepaid
+
+          def self?.values: -> ::Array[Increase::Models::Card::CardProgram::program_type]
+        end
       end
 
       type cardholder_name = { first: String, last: String, middle: String? }

@@ -4239,6 +4239,18 @@ module Increase
                 sig { returns(T.nilable(String)) }
                 attr_accessor :driver_or_vehicle_identifier
 
+                # The non-fuel products and services in the purchase, as reported by the merchant.
+                sig do
+                  returns(
+                    T.nilable(
+                      T::Array[
+                        Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                      ]
+                    )
+                  )
+                end
+                attr_accessor :non_fuel_product_codes
+
                 # The odometer reading entered at the terminal.
                 sig { returns(T.nilable(Integer)) }
                 attr_accessor :odometer_reading
@@ -4249,12 +4261,20 @@ module Increase
                 sig do
                   params(
                     driver_or_vehicle_identifier: T.nilable(String),
+                    non_fuel_product_codes:
+                      T.nilable(
+                        T::Array[
+                          Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::OrSymbol
+                        ]
+                      ),
                     odometer_reading: T.nilable(Integer)
                   ).returns(T.attached_class)
                 end
                 def self.new(
                   # The driver or vehicle identifier entered at the terminal.
                   driver_or_vehicle_identifier:,
+                  # The non-fuel products and services in the purchase, as reported by the merchant.
+                  non_fuel_product_codes:,
                   # The odometer reading entered at the terminal.
                   odometer_reading:
                 )
@@ -4264,11 +4284,1573 @@ module Increase
                   override.returns(
                     {
                       driver_or_vehicle_identifier: T.nilable(String),
+                      non_fuel_product_codes:
+                        T.nilable(
+                          T::Array[
+                            Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                          ]
+                        ),
                       odometer_reading: T.nilable(Integer)
                     }
                   )
                 end
                 def to_hash
+                end
+
+                module NonFuelProductCode
+                  extend Increase::Internal::Type::Enum
+
+                  TaggedSymbol =
+                    T.type_alias do
+                      T.all(
+                        Symbol,
+                        Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode
+                      )
+                    end
+                  OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                  # Motor oil
+                  MOTOR_OIL =
+                    T.let(
+                      :motor_oil,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Oil change
+                  OIL_CHANGE =
+                    T.let(
+                      :oil_change,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Engine service
+                  ENGINE_SERVICE =
+                    T.let(
+                      :engine_service,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Transmission service
+                  TRANSMISSION_SERVICE =
+                    T.let(
+                      :transmission_service,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Brake service
+                  BRAKE_SERVICE =
+                    T.let(
+                      :brake_service,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Repairs
+                  REPAIRS =
+                    T.let(
+                      :repairs,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tires, batteries, and accessories
+                  TIRES_BATTERIES_AND_ACCESSORIES =
+                    T.let(
+                      :tires_batteries_and_accessories,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tires
+                  TIRES =
+                    T.let(
+                      :tires,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Batteries
+                  BATTERIES =
+                    T.let(
+                      :batteries,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle accessories
+                  VEHICLE_ACCESSORIES =
+                    T.let(
+                      :vehicle_accessories,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle glass
+                  VEHICLE_GLASS =
+                    T.let(
+                      :vehicle_glass,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Car wash
+                  CAR_WASH =
+                    T.let(
+                      :car_wash,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # De-icing
+                  DE_ICING =
+                    T.let(
+                      :de_icing,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Auxiliary power unit or aircraft jump seat
+                  AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT =
+                    T.let(
+                      :auxiliary_power_unit_or_aircraft_jump_seat,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Hangar fee
+                  HANGAR_FEE =
+                    T.let(
+                      :hangar_fee,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Landing fee
+                  LANDING_FEE =
+                    T.let(
+                      :landing_fee,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Ramp fees
+                  RAMP_FEES =
+                    T.let(
+                      :ramp_fees,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Call out fee
+                  CALL_OUT_FEE =
+                    T.let(
+                      :call_out_fee,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft rental
+                  AIRCRAFT_RENTAL =
+                    T.let(
+                      :aircraft_rental,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Instruction fee
+                  INSTRUCTION_FEE =
+                    T.let(
+                      :instruction_fee,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous aviation products and services
+                  MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES =
+                    T.let(
+                      :miscellaneous_aviation_products_services,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Flight planning fees
+                  FLIGHT_PLANNING_FEES =
+                    T.let(
+                      :flight_planning_fees,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Weather fees
+                  WEATHER_FEES =
+                    T.let(
+                      :weather_fees,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Charter fee
+                  CHARTER_FEE =
+                    T.let(
+                      :charter_fee,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft ground hauling
+                  AIRCRAFT_GROUND_HAULING =
+                    T.let(
+                      :aircraft_ground_hauling,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Communication fee
+                  COMMUNICATION_FEE =
+                    T.let(
+                      :communication_fee,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft cleaning
+                  AIRCRAFT_CLEANING =
+                    T.let(
+                      :aircraft_cleaning,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cargo handling
+                  CARGO_HANDLING =
+                    T.let(
+                      :cargo_handling,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft accessories
+                  AIRCRAFT_ACCESSORIES =
+                    T.let(
+                      :aircraft_accessories,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Avionics
+                  AVIONICS =
+                    T.let(
+                      :avionics,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft maintenance
+                  AIRCRAFT_MAINTENANCE =
+                    T.let(
+                      :aircraft_maintenance,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft fuel additive
+                  AIRCRAFT_FUEL_ADDITIVE =
+                    T.let(
+                      :aircraft_fuel_additive,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Catering
+                  CATERING =
+                    T.let(
+                      :catering,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General health and beauty care
+                  GENERAL_HEALTH_BEAUTY_CARE =
+                    T.let(
+                      :general_health_beauty_care,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General grocery
+                  GENERAL_GROCERY =
+                    T.let(
+                      :general_grocery,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Soda
+                  SODA =
+                    T.let(
+                      :soda,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Alcoholic beer
+                  BEER_ALCOHOLIC =
+                    T.let(
+                      :beer_alcoholic,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General dairy
+                  GENERAL_DAIRY =
+                    T.let(
+                      :general_dairy,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous
+                  MISCELLANEOUS =
+                    T.let(
+                      :miscellaneous,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Sales tax
+                  SALES_TAX =
+                    T.let(
+                      :sales_tax,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Storage
+                  STORAGE =
+                    T.let(
+                      :storage,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft ground power unit
+                  AIRCRAFT_GROUND_POWER_UNIT =
+                    T.let(
+                      :aircraft_ground_power_unit,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft labor
+                  AIRCRAFT_LABOR =
+                    T.let(
+                      :aircraft_labor,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft work order
+                  AIRCRAFT_WORK_ORDER =
+                    T.let(
+                      :aircraft_work_order,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft service
+                  AIRCRAFT_SERVICE =
+                    T.let(
+                      :aircraft_service,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Transportation
+                  TRANSPORTATION =
+                    T.let(
+                      :transportation,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Flight plans and weather brief
+                  FLIGHT_PLANS_WEATHER_BRIEF =
+                    T.let(
+                      :flight_plans_weather_brief,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Pilot supplies
+                  PILOT_SUPPLIES =
+                    T.let(
+                      :pilot_supplies,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft parking fees
+                  AIRCRAFT_PARKING_FEES =
+                    T.let(
+                      :aircraft_parking_fees,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft tie down fees
+                  AIRCRAFT_TIE_DOWN_FEES =
+                    T.let(
+                      :aircraft_tie_down_fees,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft sanitation fees
+                  AIRCRAFT_SANITATION_FEES =
+                    T.let(
+                      :aircraft_sanitation_fees,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft parts
+                  AIRCRAFT_PARTS =
+                    T.let(
+                      :aircraft_parts,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Oxygen
+                  OXYGEN =
+                    T.let(
+                      :oxygen,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # De-fuel
+                  DE_FUEL =
+                    T.let(
+                      :de_fuel,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Re-service
+                  RE_SERVICE =
+                    T.let(
+                      :re_service,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Static dissipater additive
+                  STATIC_DISSIPATER_ADDITIVE =
+                    T.let(
+                      :static_dissipater_additive,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Corrosion inhibitor
+                  CORROSION_INHIBITOR =
+                    T.let(
+                      :corrosion_inhibitor,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Airport fees
+                  AIRPORT_FEES =
+                    T.let(
+                      :airport_fees,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Overtime fees
+                  OVERTIME_FEES =
+                    T.let(
+                      :overtime_fees,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # IT bladder
+                  IT_BLADDER =
+                    T.let(
+                      :it_bladder,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Ground equipment service fees
+                  GROUND_EQUIPMENT_SERVICE_FEES =
+                    T.let(
+                      :ground_equipment_service_fees,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Secure fees
+                  SECURE_FEES =
+                    T.let(
+                      :secure_fees,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Flow fee
+                  FLOW_FEE =
+                    T.let(
+                      :flow_fee,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General automotive merchandise
+                  GENERAL_AUTOMOTIVE_MERCHANDISE =
+                    T.let(
+                      :general_automotive_merchandise,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Oil filter
+                  OIL_FILTER =
+                    T.let(
+                      :oil_filter,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Work order
+                  WORK_ORDER =
+                    T.let(
+                      :work_order,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Antifreeze
+                  ANTI_FREEZE =
+                    T.let(
+                      :anti_freeze,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Washer fluid
+                  WASHER_FLUID =
+                    T.let(
+                      :washer_fluid,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Brake fluid
+                  BRAKE_FLUID =
+                    T.let(
+                      :brake_fluid,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Federal excise tax on tires
+                  FEDERAL_EXCISE_TAX_TIRES =
+                    T.let(
+                      :federal_excise_tax_tires,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tire rotation
+                  TIRE_ROTATION =
+                    T.let(
+                      :tire_rotation,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Lube
+                  LUBE =
+                    T.let(
+                      :lube,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Inspection
+                  INSPECTION =
+                    T.let(
+                      :inspection,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Labor
+                  LABOR =
+                    T.let(
+                      :labor,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Towing
+                  TOWING =
+                    T.let(
+                      :towing,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Road service
+                  ROAD_SERVICE =
+                    T.let(
+                      :road_service,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle parts
+                  VEHICLE_PARTS =
+                    T.let(
+                      :vehicle_parts,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Preventative maintenance
+                  PREVENTATIVE_MAINTENANCE =
+                    T.let(
+                      :preventative_maintenance,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Air conditioning service
+                  AIR_CONDITIONING_SERVICE =
+                    T.let(
+                      :air_conditioning_service,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Exhaust service
+                  EXHAUST_SERVICE =
+                    T.let(
+                      :exhaust_service,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Body work
+                  BODY_WORK =
+                    T.let(
+                      :body_work,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Synthetic oil
+                  SYNTHETIC_OIL =
+                    T.let(
+                      :synthetic_oil,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Lamps
+                  LAMPS =
+                    T.let(
+                      :lamps,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wipers
+                  WIPERS =
+                    T.let(
+                      :wipers,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Hoses
+                  HOSES =
+                    T.let(
+                      :hoses,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tire-related services, such as wheel balancing and valve stems
+                  TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM =
+                    T.let(
+                      :tire_related_wheel_balance_valve_stem,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Service package
+                  SERVICE_PACKAGE =
+                    T.let(
+                      :service_package,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle parking
+                  VEHICLE_PARKING =
+                    T.let(
+                      :vehicle_parking,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Truck tank cleaning
+                  TRUCK_TANK_CLEANING =
+                    T.let(
+                      :truck_tank_cleaning,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other lubricants
+                  OTHER_LUBRICANTS =
+                    T.let(
+                      :other_lubricants,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Injected vehicle fuel additives or treatment
+                  VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED =
+                    T.let(
+                      :vehicle_fuel_additives_treatment_injected,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle rental
+                  VEHICLE_RENTAL =
+                    T.let(
+                      :vehicle_rental,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Air filter
+                  AIR_FILTER =
+                    T.let(
+                      :air_filter,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle preparation
+                  VEHICLE_PREPARATION =
+                    T.let(
+                      :vehicle_preparation,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Fuel system
+                  FUEL_SYSTEM =
+                    T.let(
+                      :fuel_system,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous vehicle products and services
+                  MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES =
+                    T.let(
+                      :miscellaneous_vehicle_products_services,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General dispensed beverage
+                  GENERAL_DISPENSED_BEVERAGE =
+                    T.let(
+                      :general_dispensed_beverage,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Hot dispensed beverages
+                  HOT_DISPENSED_BEVERAGES =
+                    T.let(
+                      :hot_dispensed_beverages,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cold dispensed beverages
+                  COLD_DISPENSED_BEVERAGES =
+                    T.let(
+                      :cold_dispensed_beverages,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Frozen dispensed beverages
+                  FROZEN_DISPENSED_BEVERAGES =
+                    T.let(
+                      :frozen_dispensed_beverages,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other dispensed beverages
+                  OTHER_DISPENSED_BEVERAGES =
+                    T.let(
+                      :other_dispensed_beverages,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General snacks
+                  GENERAL_SNACKS =
+                    T.let(
+                      :general_snacks,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Salty snacks
+                  SALTY_SNACKS =
+                    T.let(
+                      :salty_snacks,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Alternative snacks
+                  ALTERNATIVE_SNACKS =
+                    T.let(
+                      :alternative_snacks,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged sweet snacks
+                  SWEET_SNACKS_PACKAGED =
+                    T.let(
+                      :sweet_snacks_packaged,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General candy
+                  GENERAL_CANDY =
+                    T.let(
+                      :general_candy,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Fluid milk products
+                  FLUID_MILK_PRODUCTS =
+                    T.let(
+                      :fluid_milk_products,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged ice cream and novelties
+                  PACKAGED_ICE_CREAM_NOVELTIES =
+                    T.let(
+                      :packaged_ice_cream_novelties,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other dairy
+                  OTHER_DAIRY =
+                    T.let(
+                      :other_dairy,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Edible groceries
+                  GROCERIES_EDIBLE =
+                    T.let(
+                      :groceries_edible,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Non-edible groceries
+                  GROCERIES_NON_EDIBLE =
+                    T.let(
+                      :groceries_non_edible,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Perishable groceries
+                  GROCERIES_PERISHABLE =
+                    T.let(
+                      :groceries_perishable,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged bread
+                  BREAD_PACKAGED =
+                    T.let(
+                      :bread_packaged,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Frozen foods
+                  FROZEN_FOODS =
+                    T.let(
+                      :frozen_foods,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General alcohol
+                  GENERAL_ALCOHOL =
+                    T.let(
+                      :general_alcohol,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Non-alcoholic beer
+                  BEER_NON_ALCOHOLIC =
+                    T.let(
+                      :beer_non_alcoholic,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wine
+                  WINE =
+                    T.let(
+                      :wine,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Liquor
+                  LIQUOR =
+                    T.let(
+                      :liquor,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General deli
+                  GENERAL_DELI =
+                    T.let(
+                      :general_deli,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged sandwiches and deli products
+                  PACKAGED_SANDWICHES_DELI_PRODUCTS =
+                    T.let(
+                      :packaged_sandwiches_deli_products,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Prepared foods
+                  PREPARED_FOODS =
+                    T.let(
+                      :prepared_foods,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Deli items
+                  DELI_ITEMS =
+                    T.let(
+                      :deli_items,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General food service
+                  GENERAL_FOODSERVICE =
+                    T.let(
+                      :general_foodservice,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General lottery
+                  GENERAL_LOTTERY =
+                    T.let(
+                      :general_lottery,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Instant lottery
+                  LOTTERY_INSTANT =
+                    T.let(
+                      :lottery_instant,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Online lottery
+                  LOTTERY_ONLINE =
+                    T.let(
+                      :lottery_online,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other lottery
+                  LOTTERY_OTHER =
+                    T.let(
+                      :lottery_other,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General money order
+                  GENERAL_MONEY_ORDER =
+                    T.let(
+                      :general_money_order,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vendor payment money order
+                  MONEY_ORDER_VENDOR_PAYMENT =
+                    T.let(
+                      :money_order_vendor_payment,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Payroll check money order
+                  MONEY_ORDER_PAYROLL_CHECK =
+                    T.let(
+                      :money_order_payroll_check,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Gift certificate money order
+                  MONEY_ORDER_GIFT_CERTIFICATE =
+                    T.let(
+                      :money_order_gift_certificate,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Refund check money order
+                  MONEY_ORDER_REFUND_CHECK =
+                    T.let(
+                      :money_order_refund_check,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Official check money order
+                  MONEY_ORDER_OFFICIAL_CHECK =
+                    T.let(
+                      :money_order_official_check,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Rebate check money order
+                  MONEY_ORDER_REBATE_CHECK =
+                    T.let(
+                      :money_order_rebate_check,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Dividend check money order
+                  MONEY_ORDER_DIVIDEND_CHECK =
+                    T.let(
+                      :money_order_dividend_check,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Utility check money order
+                  MONEY_ORDER_UTILITY_CHECK =
+                    T.let(
+                      :money_order_utility_check,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General store service
+                  GENERAL_STORE_SERVICE =
+                    T.let(
+                      :general_store_service,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Home delivery
+                  HOME_DELIVERY =
+                    T.let(
+                      :home_delivery,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Prepaid card purchase
+                  PREPAID_CARDS_PURCHASE =
+                    T.let(
+                      :prepaid_cards_purchase,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Prepaid card activation or recharge
+                  PREPAID_CARDS_ACTIVATION_RECHARGE =
+                    T.let(
+                      :prepaid_cards_activation_recharge,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Membership or loyalty
+                  MEMBERSHIP_LOYALTY =
+                    T.let(
+                      :membership_loyalty,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General publications
+                  GENERAL_PUBLICATIONS =
+                    T.let(
+                      :general_publications,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # PIN activation of a prepaid card
+                  PIN_ACTIVATE_PREPAID_CARD =
+                    T.let(
+                      :pin_activate_prepaid_card,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # PIN return of a prepaid card
+                  PIN_RETURN_PREPAID_CARD =
+                    T.let(
+                      :pin_return_prepaid_card,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Enable device or handset unlock
+                  ENABLE_DEVICE_HANDSET_UNLOCK =
+                    T.let(
+                      :enable_device_handset_unlock,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Disable device or handset lock
+                  DISABLE_DEVICE_HANDSET_LOCK =
+                    T.let(
+                      :disable_device_handset_lock,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Third-party prepaid card activation
+                  THIRD_PARTY_PREPAID_CARD_ACTIVATE =
+                    T.let(
+                      :third_party_prepaid_card_activate,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Third-party prepaid card reload
+                  THIRD_PARTY_PREPAID_CARD_RELOAD =
+                    T.let(
+                      :third_party_prepaid_card_reload,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Financial prepaid card activation
+                  FINANCIAL_PREPAID_CARD_ACTIVATE =
+                    T.let(
+                      :financial_prepaid_card_activate,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Financial prepaid card reload
+                  FINANCIAL_PREPAID_CARD_RELOAD =
+                    T.let(
+                      :financial_prepaid_card_reload,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Proprietary prepaid card activation
+                  PROPRIETARY_PREPAID_CARD_ACTIVATE =
+                    T.let(
+                      :proprietary_prepaid_card_activate,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Proprietary prepaid card reload
+                  PROPRIETARY_PREPAID_CARD_RELOAD =
+                    T.let(
+                      :proprietary_prepaid_card_reload,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General purpose card activation
+                  GENERAL_PURPOSE_ACTIVATE =
+                    T.let(
+                      :general_purpose_activate,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General purpose card reload
+                  GENERAL_PURPOSE_RELOAD =
+                    T.let(
+                      :general_purpose_reload,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Real-time recharge
+                  REAL_TIME_RECHARGE =
+                    T.let(
+                      :real_time_recharge,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wireless real-time recharge
+                  WIRELESS_REAL_TIME_RECHARGE =
+                    T.let(
+                      :wireless_real_time_recharge,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Single payee bill pay
+                  SINGLE_PAYEE_BILL_PAY =
+                    T.let(
+                      :single_payee_bill_pay,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Multiple payee bill pay
+                  MULTIPLE_PAYEE_BILL_PAY =
+                    T.let(
+                      :multiple_payee_bill_pay,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged diesel exhaust fluid
+                  PACKAGED_DIESEL_EXHAUST_FLUID =
+                    T.let(
+                      :packaged_diesel_exhaust_fluid,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged B99 biodiesel
+                  PACKAGED_B99 =
+                    T.let(
+                      :packaged_b99,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged B100 biodiesel
+                  PACKAGED_B100 =
+                    T.let(
+                      :packaged_b100,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged additive
+                  PACKAGED_ADDITIVE =
+                    T.let(
+                      :packaged_additive,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged kerosene
+                  PACKAGED_KEROSENE =
+                    T.let(
+                      :packaged_kerosene,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged propane
+                  PACKAGED_PROPANE =
+                    T.let(
+                      :packaged_propane,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous packaged fuels
+                  MISCELLANEOUS_PACKAGED_FUELS =
+                    T.let(
+                      :miscellaneous_packaged_fuels,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Marine service
+                  MARINE_SERVICE =
+                    T.let(
+                      :marine_service,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Marine labor
+                  MARINE_LABOR =
+                    T.let(
+                      :marine_labor,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Marine work order
+                  MARINE_WORK_ORDER =
+                    T.let(
+                      :marine_work_order,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Launch fee
+                  LAUNCH_FEE =
+                    T.let(
+                      :launch_fee,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Slip rental
+                  SLIP_RENTAL =
+                    T.let(
+                      :slip_rental,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous marine products and services
+                  MISCELLANEOUS_MARINE_PRODUCTS_SERVICES =
+                    T.let(
+                      :miscellaneous_marine_products_services,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Scales
+                  SCALES =
+                    T.let(
+                      :scales,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Shower
+                  SHOWER =
+                    T.let(
+                      :shower,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tire repair
+                  TIRE_REPAIR =
+                    T.let(
+                      :tire_repair,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Lodging
+                  LODGING =
+                    T.let(
+                      :lodging,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wash out
+                  WASH_OUT =
+                    T.let(
+                      :wash_out,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Trailer wash
+                  TRAILER_WASH =
+                    T.let(
+                      :trailer_wash,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Recreational vehicle dump fee
+                  RECREATIONAL_VEHICLE_DUMP_FEE =
+                    T.let(
+                      :recreational_vehicle_dump_fee,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Electric vehicle charging fee
+                  ELECTRIC_VEHICLE_CHARGING_FEE =
+                    T.let(
+                      :electric_vehicle_charging_fee,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Electric vehicle battery exchanges
+                  ELECTRIC_VEHICLE_BATTERY_EXCHANGES =
+                    T.let(
+                      :electric_vehicle_battery_exchanges,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Toll payments
+                  TOLL_PAYMENTS =
+                    T.let(
+                      :toll_payments,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Self service car wash
+                  SELF_SERVICE_CAR_WASH =
+                    T.let(
+                      :self_service_car_wash,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Car care and detailing
+                  CAR_CARE_DETAILING =
+                    T.let(
+                      :car_care_detailing,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cannabidiol
+                  CANNABIDIOL =
+                    T.let(
+                      :cannabidiol,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Discount
+                  DISCOUNT =
+                    T.let(
+                      :discount,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Coupon
+                  COUPON =
+                    T.let(
+                      :coupon,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Instant lottery pay out
+                  LOTTERY_PAY_OUT_INSTANT =
+                    T.let(
+                      :lottery_pay_out_instant,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Online lottery pay out
+                  LOTTERY_PAY_OUT_ONLINE =
+                    T.let(
+                      :lottery_pay_out_online,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other lottery pay out
+                  LOTTERY_PAY_OUT_OTHER =
+                    T.let(
+                      :lottery_pay_out_other,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Split tender
+                  SPLIT_TENDER =
+                    T.let(
+                      :split_tender,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tax discount or forgiven tax
+                  TAX_DISCOUNT_FORGIVEN =
+                    T.let(
+                      :tax_discount_forgiven,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Local discount
+                  LOCAL_DISCOUNT =
+                    T.let(
+                      :local_discount,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Point-of-sale loyalty reserved discount
+                  POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT =
+                    T.let(
+                      :point_of_sale_loyalty_reserved_discount,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Bottle deposit refund
+                  BOTTLE_DEPOSIT_REFUND =
+                    T.let(
+                      :bottle_deposit_refund,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous negative administrative item
+                  MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE =
+                    T.let(
+                      :miscellaneous_negative_administrative,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tax
+                  TAX =
+                    T.let(
+                      :tax,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cash back
+                  CASH_BACK =
+                    T.let(
+                      :cash_back,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cash back fee
+                  CASH_BACK_FEE =
+                    T.let(
+                      :cash_back_fee,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Fee
+                  FEE =
+                    T.let(
+                      :fee,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous aviation tax
+                  MISCELLANEOUS_AVIATION_TAX =
+                    T.let(
+                      :miscellaneous_aviation_tax,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Canadian Goods and Services Tax, Harmonized Sales Tax, or value-added tax
+                  CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX =
+                    T.let(
+                      :canadian_goods_and_services_tax_or_harmonized_sales_tax_or_value_added_tax,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Canadian Provincial Sales Tax, Quebec Sales Tax, or value-added tax
+                  CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX =
+                    T.let(
+                      :canadian_provincial_sales_tax_or_quebec_sales_tax_or_value_added_tax,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Canadian SWT rate
+                  SWT_RATE_CANADIAN =
+                    T.let(
+                      :swt_rate_canadian,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Jet fuel federal excise tax
+                  JET_FEDERAL_EXCISE_TAX =
+                    T.let(
+                      :jet_federal_excise_tax,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aviation gasoline federal excise tax
+                  AVIATION_GASOLINE_FEDERAL_EXCISE_TAX =
+                    T.let(
+                      :aviation_gasoline_federal_excise_tax,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Charity
+                  CHARITY =
+                    T.let(
+                      :charity,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Gratuity
+                  GRATUITY =
+                    T.let(
+                      :gratuity,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Bottle deposit
+                  BOTTLE_DEPOSIT =
+                    T.let(
+                      :bottle_deposit,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous administrative item
+                  MISCELLANEOUS_ADMINISTRATIVE =
+                    T.let(
+                      :miscellaneous_administrative,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General merchandise
+                  GENERAL_MERCHANDISE =
+                    T.let(
+                      :general_merchandise,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General ice
+                  GENERAL_ICE =
+                    T.let(
+                      :general_ice,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General tobacco
+                  GENERAL_TOBACCO =
+                    T.let(
+                      :general_tobacco,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cigarettes
+                  CIGARETTES =
+                    T.let(
+                      :cigarettes,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other tobacco
+                  TOBACCO_OTHER =
+                    T.let(
+                      :tobacco_other,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General packaged beverage
+                  GENERAL_PACKAGED_BEVERAGE =
+                    T.let(
+                      :general_packaged_beverage,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Non-alcoholic packaged beverages
+                  PACKAGED_BEVERAGES_NON_ALCOHOLIC =
+                    T.let(
+                      :packaged_beverages_non_alcoholic,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged juice
+                  PACKAGED_JUICE =
+                    T.let(
+                      :packaged_juice,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other packaged beverages
+                  OTHER_PACKAGED_BEVERAGES =
+                    T.let(
+                      :other_packaged_beverages,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Unknown
+                  UNKNOWN =
+                    T.let(
+                      :unknown,
+                      Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  sig do
+                    override.returns(
+                      T::Array[
+                        Increase::CardPayment::Element::CardAuthorization::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                      ]
+                    )
+                  end
+                  def self.values
+                  end
                 end
               end
 
@@ -7234,6 +8816,18 @@ module Increase
                 sig { returns(T.nilable(String)) }
                 attr_accessor :driver_or_vehicle_identifier
 
+                # The non-fuel products and services in the purchase, as reported by the merchant.
+                sig do
+                  returns(
+                    T.nilable(
+                      T::Array[
+                        Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                      ]
+                    )
+                  )
+                end
+                attr_accessor :non_fuel_product_codes
+
                 # The odometer reading entered at the terminal.
                 sig { returns(T.nilable(Integer)) }
                 attr_accessor :odometer_reading
@@ -7244,12 +8838,20 @@ module Increase
                 sig do
                   params(
                     driver_or_vehicle_identifier: T.nilable(String),
+                    non_fuel_product_codes:
+                      T.nilable(
+                        T::Array[
+                          Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::OrSymbol
+                        ]
+                      ),
                     odometer_reading: T.nilable(Integer)
                   ).returns(T.attached_class)
                 end
                 def self.new(
                   # The driver or vehicle identifier entered at the terminal.
                   driver_or_vehicle_identifier:,
+                  # The non-fuel products and services in the purchase, as reported by the merchant.
+                  non_fuel_product_codes:,
                   # The odometer reading entered at the terminal.
                   odometer_reading:
                 )
@@ -7259,11 +8861,1573 @@ module Increase
                   override.returns(
                     {
                       driver_or_vehicle_identifier: T.nilable(String),
+                      non_fuel_product_codes:
+                        T.nilable(
+                          T::Array[
+                            Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                          ]
+                        ),
                       odometer_reading: T.nilable(Integer)
                     }
                   )
                 end
                 def to_hash
+                end
+
+                module NonFuelProductCode
+                  extend Increase::Internal::Type::Enum
+
+                  TaggedSymbol =
+                    T.type_alias do
+                      T.all(
+                        Symbol,
+                        Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode
+                      )
+                    end
+                  OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                  # Motor oil
+                  MOTOR_OIL =
+                    T.let(
+                      :motor_oil,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Oil change
+                  OIL_CHANGE =
+                    T.let(
+                      :oil_change,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Engine service
+                  ENGINE_SERVICE =
+                    T.let(
+                      :engine_service,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Transmission service
+                  TRANSMISSION_SERVICE =
+                    T.let(
+                      :transmission_service,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Brake service
+                  BRAKE_SERVICE =
+                    T.let(
+                      :brake_service,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Repairs
+                  REPAIRS =
+                    T.let(
+                      :repairs,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tires, batteries, and accessories
+                  TIRES_BATTERIES_AND_ACCESSORIES =
+                    T.let(
+                      :tires_batteries_and_accessories,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tires
+                  TIRES =
+                    T.let(
+                      :tires,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Batteries
+                  BATTERIES =
+                    T.let(
+                      :batteries,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle accessories
+                  VEHICLE_ACCESSORIES =
+                    T.let(
+                      :vehicle_accessories,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle glass
+                  VEHICLE_GLASS =
+                    T.let(
+                      :vehicle_glass,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Car wash
+                  CAR_WASH =
+                    T.let(
+                      :car_wash,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # De-icing
+                  DE_ICING =
+                    T.let(
+                      :de_icing,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Auxiliary power unit or aircraft jump seat
+                  AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT =
+                    T.let(
+                      :auxiliary_power_unit_or_aircraft_jump_seat,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Hangar fee
+                  HANGAR_FEE =
+                    T.let(
+                      :hangar_fee,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Landing fee
+                  LANDING_FEE =
+                    T.let(
+                      :landing_fee,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Ramp fees
+                  RAMP_FEES =
+                    T.let(
+                      :ramp_fees,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Call out fee
+                  CALL_OUT_FEE =
+                    T.let(
+                      :call_out_fee,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft rental
+                  AIRCRAFT_RENTAL =
+                    T.let(
+                      :aircraft_rental,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Instruction fee
+                  INSTRUCTION_FEE =
+                    T.let(
+                      :instruction_fee,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous aviation products and services
+                  MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES =
+                    T.let(
+                      :miscellaneous_aviation_products_services,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Flight planning fees
+                  FLIGHT_PLANNING_FEES =
+                    T.let(
+                      :flight_planning_fees,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Weather fees
+                  WEATHER_FEES =
+                    T.let(
+                      :weather_fees,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Charter fee
+                  CHARTER_FEE =
+                    T.let(
+                      :charter_fee,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft ground hauling
+                  AIRCRAFT_GROUND_HAULING =
+                    T.let(
+                      :aircraft_ground_hauling,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Communication fee
+                  COMMUNICATION_FEE =
+                    T.let(
+                      :communication_fee,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft cleaning
+                  AIRCRAFT_CLEANING =
+                    T.let(
+                      :aircraft_cleaning,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cargo handling
+                  CARGO_HANDLING =
+                    T.let(
+                      :cargo_handling,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft accessories
+                  AIRCRAFT_ACCESSORIES =
+                    T.let(
+                      :aircraft_accessories,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Avionics
+                  AVIONICS =
+                    T.let(
+                      :avionics,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft maintenance
+                  AIRCRAFT_MAINTENANCE =
+                    T.let(
+                      :aircraft_maintenance,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft fuel additive
+                  AIRCRAFT_FUEL_ADDITIVE =
+                    T.let(
+                      :aircraft_fuel_additive,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Catering
+                  CATERING =
+                    T.let(
+                      :catering,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General health and beauty care
+                  GENERAL_HEALTH_BEAUTY_CARE =
+                    T.let(
+                      :general_health_beauty_care,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General grocery
+                  GENERAL_GROCERY =
+                    T.let(
+                      :general_grocery,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Soda
+                  SODA =
+                    T.let(
+                      :soda,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Alcoholic beer
+                  BEER_ALCOHOLIC =
+                    T.let(
+                      :beer_alcoholic,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General dairy
+                  GENERAL_DAIRY =
+                    T.let(
+                      :general_dairy,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous
+                  MISCELLANEOUS =
+                    T.let(
+                      :miscellaneous,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Sales tax
+                  SALES_TAX =
+                    T.let(
+                      :sales_tax,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Storage
+                  STORAGE =
+                    T.let(
+                      :storage,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft ground power unit
+                  AIRCRAFT_GROUND_POWER_UNIT =
+                    T.let(
+                      :aircraft_ground_power_unit,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft labor
+                  AIRCRAFT_LABOR =
+                    T.let(
+                      :aircraft_labor,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft work order
+                  AIRCRAFT_WORK_ORDER =
+                    T.let(
+                      :aircraft_work_order,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft service
+                  AIRCRAFT_SERVICE =
+                    T.let(
+                      :aircraft_service,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Transportation
+                  TRANSPORTATION =
+                    T.let(
+                      :transportation,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Flight plans and weather brief
+                  FLIGHT_PLANS_WEATHER_BRIEF =
+                    T.let(
+                      :flight_plans_weather_brief,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Pilot supplies
+                  PILOT_SUPPLIES =
+                    T.let(
+                      :pilot_supplies,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft parking fees
+                  AIRCRAFT_PARKING_FEES =
+                    T.let(
+                      :aircraft_parking_fees,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft tie down fees
+                  AIRCRAFT_TIE_DOWN_FEES =
+                    T.let(
+                      :aircraft_tie_down_fees,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft sanitation fees
+                  AIRCRAFT_SANITATION_FEES =
+                    T.let(
+                      :aircraft_sanitation_fees,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft parts
+                  AIRCRAFT_PARTS =
+                    T.let(
+                      :aircraft_parts,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Oxygen
+                  OXYGEN =
+                    T.let(
+                      :oxygen,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # De-fuel
+                  DE_FUEL =
+                    T.let(
+                      :de_fuel,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Re-service
+                  RE_SERVICE =
+                    T.let(
+                      :re_service,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Static dissipater additive
+                  STATIC_DISSIPATER_ADDITIVE =
+                    T.let(
+                      :static_dissipater_additive,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Corrosion inhibitor
+                  CORROSION_INHIBITOR =
+                    T.let(
+                      :corrosion_inhibitor,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Airport fees
+                  AIRPORT_FEES =
+                    T.let(
+                      :airport_fees,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Overtime fees
+                  OVERTIME_FEES =
+                    T.let(
+                      :overtime_fees,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # IT bladder
+                  IT_BLADDER =
+                    T.let(
+                      :it_bladder,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Ground equipment service fees
+                  GROUND_EQUIPMENT_SERVICE_FEES =
+                    T.let(
+                      :ground_equipment_service_fees,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Secure fees
+                  SECURE_FEES =
+                    T.let(
+                      :secure_fees,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Flow fee
+                  FLOW_FEE =
+                    T.let(
+                      :flow_fee,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General automotive merchandise
+                  GENERAL_AUTOMOTIVE_MERCHANDISE =
+                    T.let(
+                      :general_automotive_merchandise,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Oil filter
+                  OIL_FILTER =
+                    T.let(
+                      :oil_filter,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Work order
+                  WORK_ORDER =
+                    T.let(
+                      :work_order,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Antifreeze
+                  ANTI_FREEZE =
+                    T.let(
+                      :anti_freeze,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Washer fluid
+                  WASHER_FLUID =
+                    T.let(
+                      :washer_fluid,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Brake fluid
+                  BRAKE_FLUID =
+                    T.let(
+                      :brake_fluid,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Federal excise tax on tires
+                  FEDERAL_EXCISE_TAX_TIRES =
+                    T.let(
+                      :federal_excise_tax_tires,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tire rotation
+                  TIRE_ROTATION =
+                    T.let(
+                      :tire_rotation,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Lube
+                  LUBE =
+                    T.let(
+                      :lube,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Inspection
+                  INSPECTION =
+                    T.let(
+                      :inspection,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Labor
+                  LABOR =
+                    T.let(
+                      :labor,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Towing
+                  TOWING =
+                    T.let(
+                      :towing,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Road service
+                  ROAD_SERVICE =
+                    T.let(
+                      :road_service,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle parts
+                  VEHICLE_PARTS =
+                    T.let(
+                      :vehicle_parts,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Preventative maintenance
+                  PREVENTATIVE_MAINTENANCE =
+                    T.let(
+                      :preventative_maintenance,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Air conditioning service
+                  AIR_CONDITIONING_SERVICE =
+                    T.let(
+                      :air_conditioning_service,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Exhaust service
+                  EXHAUST_SERVICE =
+                    T.let(
+                      :exhaust_service,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Body work
+                  BODY_WORK =
+                    T.let(
+                      :body_work,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Synthetic oil
+                  SYNTHETIC_OIL =
+                    T.let(
+                      :synthetic_oil,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Lamps
+                  LAMPS =
+                    T.let(
+                      :lamps,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wipers
+                  WIPERS =
+                    T.let(
+                      :wipers,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Hoses
+                  HOSES =
+                    T.let(
+                      :hoses,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tire-related services, such as wheel balancing and valve stems
+                  TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM =
+                    T.let(
+                      :tire_related_wheel_balance_valve_stem,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Service package
+                  SERVICE_PACKAGE =
+                    T.let(
+                      :service_package,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle parking
+                  VEHICLE_PARKING =
+                    T.let(
+                      :vehicle_parking,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Truck tank cleaning
+                  TRUCK_TANK_CLEANING =
+                    T.let(
+                      :truck_tank_cleaning,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other lubricants
+                  OTHER_LUBRICANTS =
+                    T.let(
+                      :other_lubricants,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Injected vehicle fuel additives or treatment
+                  VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED =
+                    T.let(
+                      :vehicle_fuel_additives_treatment_injected,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle rental
+                  VEHICLE_RENTAL =
+                    T.let(
+                      :vehicle_rental,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Air filter
+                  AIR_FILTER =
+                    T.let(
+                      :air_filter,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle preparation
+                  VEHICLE_PREPARATION =
+                    T.let(
+                      :vehicle_preparation,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Fuel system
+                  FUEL_SYSTEM =
+                    T.let(
+                      :fuel_system,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous vehicle products and services
+                  MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES =
+                    T.let(
+                      :miscellaneous_vehicle_products_services,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General dispensed beverage
+                  GENERAL_DISPENSED_BEVERAGE =
+                    T.let(
+                      :general_dispensed_beverage,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Hot dispensed beverages
+                  HOT_DISPENSED_BEVERAGES =
+                    T.let(
+                      :hot_dispensed_beverages,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cold dispensed beverages
+                  COLD_DISPENSED_BEVERAGES =
+                    T.let(
+                      :cold_dispensed_beverages,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Frozen dispensed beverages
+                  FROZEN_DISPENSED_BEVERAGES =
+                    T.let(
+                      :frozen_dispensed_beverages,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other dispensed beverages
+                  OTHER_DISPENSED_BEVERAGES =
+                    T.let(
+                      :other_dispensed_beverages,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General snacks
+                  GENERAL_SNACKS =
+                    T.let(
+                      :general_snacks,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Salty snacks
+                  SALTY_SNACKS =
+                    T.let(
+                      :salty_snacks,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Alternative snacks
+                  ALTERNATIVE_SNACKS =
+                    T.let(
+                      :alternative_snacks,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged sweet snacks
+                  SWEET_SNACKS_PACKAGED =
+                    T.let(
+                      :sweet_snacks_packaged,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General candy
+                  GENERAL_CANDY =
+                    T.let(
+                      :general_candy,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Fluid milk products
+                  FLUID_MILK_PRODUCTS =
+                    T.let(
+                      :fluid_milk_products,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged ice cream and novelties
+                  PACKAGED_ICE_CREAM_NOVELTIES =
+                    T.let(
+                      :packaged_ice_cream_novelties,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other dairy
+                  OTHER_DAIRY =
+                    T.let(
+                      :other_dairy,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Edible groceries
+                  GROCERIES_EDIBLE =
+                    T.let(
+                      :groceries_edible,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Non-edible groceries
+                  GROCERIES_NON_EDIBLE =
+                    T.let(
+                      :groceries_non_edible,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Perishable groceries
+                  GROCERIES_PERISHABLE =
+                    T.let(
+                      :groceries_perishable,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged bread
+                  BREAD_PACKAGED =
+                    T.let(
+                      :bread_packaged,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Frozen foods
+                  FROZEN_FOODS =
+                    T.let(
+                      :frozen_foods,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General alcohol
+                  GENERAL_ALCOHOL =
+                    T.let(
+                      :general_alcohol,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Non-alcoholic beer
+                  BEER_NON_ALCOHOLIC =
+                    T.let(
+                      :beer_non_alcoholic,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wine
+                  WINE =
+                    T.let(
+                      :wine,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Liquor
+                  LIQUOR =
+                    T.let(
+                      :liquor,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General deli
+                  GENERAL_DELI =
+                    T.let(
+                      :general_deli,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged sandwiches and deli products
+                  PACKAGED_SANDWICHES_DELI_PRODUCTS =
+                    T.let(
+                      :packaged_sandwiches_deli_products,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Prepared foods
+                  PREPARED_FOODS =
+                    T.let(
+                      :prepared_foods,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Deli items
+                  DELI_ITEMS =
+                    T.let(
+                      :deli_items,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General food service
+                  GENERAL_FOODSERVICE =
+                    T.let(
+                      :general_foodservice,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General lottery
+                  GENERAL_LOTTERY =
+                    T.let(
+                      :general_lottery,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Instant lottery
+                  LOTTERY_INSTANT =
+                    T.let(
+                      :lottery_instant,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Online lottery
+                  LOTTERY_ONLINE =
+                    T.let(
+                      :lottery_online,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other lottery
+                  LOTTERY_OTHER =
+                    T.let(
+                      :lottery_other,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General money order
+                  GENERAL_MONEY_ORDER =
+                    T.let(
+                      :general_money_order,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vendor payment money order
+                  MONEY_ORDER_VENDOR_PAYMENT =
+                    T.let(
+                      :money_order_vendor_payment,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Payroll check money order
+                  MONEY_ORDER_PAYROLL_CHECK =
+                    T.let(
+                      :money_order_payroll_check,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Gift certificate money order
+                  MONEY_ORDER_GIFT_CERTIFICATE =
+                    T.let(
+                      :money_order_gift_certificate,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Refund check money order
+                  MONEY_ORDER_REFUND_CHECK =
+                    T.let(
+                      :money_order_refund_check,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Official check money order
+                  MONEY_ORDER_OFFICIAL_CHECK =
+                    T.let(
+                      :money_order_official_check,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Rebate check money order
+                  MONEY_ORDER_REBATE_CHECK =
+                    T.let(
+                      :money_order_rebate_check,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Dividend check money order
+                  MONEY_ORDER_DIVIDEND_CHECK =
+                    T.let(
+                      :money_order_dividend_check,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Utility check money order
+                  MONEY_ORDER_UTILITY_CHECK =
+                    T.let(
+                      :money_order_utility_check,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General store service
+                  GENERAL_STORE_SERVICE =
+                    T.let(
+                      :general_store_service,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Home delivery
+                  HOME_DELIVERY =
+                    T.let(
+                      :home_delivery,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Prepaid card purchase
+                  PREPAID_CARDS_PURCHASE =
+                    T.let(
+                      :prepaid_cards_purchase,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Prepaid card activation or recharge
+                  PREPAID_CARDS_ACTIVATION_RECHARGE =
+                    T.let(
+                      :prepaid_cards_activation_recharge,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Membership or loyalty
+                  MEMBERSHIP_LOYALTY =
+                    T.let(
+                      :membership_loyalty,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General publications
+                  GENERAL_PUBLICATIONS =
+                    T.let(
+                      :general_publications,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # PIN activation of a prepaid card
+                  PIN_ACTIVATE_PREPAID_CARD =
+                    T.let(
+                      :pin_activate_prepaid_card,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # PIN return of a prepaid card
+                  PIN_RETURN_PREPAID_CARD =
+                    T.let(
+                      :pin_return_prepaid_card,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Enable device or handset unlock
+                  ENABLE_DEVICE_HANDSET_UNLOCK =
+                    T.let(
+                      :enable_device_handset_unlock,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Disable device or handset lock
+                  DISABLE_DEVICE_HANDSET_LOCK =
+                    T.let(
+                      :disable_device_handset_lock,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Third-party prepaid card activation
+                  THIRD_PARTY_PREPAID_CARD_ACTIVATE =
+                    T.let(
+                      :third_party_prepaid_card_activate,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Third-party prepaid card reload
+                  THIRD_PARTY_PREPAID_CARD_RELOAD =
+                    T.let(
+                      :third_party_prepaid_card_reload,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Financial prepaid card activation
+                  FINANCIAL_PREPAID_CARD_ACTIVATE =
+                    T.let(
+                      :financial_prepaid_card_activate,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Financial prepaid card reload
+                  FINANCIAL_PREPAID_CARD_RELOAD =
+                    T.let(
+                      :financial_prepaid_card_reload,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Proprietary prepaid card activation
+                  PROPRIETARY_PREPAID_CARD_ACTIVATE =
+                    T.let(
+                      :proprietary_prepaid_card_activate,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Proprietary prepaid card reload
+                  PROPRIETARY_PREPAID_CARD_RELOAD =
+                    T.let(
+                      :proprietary_prepaid_card_reload,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General purpose card activation
+                  GENERAL_PURPOSE_ACTIVATE =
+                    T.let(
+                      :general_purpose_activate,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General purpose card reload
+                  GENERAL_PURPOSE_RELOAD =
+                    T.let(
+                      :general_purpose_reload,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Real-time recharge
+                  REAL_TIME_RECHARGE =
+                    T.let(
+                      :real_time_recharge,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wireless real-time recharge
+                  WIRELESS_REAL_TIME_RECHARGE =
+                    T.let(
+                      :wireless_real_time_recharge,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Single payee bill pay
+                  SINGLE_PAYEE_BILL_PAY =
+                    T.let(
+                      :single_payee_bill_pay,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Multiple payee bill pay
+                  MULTIPLE_PAYEE_BILL_PAY =
+                    T.let(
+                      :multiple_payee_bill_pay,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged diesel exhaust fluid
+                  PACKAGED_DIESEL_EXHAUST_FLUID =
+                    T.let(
+                      :packaged_diesel_exhaust_fluid,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged B99 biodiesel
+                  PACKAGED_B99 =
+                    T.let(
+                      :packaged_b99,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged B100 biodiesel
+                  PACKAGED_B100 =
+                    T.let(
+                      :packaged_b100,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged additive
+                  PACKAGED_ADDITIVE =
+                    T.let(
+                      :packaged_additive,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged kerosene
+                  PACKAGED_KEROSENE =
+                    T.let(
+                      :packaged_kerosene,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged propane
+                  PACKAGED_PROPANE =
+                    T.let(
+                      :packaged_propane,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous packaged fuels
+                  MISCELLANEOUS_PACKAGED_FUELS =
+                    T.let(
+                      :miscellaneous_packaged_fuels,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Marine service
+                  MARINE_SERVICE =
+                    T.let(
+                      :marine_service,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Marine labor
+                  MARINE_LABOR =
+                    T.let(
+                      :marine_labor,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Marine work order
+                  MARINE_WORK_ORDER =
+                    T.let(
+                      :marine_work_order,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Launch fee
+                  LAUNCH_FEE =
+                    T.let(
+                      :launch_fee,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Slip rental
+                  SLIP_RENTAL =
+                    T.let(
+                      :slip_rental,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous marine products and services
+                  MISCELLANEOUS_MARINE_PRODUCTS_SERVICES =
+                    T.let(
+                      :miscellaneous_marine_products_services,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Scales
+                  SCALES =
+                    T.let(
+                      :scales,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Shower
+                  SHOWER =
+                    T.let(
+                      :shower,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tire repair
+                  TIRE_REPAIR =
+                    T.let(
+                      :tire_repair,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Lodging
+                  LODGING =
+                    T.let(
+                      :lodging,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wash out
+                  WASH_OUT =
+                    T.let(
+                      :wash_out,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Trailer wash
+                  TRAILER_WASH =
+                    T.let(
+                      :trailer_wash,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Recreational vehicle dump fee
+                  RECREATIONAL_VEHICLE_DUMP_FEE =
+                    T.let(
+                      :recreational_vehicle_dump_fee,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Electric vehicle charging fee
+                  ELECTRIC_VEHICLE_CHARGING_FEE =
+                    T.let(
+                      :electric_vehicle_charging_fee,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Electric vehicle battery exchanges
+                  ELECTRIC_VEHICLE_BATTERY_EXCHANGES =
+                    T.let(
+                      :electric_vehicle_battery_exchanges,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Toll payments
+                  TOLL_PAYMENTS =
+                    T.let(
+                      :toll_payments,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Self service car wash
+                  SELF_SERVICE_CAR_WASH =
+                    T.let(
+                      :self_service_car_wash,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Car care and detailing
+                  CAR_CARE_DETAILING =
+                    T.let(
+                      :car_care_detailing,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cannabidiol
+                  CANNABIDIOL =
+                    T.let(
+                      :cannabidiol,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Discount
+                  DISCOUNT =
+                    T.let(
+                      :discount,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Coupon
+                  COUPON =
+                    T.let(
+                      :coupon,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Instant lottery pay out
+                  LOTTERY_PAY_OUT_INSTANT =
+                    T.let(
+                      :lottery_pay_out_instant,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Online lottery pay out
+                  LOTTERY_PAY_OUT_ONLINE =
+                    T.let(
+                      :lottery_pay_out_online,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other lottery pay out
+                  LOTTERY_PAY_OUT_OTHER =
+                    T.let(
+                      :lottery_pay_out_other,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Split tender
+                  SPLIT_TENDER =
+                    T.let(
+                      :split_tender,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tax discount or forgiven tax
+                  TAX_DISCOUNT_FORGIVEN =
+                    T.let(
+                      :tax_discount_forgiven,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Local discount
+                  LOCAL_DISCOUNT =
+                    T.let(
+                      :local_discount,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Point-of-sale loyalty reserved discount
+                  POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT =
+                    T.let(
+                      :point_of_sale_loyalty_reserved_discount,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Bottle deposit refund
+                  BOTTLE_DEPOSIT_REFUND =
+                    T.let(
+                      :bottle_deposit_refund,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous negative administrative item
+                  MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE =
+                    T.let(
+                      :miscellaneous_negative_administrative,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tax
+                  TAX =
+                    T.let(
+                      :tax,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cash back
+                  CASH_BACK =
+                    T.let(
+                      :cash_back,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cash back fee
+                  CASH_BACK_FEE =
+                    T.let(
+                      :cash_back_fee,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Fee
+                  FEE =
+                    T.let(
+                      :fee,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous aviation tax
+                  MISCELLANEOUS_AVIATION_TAX =
+                    T.let(
+                      :miscellaneous_aviation_tax,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Canadian Goods and Services Tax, Harmonized Sales Tax, or value-added tax
+                  CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX =
+                    T.let(
+                      :canadian_goods_and_services_tax_or_harmonized_sales_tax_or_value_added_tax,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Canadian Provincial Sales Tax, Quebec Sales Tax, or value-added tax
+                  CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX =
+                    T.let(
+                      :canadian_provincial_sales_tax_or_quebec_sales_tax_or_value_added_tax,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Canadian SWT rate
+                  SWT_RATE_CANADIAN =
+                    T.let(
+                      :swt_rate_canadian,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Jet fuel federal excise tax
+                  JET_FEDERAL_EXCISE_TAX =
+                    T.let(
+                      :jet_federal_excise_tax,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aviation gasoline federal excise tax
+                  AVIATION_GASOLINE_FEDERAL_EXCISE_TAX =
+                    T.let(
+                      :aviation_gasoline_federal_excise_tax,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Charity
+                  CHARITY =
+                    T.let(
+                      :charity,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Gratuity
+                  GRATUITY =
+                    T.let(
+                      :gratuity,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Bottle deposit
+                  BOTTLE_DEPOSIT =
+                    T.let(
+                      :bottle_deposit,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous administrative item
+                  MISCELLANEOUS_ADMINISTRATIVE =
+                    T.let(
+                      :miscellaneous_administrative,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General merchandise
+                  GENERAL_MERCHANDISE =
+                    T.let(
+                      :general_merchandise,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General ice
+                  GENERAL_ICE =
+                    T.let(
+                      :general_ice,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General tobacco
+                  GENERAL_TOBACCO =
+                    T.let(
+                      :general_tobacco,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cigarettes
+                  CIGARETTES =
+                    T.let(
+                      :cigarettes,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other tobacco
+                  TOBACCO_OTHER =
+                    T.let(
+                      :tobacco_other,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General packaged beverage
+                  GENERAL_PACKAGED_BEVERAGE =
+                    T.let(
+                      :general_packaged_beverage,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Non-alcoholic packaged beverages
+                  PACKAGED_BEVERAGES_NON_ALCOHOLIC =
+                    T.let(
+                      :packaged_beverages_non_alcoholic,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged juice
+                  PACKAGED_JUICE =
+                    T.let(
+                      :packaged_juice,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other packaged beverages
+                  OTHER_PACKAGED_BEVERAGES =
+                    T.let(
+                      :other_packaged_beverages,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Unknown
+                  UNKNOWN =
+                    T.let(
+                      :unknown,
+                      Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  sig do
+                    override.returns(
+                      T::Array[
+                        Increase::CardPayment::Element::CardBalanceInquiry::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                      ]
+                    )
+                  end
+                  def self.values
+                  end
                 end
               end
 
@@ -10103,6 +13267,18 @@ module Increase
                 sig { returns(T.nilable(String)) }
                 attr_accessor :driver_or_vehicle_identifier
 
+                # The non-fuel products and services in the purchase, as reported by the merchant.
+                sig do
+                  returns(
+                    T.nilable(
+                      T::Array[
+                        Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                      ]
+                    )
+                  )
+                end
+                attr_accessor :non_fuel_product_codes
+
                 # The odometer reading entered at the terminal.
                 sig { returns(T.nilable(Integer)) }
                 attr_accessor :odometer_reading
@@ -10113,12 +13289,20 @@ module Increase
                 sig do
                   params(
                     driver_or_vehicle_identifier: T.nilable(String),
+                    non_fuel_product_codes:
+                      T.nilable(
+                        T::Array[
+                          Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::OrSymbol
+                        ]
+                      ),
                     odometer_reading: T.nilable(Integer)
                   ).returns(T.attached_class)
                 end
                 def self.new(
                   # The driver or vehicle identifier entered at the terminal.
                   driver_or_vehicle_identifier:,
+                  # The non-fuel products and services in the purchase, as reported by the merchant.
+                  non_fuel_product_codes:,
                   # The odometer reading entered at the terminal.
                   odometer_reading:
                 )
@@ -10128,11 +13312,1573 @@ module Increase
                   override.returns(
                     {
                       driver_or_vehicle_identifier: T.nilable(String),
+                      non_fuel_product_codes:
+                        T.nilable(
+                          T::Array[
+                            Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                          ]
+                        ),
                       odometer_reading: T.nilable(Integer)
                     }
                   )
                 end
                 def to_hash
+                end
+
+                module NonFuelProductCode
+                  extend Increase::Internal::Type::Enum
+
+                  TaggedSymbol =
+                    T.type_alias do
+                      T.all(
+                        Symbol,
+                        Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode
+                      )
+                    end
+                  OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                  # Motor oil
+                  MOTOR_OIL =
+                    T.let(
+                      :motor_oil,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Oil change
+                  OIL_CHANGE =
+                    T.let(
+                      :oil_change,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Engine service
+                  ENGINE_SERVICE =
+                    T.let(
+                      :engine_service,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Transmission service
+                  TRANSMISSION_SERVICE =
+                    T.let(
+                      :transmission_service,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Brake service
+                  BRAKE_SERVICE =
+                    T.let(
+                      :brake_service,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Repairs
+                  REPAIRS =
+                    T.let(
+                      :repairs,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tires, batteries, and accessories
+                  TIRES_BATTERIES_AND_ACCESSORIES =
+                    T.let(
+                      :tires_batteries_and_accessories,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tires
+                  TIRES =
+                    T.let(
+                      :tires,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Batteries
+                  BATTERIES =
+                    T.let(
+                      :batteries,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle accessories
+                  VEHICLE_ACCESSORIES =
+                    T.let(
+                      :vehicle_accessories,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle glass
+                  VEHICLE_GLASS =
+                    T.let(
+                      :vehicle_glass,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Car wash
+                  CAR_WASH =
+                    T.let(
+                      :car_wash,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # De-icing
+                  DE_ICING =
+                    T.let(
+                      :de_icing,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Auxiliary power unit or aircraft jump seat
+                  AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT =
+                    T.let(
+                      :auxiliary_power_unit_or_aircraft_jump_seat,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Hangar fee
+                  HANGAR_FEE =
+                    T.let(
+                      :hangar_fee,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Landing fee
+                  LANDING_FEE =
+                    T.let(
+                      :landing_fee,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Ramp fees
+                  RAMP_FEES =
+                    T.let(
+                      :ramp_fees,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Call out fee
+                  CALL_OUT_FEE =
+                    T.let(
+                      :call_out_fee,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft rental
+                  AIRCRAFT_RENTAL =
+                    T.let(
+                      :aircraft_rental,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Instruction fee
+                  INSTRUCTION_FEE =
+                    T.let(
+                      :instruction_fee,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous aviation products and services
+                  MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES =
+                    T.let(
+                      :miscellaneous_aviation_products_services,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Flight planning fees
+                  FLIGHT_PLANNING_FEES =
+                    T.let(
+                      :flight_planning_fees,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Weather fees
+                  WEATHER_FEES =
+                    T.let(
+                      :weather_fees,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Charter fee
+                  CHARTER_FEE =
+                    T.let(
+                      :charter_fee,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft ground hauling
+                  AIRCRAFT_GROUND_HAULING =
+                    T.let(
+                      :aircraft_ground_hauling,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Communication fee
+                  COMMUNICATION_FEE =
+                    T.let(
+                      :communication_fee,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft cleaning
+                  AIRCRAFT_CLEANING =
+                    T.let(
+                      :aircraft_cleaning,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cargo handling
+                  CARGO_HANDLING =
+                    T.let(
+                      :cargo_handling,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft accessories
+                  AIRCRAFT_ACCESSORIES =
+                    T.let(
+                      :aircraft_accessories,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Avionics
+                  AVIONICS =
+                    T.let(
+                      :avionics,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft maintenance
+                  AIRCRAFT_MAINTENANCE =
+                    T.let(
+                      :aircraft_maintenance,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft fuel additive
+                  AIRCRAFT_FUEL_ADDITIVE =
+                    T.let(
+                      :aircraft_fuel_additive,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Catering
+                  CATERING =
+                    T.let(
+                      :catering,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General health and beauty care
+                  GENERAL_HEALTH_BEAUTY_CARE =
+                    T.let(
+                      :general_health_beauty_care,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General grocery
+                  GENERAL_GROCERY =
+                    T.let(
+                      :general_grocery,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Soda
+                  SODA =
+                    T.let(
+                      :soda,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Alcoholic beer
+                  BEER_ALCOHOLIC =
+                    T.let(
+                      :beer_alcoholic,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General dairy
+                  GENERAL_DAIRY =
+                    T.let(
+                      :general_dairy,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous
+                  MISCELLANEOUS =
+                    T.let(
+                      :miscellaneous,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Sales tax
+                  SALES_TAX =
+                    T.let(
+                      :sales_tax,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Storage
+                  STORAGE =
+                    T.let(
+                      :storage,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft ground power unit
+                  AIRCRAFT_GROUND_POWER_UNIT =
+                    T.let(
+                      :aircraft_ground_power_unit,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft labor
+                  AIRCRAFT_LABOR =
+                    T.let(
+                      :aircraft_labor,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft work order
+                  AIRCRAFT_WORK_ORDER =
+                    T.let(
+                      :aircraft_work_order,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft service
+                  AIRCRAFT_SERVICE =
+                    T.let(
+                      :aircraft_service,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Transportation
+                  TRANSPORTATION =
+                    T.let(
+                      :transportation,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Flight plans and weather brief
+                  FLIGHT_PLANS_WEATHER_BRIEF =
+                    T.let(
+                      :flight_plans_weather_brief,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Pilot supplies
+                  PILOT_SUPPLIES =
+                    T.let(
+                      :pilot_supplies,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft parking fees
+                  AIRCRAFT_PARKING_FEES =
+                    T.let(
+                      :aircraft_parking_fees,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft tie down fees
+                  AIRCRAFT_TIE_DOWN_FEES =
+                    T.let(
+                      :aircraft_tie_down_fees,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft sanitation fees
+                  AIRCRAFT_SANITATION_FEES =
+                    T.let(
+                      :aircraft_sanitation_fees,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft parts
+                  AIRCRAFT_PARTS =
+                    T.let(
+                      :aircraft_parts,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Oxygen
+                  OXYGEN =
+                    T.let(
+                      :oxygen,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # De-fuel
+                  DE_FUEL =
+                    T.let(
+                      :de_fuel,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Re-service
+                  RE_SERVICE =
+                    T.let(
+                      :re_service,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Static dissipater additive
+                  STATIC_DISSIPATER_ADDITIVE =
+                    T.let(
+                      :static_dissipater_additive,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Corrosion inhibitor
+                  CORROSION_INHIBITOR =
+                    T.let(
+                      :corrosion_inhibitor,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Airport fees
+                  AIRPORT_FEES =
+                    T.let(
+                      :airport_fees,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Overtime fees
+                  OVERTIME_FEES =
+                    T.let(
+                      :overtime_fees,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # IT bladder
+                  IT_BLADDER =
+                    T.let(
+                      :it_bladder,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Ground equipment service fees
+                  GROUND_EQUIPMENT_SERVICE_FEES =
+                    T.let(
+                      :ground_equipment_service_fees,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Secure fees
+                  SECURE_FEES =
+                    T.let(
+                      :secure_fees,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Flow fee
+                  FLOW_FEE =
+                    T.let(
+                      :flow_fee,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General automotive merchandise
+                  GENERAL_AUTOMOTIVE_MERCHANDISE =
+                    T.let(
+                      :general_automotive_merchandise,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Oil filter
+                  OIL_FILTER =
+                    T.let(
+                      :oil_filter,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Work order
+                  WORK_ORDER =
+                    T.let(
+                      :work_order,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Antifreeze
+                  ANTI_FREEZE =
+                    T.let(
+                      :anti_freeze,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Washer fluid
+                  WASHER_FLUID =
+                    T.let(
+                      :washer_fluid,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Brake fluid
+                  BRAKE_FLUID =
+                    T.let(
+                      :brake_fluid,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Federal excise tax on tires
+                  FEDERAL_EXCISE_TAX_TIRES =
+                    T.let(
+                      :federal_excise_tax_tires,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tire rotation
+                  TIRE_ROTATION =
+                    T.let(
+                      :tire_rotation,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Lube
+                  LUBE =
+                    T.let(
+                      :lube,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Inspection
+                  INSPECTION =
+                    T.let(
+                      :inspection,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Labor
+                  LABOR =
+                    T.let(
+                      :labor,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Towing
+                  TOWING =
+                    T.let(
+                      :towing,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Road service
+                  ROAD_SERVICE =
+                    T.let(
+                      :road_service,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle parts
+                  VEHICLE_PARTS =
+                    T.let(
+                      :vehicle_parts,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Preventative maintenance
+                  PREVENTATIVE_MAINTENANCE =
+                    T.let(
+                      :preventative_maintenance,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Air conditioning service
+                  AIR_CONDITIONING_SERVICE =
+                    T.let(
+                      :air_conditioning_service,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Exhaust service
+                  EXHAUST_SERVICE =
+                    T.let(
+                      :exhaust_service,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Body work
+                  BODY_WORK =
+                    T.let(
+                      :body_work,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Synthetic oil
+                  SYNTHETIC_OIL =
+                    T.let(
+                      :synthetic_oil,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Lamps
+                  LAMPS =
+                    T.let(
+                      :lamps,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wipers
+                  WIPERS =
+                    T.let(
+                      :wipers,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Hoses
+                  HOSES =
+                    T.let(
+                      :hoses,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tire-related services, such as wheel balancing and valve stems
+                  TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM =
+                    T.let(
+                      :tire_related_wheel_balance_valve_stem,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Service package
+                  SERVICE_PACKAGE =
+                    T.let(
+                      :service_package,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle parking
+                  VEHICLE_PARKING =
+                    T.let(
+                      :vehicle_parking,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Truck tank cleaning
+                  TRUCK_TANK_CLEANING =
+                    T.let(
+                      :truck_tank_cleaning,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other lubricants
+                  OTHER_LUBRICANTS =
+                    T.let(
+                      :other_lubricants,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Injected vehicle fuel additives or treatment
+                  VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED =
+                    T.let(
+                      :vehicle_fuel_additives_treatment_injected,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle rental
+                  VEHICLE_RENTAL =
+                    T.let(
+                      :vehicle_rental,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Air filter
+                  AIR_FILTER =
+                    T.let(
+                      :air_filter,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle preparation
+                  VEHICLE_PREPARATION =
+                    T.let(
+                      :vehicle_preparation,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Fuel system
+                  FUEL_SYSTEM =
+                    T.let(
+                      :fuel_system,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous vehicle products and services
+                  MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES =
+                    T.let(
+                      :miscellaneous_vehicle_products_services,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General dispensed beverage
+                  GENERAL_DISPENSED_BEVERAGE =
+                    T.let(
+                      :general_dispensed_beverage,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Hot dispensed beverages
+                  HOT_DISPENSED_BEVERAGES =
+                    T.let(
+                      :hot_dispensed_beverages,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cold dispensed beverages
+                  COLD_DISPENSED_BEVERAGES =
+                    T.let(
+                      :cold_dispensed_beverages,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Frozen dispensed beverages
+                  FROZEN_DISPENSED_BEVERAGES =
+                    T.let(
+                      :frozen_dispensed_beverages,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other dispensed beverages
+                  OTHER_DISPENSED_BEVERAGES =
+                    T.let(
+                      :other_dispensed_beverages,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General snacks
+                  GENERAL_SNACKS =
+                    T.let(
+                      :general_snacks,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Salty snacks
+                  SALTY_SNACKS =
+                    T.let(
+                      :salty_snacks,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Alternative snacks
+                  ALTERNATIVE_SNACKS =
+                    T.let(
+                      :alternative_snacks,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged sweet snacks
+                  SWEET_SNACKS_PACKAGED =
+                    T.let(
+                      :sweet_snacks_packaged,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General candy
+                  GENERAL_CANDY =
+                    T.let(
+                      :general_candy,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Fluid milk products
+                  FLUID_MILK_PRODUCTS =
+                    T.let(
+                      :fluid_milk_products,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged ice cream and novelties
+                  PACKAGED_ICE_CREAM_NOVELTIES =
+                    T.let(
+                      :packaged_ice_cream_novelties,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other dairy
+                  OTHER_DAIRY =
+                    T.let(
+                      :other_dairy,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Edible groceries
+                  GROCERIES_EDIBLE =
+                    T.let(
+                      :groceries_edible,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Non-edible groceries
+                  GROCERIES_NON_EDIBLE =
+                    T.let(
+                      :groceries_non_edible,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Perishable groceries
+                  GROCERIES_PERISHABLE =
+                    T.let(
+                      :groceries_perishable,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged bread
+                  BREAD_PACKAGED =
+                    T.let(
+                      :bread_packaged,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Frozen foods
+                  FROZEN_FOODS =
+                    T.let(
+                      :frozen_foods,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General alcohol
+                  GENERAL_ALCOHOL =
+                    T.let(
+                      :general_alcohol,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Non-alcoholic beer
+                  BEER_NON_ALCOHOLIC =
+                    T.let(
+                      :beer_non_alcoholic,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wine
+                  WINE =
+                    T.let(
+                      :wine,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Liquor
+                  LIQUOR =
+                    T.let(
+                      :liquor,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General deli
+                  GENERAL_DELI =
+                    T.let(
+                      :general_deli,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged sandwiches and deli products
+                  PACKAGED_SANDWICHES_DELI_PRODUCTS =
+                    T.let(
+                      :packaged_sandwiches_deli_products,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Prepared foods
+                  PREPARED_FOODS =
+                    T.let(
+                      :prepared_foods,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Deli items
+                  DELI_ITEMS =
+                    T.let(
+                      :deli_items,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General food service
+                  GENERAL_FOODSERVICE =
+                    T.let(
+                      :general_foodservice,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General lottery
+                  GENERAL_LOTTERY =
+                    T.let(
+                      :general_lottery,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Instant lottery
+                  LOTTERY_INSTANT =
+                    T.let(
+                      :lottery_instant,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Online lottery
+                  LOTTERY_ONLINE =
+                    T.let(
+                      :lottery_online,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other lottery
+                  LOTTERY_OTHER =
+                    T.let(
+                      :lottery_other,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General money order
+                  GENERAL_MONEY_ORDER =
+                    T.let(
+                      :general_money_order,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vendor payment money order
+                  MONEY_ORDER_VENDOR_PAYMENT =
+                    T.let(
+                      :money_order_vendor_payment,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Payroll check money order
+                  MONEY_ORDER_PAYROLL_CHECK =
+                    T.let(
+                      :money_order_payroll_check,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Gift certificate money order
+                  MONEY_ORDER_GIFT_CERTIFICATE =
+                    T.let(
+                      :money_order_gift_certificate,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Refund check money order
+                  MONEY_ORDER_REFUND_CHECK =
+                    T.let(
+                      :money_order_refund_check,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Official check money order
+                  MONEY_ORDER_OFFICIAL_CHECK =
+                    T.let(
+                      :money_order_official_check,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Rebate check money order
+                  MONEY_ORDER_REBATE_CHECK =
+                    T.let(
+                      :money_order_rebate_check,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Dividend check money order
+                  MONEY_ORDER_DIVIDEND_CHECK =
+                    T.let(
+                      :money_order_dividend_check,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Utility check money order
+                  MONEY_ORDER_UTILITY_CHECK =
+                    T.let(
+                      :money_order_utility_check,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General store service
+                  GENERAL_STORE_SERVICE =
+                    T.let(
+                      :general_store_service,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Home delivery
+                  HOME_DELIVERY =
+                    T.let(
+                      :home_delivery,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Prepaid card purchase
+                  PREPAID_CARDS_PURCHASE =
+                    T.let(
+                      :prepaid_cards_purchase,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Prepaid card activation or recharge
+                  PREPAID_CARDS_ACTIVATION_RECHARGE =
+                    T.let(
+                      :prepaid_cards_activation_recharge,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Membership or loyalty
+                  MEMBERSHIP_LOYALTY =
+                    T.let(
+                      :membership_loyalty,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General publications
+                  GENERAL_PUBLICATIONS =
+                    T.let(
+                      :general_publications,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # PIN activation of a prepaid card
+                  PIN_ACTIVATE_PREPAID_CARD =
+                    T.let(
+                      :pin_activate_prepaid_card,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # PIN return of a prepaid card
+                  PIN_RETURN_PREPAID_CARD =
+                    T.let(
+                      :pin_return_prepaid_card,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Enable device or handset unlock
+                  ENABLE_DEVICE_HANDSET_UNLOCK =
+                    T.let(
+                      :enable_device_handset_unlock,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Disable device or handset lock
+                  DISABLE_DEVICE_HANDSET_LOCK =
+                    T.let(
+                      :disable_device_handset_lock,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Third-party prepaid card activation
+                  THIRD_PARTY_PREPAID_CARD_ACTIVATE =
+                    T.let(
+                      :third_party_prepaid_card_activate,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Third-party prepaid card reload
+                  THIRD_PARTY_PREPAID_CARD_RELOAD =
+                    T.let(
+                      :third_party_prepaid_card_reload,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Financial prepaid card activation
+                  FINANCIAL_PREPAID_CARD_ACTIVATE =
+                    T.let(
+                      :financial_prepaid_card_activate,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Financial prepaid card reload
+                  FINANCIAL_PREPAID_CARD_RELOAD =
+                    T.let(
+                      :financial_prepaid_card_reload,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Proprietary prepaid card activation
+                  PROPRIETARY_PREPAID_CARD_ACTIVATE =
+                    T.let(
+                      :proprietary_prepaid_card_activate,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Proprietary prepaid card reload
+                  PROPRIETARY_PREPAID_CARD_RELOAD =
+                    T.let(
+                      :proprietary_prepaid_card_reload,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General purpose card activation
+                  GENERAL_PURPOSE_ACTIVATE =
+                    T.let(
+                      :general_purpose_activate,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General purpose card reload
+                  GENERAL_PURPOSE_RELOAD =
+                    T.let(
+                      :general_purpose_reload,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Real-time recharge
+                  REAL_TIME_RECHARGE =
+                    T.let(
+                      :real_time_recharge,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wireless real-time recharge
+                  WIRELESS_REAL_TIME_RECHARGE =
+                    T.let(
+                      :wireless_real_time_recharge,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Single payee bill pay
+                  SINGLE_PAYEE_BILL_PAY =
+                    T.let(
+                      :single_payee_bill_pay,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Multiple payee bill pay
+                  MULTIPLE_PAYEE_BILL_PAY =
+                    T.let(
+                      :multiple_payee_bill_pay,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged diesel exhaust fluid
+                  PACKAGED_DIESEL_EXHAUST_FLUID =
+                    T.let(
+                      :packaged_diesel_exhaust_fluid,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged B99 biodiesel
+                  PACKAGED_B99 =
+                    T.let(
+                      :packaged_b99,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged B100 biodiesel
+                  PACKAGED_B100 =
+                    T.let(
+                      :packaged_b100,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged additive
+                  PACKAGED_ADDITIVE =
+                    T.let(
+                      :packaged_additive,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged kerosene
+                  PACKAGED_KEROSENE =
+                    T.let(
+                      :packaged_kerosene,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged propane
+                  PACKAGED_PROPANE =
+                    T.let(
+                      :packaged_propane,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous packaged fuels
+                  MISCELLANEOUS_PACKAGED_FUELS =
+                    T.let(
+                      :miscellaneous_packaged_fuels,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Marine service
+                  MARINE_SERVICE =
+                    T.let(
+                      :marine_service,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Marine labor
+                  MARINE_LABOR =
+                    T.let(
+                      :marine_labor,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Marine work order
+                  MARINE_WORK_ORDER =
+                    T.let(
+                      :marine_work_order,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Launch fee
+                  LAUNCH_FEE =
+                    T.let(
+                      :launch_fee,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Slip rental
+                  SLIP_RENTAL =
+                    T.let(
+                      :slip_rental,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous marine products and services
+                  MISCELLANEOUS_MARINE_PRODUCTS_SERVICES =
+                    T.let(
+                      :miscellaneous_marine_products_services,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Scales
+                  SCALES =
+                    T.let(
+                      :scales,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Shower
+                  SHOWER =
+                    T.let(
+                      :shower,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tire repair
+                  TIRE_REPAIR =
+                    T.let(
+                      :tire_repair,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Lodging
+                  LODGING =
+                    T.let(
+                      :lodging,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wash out
+                  WASH_OUT =
+                    T.let(
+                      :wash_out,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Trailer wash
+                  TRAILER_WASH =
+                    T.let(
+                      :trailer_wash,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Recreational vehicle dump fee
+                  RECREATIONAL_VEHICLE_DUMP_FEE =
+                    T.let(
+                      :recreational_vehicle_dump_fee,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Electric vehicle charging fee
+                  ELECTRIC_VEHICLE_CHARGING_FEE =
+                    T.let(
+                      :electric_vehicle_charging_fee,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Electric vehicle battery exchanges
+                  ELECTRIC_VEHICLE_BATTERY_EXCHANGES =
+                    T.let(
+                      :electric_vehicle_battery_exchanges,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Toll payments
+                  TOLL_PAYMENTS =
+                    T.let(
+                      :toll_payments,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Self service car wash
+                  SELF_SERVICE_CAR_WASH =
+                    T.let(
+                      :self_service_car_wash,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Car care and detailing
+                  CAR_CARE_DETAILING =
+                    T.let(
+                      :car_care_detailing,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cannabidiol
+                  CANNABIDIOL =
+                    T.let(
+                      :cannabidiol,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Discount
+                  DISCOUNT =
+                    T.let(
+                      :discount,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Coupon
+                  COUPON =
+                    T.let(
+                      :coupon,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Instant lottery pay out
+                  LOTTERY_PAY_OUT_INSTANT =
+                    T.let(
+                      :lottery_pay_out_instant,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Online lottery pay out
+                  LOTTERY_PAY_OUT_ONLINE =
+                    T.let(
+                      :lottery_pay_out_online,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other lottery pay out
+                  LOTTERY_PAY_OUT_OTHER =
+                    T.let(
+                      :lottery_pay_out_other,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Split tender
+                  SPLIT_TENDER =
+                    T.let(
+                      :split_tender,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tax discount or forgiven tax
+                  TAX_DISCOUNT_FORGIVEN =
+                    T.let(
+                      :tax_discount_forgiven,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Local discount
+                  LOCAL_DISCOUNT =
+                    T.let(
+                      :local_discount,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Point-of-sale loyalty reserved discount
+                  POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT =
+                    T.let(
+                      :point_of_sale_loyalty_reserved_discount,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Bottle deposit refund
+                  BOTTLE_DEPOSIT_REFUND =
+                    T.let(
+                      :bottle_deposit_refund,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous negative administrative item
+                  MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE =
+                    T.let(
+                      :miscellaneous_negative_administrative,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tax
+                  TAX =
+                    T.let(
+                      :tax,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cash back
+                  CASH_BACK =
+                    T.let(
+                      :cash_back,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cash back fee
+                  CASH_BACK_FEE =
+                    T.let(
+                      :cash_back_fee,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Fee
+                  FEE =
+                    T.let(
+                      :fee,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous aviation tax
+                  MISCELLANEOUS_AVIATION_TAX =
+                    T.let(
+                      :miscellaneous_aviation_tax,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Canadian Goods and Services Tax, Harmonized Sales Tax, or value-added tax
+                  CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX =
+                    T.let(
+                      :canadian_goods_and_services_tax_or_harmonized_sales_tax_or_value_added_tax,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Canadian Provincial Sales Tax, Quebec Sales Tax, or value-added tax
+                  CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX =
+                    T.let(
+                      :canadian_provincial_sales_tax_or_quebec_sales_tax_or_value_added_tax,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Canadian SWT rate
+                  SWT_RATE_CANADIAN =
+                    T.let(
+                      :swt_rate_canadian,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Jet fuel federal excise tax
+                  JET_FEDERAL_EXCISE_TAX =
+                    T.let(
+                      :jet_federal_excise_tax,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aviation gasoline federal excise tax
+                  AVIATION_GASOLINE_FEDERAL_EXCISE_TAX =
+                    T.let(
+                      :aviation_gasoline_federal_excise_tax,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Charity
+                  CHARITY =
+                    T.let(
+                      :charity,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Gratuity
+                  GRATUITY =
+                    T.let(
+                      :gratuity,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Bottle deposit
+                  BOTTLE_DEPOSIT =
+                    T.let(
+                      :bottle_deposit,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous administrative item
+                  MISCELLANEOUS_ADMINISTRATIVE =
+                    T.let(
+                      :miscellaneous_administrative,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General merchandise
+                  GENERAL_MERCHANDISE =
+                    T.let(
+                      :general_merchandise,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General ice
+                  GENERAL_ICE =
+                    T.let(
+                      :general_ice,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General tobacco
+                  GENERAL_TOBACCO =
+                    T.let(
+                      :general_tobacco,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cigarettes
+                  CIGARETTES =
+                    T.let(
+                      :cigarettes,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other tobacco
+                  TOBACCO_OTHER =
+                    T.let(
+                      :tobacco_other,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General packaged beverage
+                  GENERAL_PACKAGED_BEVERAGE =
+                    T.let(
+                      :general_packaged_beverage,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Non-alcoholic packaged beverages
+                  PACKAGED_BEVERAGES_NON_ALCOHOLIC =
+                    T.let(
+                      :packaged_beverages_non_alcoholic,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged juice
+                  PACKAGED_JUICE =
+                    T.let(
+                      :packaged_juice,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other packaged beverages
+                  OTHER_PACKAGED_BEVERAGES =
+                    T.let(
+                      :other_packaged_beverages,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Unknown
+                  UNKNOWN =
+                    T.let(
+                      :unknown,
+                      Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  sig do
+                    override.returns(
+                      T::Array[
+                        Increase::CardPayment::Element::CardDecline::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                      ]
+                    )
+                  end
+                  def self.values
+                  end
                 end
               end
 
@@ -13269,6 +18015,18 @@ module Increase
                 sig { returns(T.nilable(String)) }
                 attr_accessor :driver_or_vehicle_identifier
 
+                # The non-fuel products and services in the purchase, as reported by the merchant.
+                sig do
+                  returns(
+                    T.nilable(
+                      T::Array[
+                        Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                      ]
+                    )
+                  )
+                end
+                attr_accessor :non_fuel_product_codes
+
                 # The odometer reading entered at the terminal.
                 sig { returns(T.nilable(Integer)) }
                 attr_accessor :odometer_reading
@@ -13279,12 +18037,20 @@ module Increase
                 sig do
                   params(
                     driver_or_vehicle_identifier: T.nilable(String),
+                    non_fuel_product_codes:
+                      T.nilable(
+                        T::Array[
+                          Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::OrSymbol
+                        ]
+                      ),
                     odometer_reading: T.nilable(Integer)
                   ).returns(T.attached_class)
                 end
                 def self.new(
                   # The driver or vehicle identifier entered at the terminal.
                   driver_or_vehicle_identifier:,
+                  # The non-fuel products and services in the purchase, as reported by the merchant.
+                  non_fuel_product_codes:,
                   # The odometer reading entered at the terminal.
                   odometer_reading:
                 )
@@ -13294,11 +18060,1573 @@ module Increase
                   override.returns(
                     {
                       driver_or_vehicle_identifier: T.nilable(String),
+                      non_fuel_product_codes:
+                        T.nilable(
+                          T::Array[
+                            Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                          ]
+                        ),
                       odometer_reading: T.nilable(Integer)
                     }
                   )
                 end
                 def to_hash
+                end
+
+                module NonFuelProductCode
+                  extend Increase::Internal::Type::Enum
+
+                  TaggedSymbol =
+                    T.type_alias do
+                      T.all(
+                        Symbol,
+                        Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode
+                      )
+                    end
+                  OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                  # Motor oil
+                  MOTOR_OIL =
+                    T.let(
+                      :motor_oil,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Oil change
+                  OIL_CHANGE =
+                    T.let(
+                      :oil_change,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Engine service
+                  ENGINE_SERVICE =
+                    T.let(
+                      :engine_service,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Transmission service
+                  TRANSMISSION_SERVICE =
+                    T.let(
+                      :transmission_service,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Brake service
+                  BRAKE_SERVICE =
+                    T.let(
+                      :brake_service,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Repairs
+                  REPAIRS =
+                    T.let(
+                      :repairs,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tires, batteries, and accessories
+                  TIRES_BATTERIES_AND_ACCESSORIES =
+                    T.let(
+                      :tires_batteries_and_accessories,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tires
+                  TIRES =
+                    T.let(
+                      :tires,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Batteries
+                  BATTERIES =
+                    T.let(
+                      :batteries,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle accessories
+                  VEHICLE_ACCESSORIES =
+                    T.let(
+                      :vehicle_accessories,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle glass
+                  VEHICLE_GLASS =
+                    T.let(
+                      :vehicle_glass,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Car wash
+                  CAR_WASH =
+                    T.let(
+                      :car_wash,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # De-icing
+                  DE_ICING =
+                    T.let(
+                      :de_icing,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Auxiliary power unit or aircraft jump seat
+                  AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT =
+                    T.let(
+                      :auxiliary_power_unit_or_aircraft_jump_seat,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Hangar fee
+                  HANGAR_FEE =
+                    T.let(
+                      :hangar_fee,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Landing fee
+                  LANDING_FEE =
+                    T.let(
+                      :landing_fee,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Ramp fees
+                  RAMP_FEES =
+                    T.let(
+                      :ramp_fees,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Call out fee
+                  CALL_OUT_FEE =
+                    T.let(
+                      :call_out_fee,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft rental
+                  AIRCRAFT_RENTAL =
+                    T.let(
+                      :aircraft_rental,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Instruction fee
+                  INSTRUCTION_FEE =
+                    T.let(
+                      :instruction_fee,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous aviation products and services
+                  MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES =
+                    T.let(
+                      :miscellaneous_aviation_products_services,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Flight planning fees
+                  FLIGHT_PLANNING_FEES =
+                    T.let(
+                      :flight_planning_fees,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Weather fees
+                  WEATHER_FEES =
+                    T.let(
+                      :weather_fees,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Charter fee
+                  CHARTER_FEE =
+                    T.let(
+                      :charter_fee,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft ground hauling
+                  AIRCRAFT_GROUND_HAULING =
+                    T.let(
+                      :aircraft_ground_hauling,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Communication fee
+                  COMMUNICATION_FEE =
+                    T.let(
+                      :communication_fee,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft cleaning
+                  AIRCRAFT_CLEANING =
+                    T.let(
+                      :aircraft_cleaning,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cargo handling
+                  CARGO_HANDLING =
+                    T.let(
+                      :cargo_handling,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft accessories
+                  AIRCRAFT_ACCESSORIES =
+                    T.let(
+                      :aircraft_accessories,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Avionics
+                  AVIONICS =
+                    T.let(
+                      :avionics,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft maintenance
+                  AIRCRAFT_MAINTENANCE =
+                    T.let(
+                      :aircraft_maintenance,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft fuel additive
+                  AIRCRAFT_FUEL_ADDITIVE =
+                    T.let(
+                      :aircraft_fuel_additive,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Catering
+                  CATERING =
+                    T.let(
+                      :catering,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General health and beauty care
+                  GENERAL_HEALTH_BEAUTY_CARE =
+                    T.let(
+                      :general_health_beauty_care,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General grocery
+                  GENERAL_GROCERY =
+                    T.let(
+                      :general_grocery,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Soda
+                  SODA =
+                    T.let(
+                      :soda,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Alcoholic beer
+                  BEER_ALCOHOLIC =
+                    T.let(
+                      :beer_alcoholic,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General dairy
+                  GENERAL_DAIRY =
+                    T.let(
+                      :general_dairy,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous
+                  MISCELLANEOUS =
+                    T.let(
+                      :miscellaneous,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Sales tax
+                  SALES_TAX =
+                    T.let(
+                      :sales_tax,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Storage
+                  STORAGE =
+                    T.let(
+                      :storage,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft ground power unit
+                  AIRCRAFT_GROUND_POWER_UNIT =
+                    T.let(
+                      :aircraft_ground_power_unit,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft labor
+                  AIRCRAFT_LABOR =
+                    T.let(
+                      :aircraft_labor,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft work order
+                  AIRCRAFT_WORK_ORDER =
+                    T.let(
+                      :aircraft_work_order,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft service
+                  AIRCRAFT_SERVICE =
+                    T.let(
+                      :aircraft_service,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Transportation
+                  TRANSPORTATION =
+                    T.let(
+                      :transportation,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Flight plans and weather brief
+                  FLIGHT_PLANS_WEATHER_BRIEF =
+                    T.let(
+                      :flight_plans_weather_brief,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Pilot supplies
+                  PILOT_SUPPLIES =
+                    T.let(
+                      :pilot_supplies,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft parking fees
+                  AIRCRAFT_PARKING_FEES =
+                    T.let(
+                      :aircraft_parking_fees,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft tie down fees
+                  AIRCRAFT_TIE_DOWN_FEES =
+                    T.let(
+                      :aircraft_tie_down_fees,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft sanitation fees
+                  AIRCRAFT_SANITATION_FEES =
+                    T.let(
+                      :aircraft_sanitation_fees,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft parts
+                  AIRCRAFT_PARTS =
+                    T.let(
+                      :aircraft_parts,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Oxygen
+                  OXYGEN =
+                    T.let(
+                      :oxygen,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # De-fuel
+                  DE_FUEL =
+                    T.let(
+                      :de_fuel,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Re-service
+                  RE_SERVICE =
+                    T.let(
+                      :re_service,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Static dissipater additive
+                  STATIC_DISSIPATER_ADDITIVE =
+                    T.let(
+                      :static_dissipater_additive,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Corrosion inhibitor
+                  CORROSION_INHIBITOR =
+                    T.let(
+                      :corrosion_inhibitor,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Airport fees
+                  AIRPORT_FEES =
+                    T.let(
+                      :airport_fees,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Overtime fees
+                  OVERTIME_FEES =
+                    T.let(
+                      :overtime_fees,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # IT bladder
+                  IT_BLADDER =
+                    T.let(
+                      :it_bladder,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Ground equipment service fees
+                  GROUND_EQUIPMENT_SERVICE_FEES =
+                    T.let(
+                      :ground_equipment_service_fees,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Secure fees
+                  SECURE_FEES =
+                    T.let(
+                      :secure_fees,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Flow fee
+                  FLOW_FEE =
+                    T.let(
+                      :flow_fee,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General automotive merchandise
+                  GENERAL_AUTOMOTIVE_MERCHANDISE =
+                    T.let(
+                      :general_automotive_merchandise,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Oil filter
+                  OIL_FILTER =
+                    T.let(
+                      :oil_filter,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Work order
+                  WORK_ORDER =
+                    T.let(
+                      :work_order,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Antifreeze
+                  ANTI_FREEZE =
+                    T.let(
+                      :anti_freeze,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Washer fluid
+                  WASHER_FLUID =
+                    T.let(
+                      :washer_fluid,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Brake fluid
+                  BRAKE_FLUID =
+                    T.let(
+                      :brake_fluid,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Federal excise tax on tires
+                  FEDERAL_EXCISE_TAX_TIRES =
+                    T.let(
+                      :federal_excise_tax_tires,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tire rotation
+                  TIRE_ROTATION =
+                    T.let(
+                      :tire_rotation,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Lube
+                  LUBE =
+                    T.let(
+                      :lube,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Inspection
+                  INSPECTION =
+                    T.let(
+                      :inspection,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Labor
+                  LABOR =
+                    T.let(
+                      :labor,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Towing
+                  TOWING =
+                    T.let(
+                      :towing,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Road service
+                  ROAD_SERVICE =
+                    T.let(
+                      :road_service,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle parts
+                  VEHICLE_PARTS =
+                    T.let(
+                      :vehicle_parts,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Preventative maintenance
+                  PREVENTATIVE_MAINTENANCE =
+                    T.let(
+                      :preventative_maintenance,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Air conditioning service
+                  AIR_CONDITIONING_SERVICE =
+                    T.let(
+                      :air_conditioning_service,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Exhaust service
+                  EXHAUST_SERVICE =
+                    T.let(
+                      :exhaust_service,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Body work
+                  BODY_WORK =
+                    T.let(
+                      :body_work,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Synthetic oil
+                  SYNTHETIC_OIL =
+                    T.let(
+                      :synthetic_oil,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Lamps
+                  LAMPS =
+                    T.let(
+                      :lamps,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wipers
+                  WIPERS =
+                    T.let(
+                      :wipers,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Hoses
+                  HOSES =
+                    T.let(
+                      :hoses,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tire-related services, such as wheel balancing and valve stems
+                  TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM =
+                    T.let(
+                      :tire_related_wheel_balance_valve_stem,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Service package
+                  SERVICE_PACKAGE =
+                    T.let(
+                      :service_package,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle parking
+                  VEHICLE_PARKING =
+                    T.let(
+                      :vehicle_parking,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Truck tank cleaning
+                  TRUCK_TANK_CLEANING =
+                    T.let(
+                      :truck_tank_cleaning,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other lubricants
+                  OTHER_LUBRICANTS =
+                    T.let(
+                      :other_lubricants,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Injected vehicle fuel additives or treatment
+                  VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED =
+                    T.let(
+                      :vehicle_fuel_additives_treatment_injected,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle rental
+                  VEHICLE_RENTAL =
+                    T.let(
+                      :vehicle_rental,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Air filter
+                  AIR_FILTER =
+                    T.let(
+                      :air_filter,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle preparation
+                  VEHICLE_PREPARATION =
+                    T.let(
+                      :vehicle_preparation,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Fuel system
+                  FUEL_SYSTEM =
+                    T.let(
+                      :fuel_system,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous vehicle products and services
+                  MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES =
+                    T.let(
+                      :miscellaneous_vehicle_products_services,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General dispensed beverage
+                  GENERAL_DISPENSED_BEVERAGE =
+                    T.let(
+                      :general_dispensed_beverage,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Hot dispensed beverages
+                  HOT_DISPENSED_BEVERAGES =
+                    T.let(
+                      :hot_dispensed_beverages,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cold dispensed beverages
+                  COLD_DISPENSED_BEVERAGES =
+                    T.let(
+                      :cold_dispensed_beverages,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Frozen dispensed beverages
+                  FROZEN_DISPENSED_BEVERAGES =
+                    T.let(
+                      :frozen_dispensed_beverages,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other dispensed beverages
+                  OTHER_DISPENSED_BEVERAGES =
+                    T.let(
+                      :other_dispensed_beverages,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General snacks
+                  GENERAL_SNACKS =
+                    T.let(
+                      :general_snacks,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Salty snacks
+                  SALTY_SNACKS =
+                    T.let(
+                      :salty_snacks,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Alternative snacks
+                  ALTERNATIVE_SNACKS =
+                    T.let(
+                      :alternative_snacks,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged sweet snacks
+                  SWEET_SNACKS_PACKAGED =
+                    T.let(
+                      :sweet_snacks_packaged,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General candy
+                  GENERAL_CANDY =
+                    T.let(
+                      :general_candy,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Fluid milk products
+                  FLUID_MILK_PRODUCTS =
+                    T.let(
+                      :fluid_milk_products,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged ice cream and novelties
+                  PACKAGED_ICE_CREAM_NOVELTIES =
+                    T.let(
+                      :packaged_ice_cream_novelties,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other dairy
+                  OTHER_DAIRY =
+                    T.let(
+                      :other_dairy,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Edible groceries
+                  GROCERIES_EDIBLE =
+                    T.let(
+                      :groceries_edible,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Non-edible groceries
+                  GROCERIES_NON_EDIBLE =
+                    T.let(
+                      :groceries_non_edible,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Perishable groceries
+                  GROCERIES_PERISHABLE =
+                    T.let(
+                      :groceries_perishable,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged bread
+                  BREAD_PACKAGED =
+                    T.let(
+                      :bread_packaged,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Frozen foods
+                  FROZEN_FOODS =
+                    T.let(
+                      :frozen_foods,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General alcohol
+                  GENERAL_ALCOHOL =
+                    T.let(
+                      :general_alcohol,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Non-alcoholic beer
+                  BEER_NON_ALCOHOLIC =
+                    T.let(
+                      :beer_non_alcoholic,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wine
+                  WINE =
+                    T.let(
+                      :wine,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Liquor
+                  LIQUOR =
+                    T.let(
+                      :liquor,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General deli
+                  GENERAL_DELI =
+                    T.let(
+                      :general_deli,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged sandwiches and deli products
+                  PACKAGED_SANDWICHES_DELI_PRODUCTS =
+                    T.let(
+                      :packaged_sandwiches_deli_products,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Prepared foods
+                  PREPARED_FOODS =
+                    T.let(
+                      :prepared_foods,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Deli items
+                  DELI_ITEMS =
+                    T.let(
+                      :deli_items,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General food service
+                  GENERAL_FOODSERVICE =
+                    T.let(
+                      :general_foodservice,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General lottery
+                  GENERAL_LOTTERY =
+                    T.let(
+                      :general_lottery,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Instant lottery
+                  LOTTERY_INSTANT =
+                    T.let(
+                      :lottery_instant,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Online lottery
+                  LOTTERY_ONLINE =
+                    T.let(
+                      :lottery_online,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other lottery
+                  LOTTERY_OTHER =
+                    T.let(
+                      :lottery_other,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General money order
+                  GENERAL_MONEY_ORDER =
+                    T.let(
+                      :general_money_order,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vendor payment money order
+                  MONEY_ORDER_VENDOR_PAYMENT =
+                    T.let(
+                      :money_order_vendor_payment,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Payroll check money order
+                  MONEY_ORDER_PAYROLL_CHECK =
+                    T.let(
+                      :money_order_payroll_check,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Gift certificate money order
+                  MONEY_ORDER_GIFT_CERTIFICATE =
+                    T.let(
+                      :money_order_gift_certificate,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Refund check money order
+                  MONEY_ORDER_REFUND_CHECK =
+                    T.let(
+                      :money_order_refund_check,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Official check money order
+                  MONEY_ORDER_OFFICIAL_CHECK =
+                    T.let(
+                      :money_order_official_check,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Rebate check money order
+                  MONEY_ORDER_REBATE_CHECK =
+                    T.let(
+                      :money_order_rebate_check,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Dividend check money order
+                  MONEY_ORDER_DIVIDEND_CHECK =
+                    T.let(
+                      :money_order_dividend_check,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Utility check money order
+                  MONEY_ORDER_UTILITY_CHECK =
+                    T.let(
+                      :money_order_utility_check,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General store service
+                  GENERAL_STORE_SERVICE =
+                    T.let(
+                      :general_store_service,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Home delivery
+                  HOME_DELIVERY =
+                    T.let(
+                      :home_delivery,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Prepaid card purchase
+                  PREPAID_CARDS_PURCHASE =
+                    T.let(
+                      :prepaid_cards_purchase,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Prepaid card activation or recharge
+                  PREPAID_CARDS_ACTIVATION_RECHARGE =
+                    T.let(
+                      :prepaid_cards_activation_recharge,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Membership or loyalty
+                  MEMBERSHIP_LOYALTY =
+                    T.let(
+                      :membership_loyalty,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General publications
+                  GENERAL_PUBLICATIONS =
+                    T.let(
+                      :general_publications,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # PIN activation of a prepaid card
+                  PIN_ACTIVATE_PREPAID_CARD =
+                    T.let(
+                      :pin_activate_prepaid_card,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # PIN return of a prepaid card
+                  PIN_RETURN_PREPAID_CARD =
+                    T.let(
+                      :pin_return_prepaid_card,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Enable device or handset unlock
+                  ENABLE_DEVICE_HANDSET_UNLOCK =
+                    T.let(
+                      :enable_device_handset_unlock,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Disable device or handset lock
+                  DISABLE_DEVICE_HANDSET_LOCK =
+                    T.let(
+                      :disable_device_handset_lock,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Third-party prepaid card activation
+                  THIRD_PARTY_PREPAID_CARD_ACTIVATE =
+                    T.let(
+                      :third_party_prepaid_card_activate,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Third-party prepaid card reload
+                  THIRD_PARTY_PREPAID_CARD_RELOAD =
+                    T.let(
+                      :third_party_prepaid_card_reload,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Financial prepaid card activation
+                  FINANCIAL_PREPAID_CARD_ACTIVATE =
+                    T.let(
+                      :financial_prepaid_card_activate,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Financial prepaid card reload
+                  FINANCIAL_PREPAID_CARD_RELOAD =
+                    T.let(
+                      :financial_prepaid_card_reload,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Proprietary prepaid card activation
+                  PROPRIETARY_PREPAID_CARD_ACTIVATE =
+                    T.let(
+                      :proprietary_prepaid_card_activate,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Proprietary prepaid card reload
+                  PROPRIETARY_PREPAID_CARD_RELOAD =
+                    T.let(
+                      :proprietary_prepaid_card_reload,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General purpose card activation
+                  GENERAL_PURPOSE_ACTIVATE =
+                    T.let(
+                      :general_purpose_activate,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General purpose card reload
+                  GENERAL_PURPOSE_RELOAD =
+                    T.let(
+                      :general_purpose_reload,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Real-time recharge
+                  REAL_TIME_RECHARGE =
+                    T.let(
+                      :real_time_recharge,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wireless real-time recharge
+                  WIRELESS_REAL_TIME_RECHARGE =
+                    T.let(
+                      :wireless_real_time_recharge,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Single payee bill pay
+                  SINGLE_PAYEE_BILL_PAY =
+                    T.let(
+                      :single_payee_bill_pay,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Multiple payee bill pay
+                  MULTIPLE_PAYEE_BILL_PAY =
+                    T.let(
+                      :multiple_payee_bill_pay,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged diesel exhaust fluid
+                  PACKAGED_DIESEL_EXHAUST_FLUID =
+                    T.let(
+                      :packaged_diesel_exhaust_fluid,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged B99 biodiesel
+                  PACKAGED_B99 =
+                    T.let(
+                      :packaged_b99,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged B100 biodiesel
+                  PACKAGED_B100 =
+                    T.let(
+                      :packaged_b100,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged additive
+                  PACKAGED_ADDITIVE =
+                    T.let(
+                      :packaged_additive,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged kerosene
+                  PACKAGED_KEROSENE =
+                    T.let(
+                      :packaged_kerosene,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged propane
+                  PACKAGED_PROPANE =
+                    T.let(
+                      :packaged_propane,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous packaged fuels
+                  MISCELLANEOUS_PACKAGED_FUELS =
+                    T.let(
+                      :miscellaneous_packaged_fuels,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Marine service
+                  MARINE_SERVICE =
+                    T.let(
+                      :marine_service,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Marine labor
+                  MARINE_LABOR =
+                    T.let(
+                      :marine_labor,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Marine work order
+                  MARINE_WORK_ORDER =
+                    T.let(
+                      :marine_work_order,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Launch fee
+                  LAUNCH_FEE =
+                    T.let(
+                      :launch_fee,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Slip rental
+                  SLIP_RENTAL =
+                    T.let(
+                      :slip_rental,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous marine products and services
+                  MISCELLANEOUS_MARINE_PRODUCTS_SERVICES =
+                    T.let(
+                      :miscellaneous_marine_products_services,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Scales
+                  SCALES =
+                    T.let(
+                      :scales,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Shower
+                  SHOWER =
+                    T.let(
+                      :shower,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tire repair
+                  TIRE_REPAIR =
+                    T.let(
+                      :tire_repair,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Lodging
+                  LODGING =
+                    T.let(
+                      :lodging,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wash out
+                  WASH_OUT =
+                    T.let(
+                      :wash_out,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Trailer wash
+                  TRAILER_WASH =
+                    T.let(
+                      :trailer_wash,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Recreational vehicle dump fee
+                  RECREATIONAL_VEHICLE_DUMP_FEE =
+                    T.let(
+                      :recreational_vehicle_dump_fee,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Electric vehicle charging fee
+                  ELECTRIC_VEHICLE_CHARGING_FEE =
+                    T.let(
+                      :electric_vehicle_charging_fee,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Electric vehicle battery exchanges
+                  ELECTRIC_VEHICLE_BATTERY_EXCHANGES =
+                    T.let(
+                      :electric_vehicle_battery_exchanges,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Toll payments
+                  TOLL_PAYMENTS =
+                    T.let(
+                      :toll_payments,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Self service car wash
+                  SELF_SERVICE_CAR_WASH =
+                    T.let(
+                      :self_service_car_wash,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Car care and detailing
+                  CAR_CARE_DETAILING =
+                    T.let(
+                      :car_care_detailing,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cannabidiol
+                  CANNABIDIOL =
+                    T.let(
+                      :cannabidiol,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Discount
+                  DISCOUNT =
+                    T.let(
+                      :discount,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Coupon
+                  COUPON =
+                    T.let(
+                      :coupon,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Instant lottery pay out
+                  LOTTERY_PAY_OUT_INSTANT =
+                    T.let(
+                      :lottery_pay_out_instant,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Online lottery pay out
+                  LOTTERY_PAY_OUT_ONLINE =
+                    T.let(
+                      :lottery_pay_out_online,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other lottery pay out
+                  LOTTERY_PAY_OUT_OTHER =
+                    T.let(
+                      :lottery_pay_out_other,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Split tender
+                  SPLIT_TENDER =
+                    T.let(
+                      :split_tender,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tax discount or forgiven tax
+                  TAX_DISCOUNT_FORGIVEN =
+                    T.let(
+                      :tax_discount_forgiven,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Local discount
+                  LOCAL_DISCOUNT =
+                    T.let(
+                      :local_discount,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Point-of-sale loyalty reserved discount
+                  POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT =
+                    T.let(
+                      :point_of_sale_loyalty_reserved_discount,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Bottle deposit refund
+                  BOTTLE_DEPOSIT_REFUND =
+                    T.let(
+                      :bottle_deposit_refund,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous negative administrative item
+                  MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE =
+                    T.let(
+                      :miscellaneous_negative_administrative,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tax
+                  TAX =
+                    T.let(
+                      :tax,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cash back
+                  CASH_BACK =
+                    T.let(
+                      :cash_back,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cash back fee
+                  CASH_BACK_FEE =
+                    T.let(
+                      :cash_back_fee,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Fee
+                  FEE =
+                    T.let(
+                      :fee,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous aviation tax
+                  MISCELLANEOUS_AVIATION_TAX =
+                    T.let(
+                      :miscellaneous_aviation_tax,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Canadian Goods and Services Tax, Harmonized Sales Tax, or value-added tax
+                  CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX =
+                    T.let(
+                      :canadian_goods_and_services_tax_or_harmonized_sales_tax_or_value_added_tax,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Canadian Provincial Sales Tax, Quebec Sales Tax, or value-added tax
+                  CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX =
+                    T.let(
+                      :canadian_provincial_sales_tax_or_quebec_sales_tax_or_value_added_tax,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Canadian SWT rate
+                  SWT_RATE_CANADIAN =
+                    T.let(
+                      :swt_rate_canadian,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Jet fuel federal excise tax
+                  JET_FEDERAL_EXCISE_TAX =
+                    T.let(
+                      :jet_federal_excise_tax,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aviation gasoline federal excise tax
+                  AVIATION_GASOLINE_FEDERAL_EXCISE_TAX =
+                    T.let(
+                      :aviation_gasoline_federal_excise_tax,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Charity
+                  CHARITY =
+                    T.let(
+                      :charity,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Gratuity
+                  GRATUITY =
+                    T.let(
+                      :gratuity,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Bottle deposit
+                  BOTTLE_DEPOSIT =
+                    T.let(
+                      :bottle_deposit,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous administrative item
+                  MISCELLANEOUS_ADMINISTRATIVE =
+                    T.let(
+                      :miscellaneous_administrative,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General merchandise
+                  GENERAL_MERCHANDISE =
+                    T.let(
+                      :general_merchandise,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General ice
+                  GENERAL_ICE =
+                    T.let(
+                      :general_ice,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General tobacco
+                  GENERAL_TOBACCO =
+                    T.let(
+                      :general_tobacco,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cigarettes
+                  CIGARETTES =
+                    T.let(
+                      :cigarettes,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other tobacco
+                  TOBACCO_OTHER =
+                    T.let(
+                      :tobacco_other,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General packaged beverage
+                  GENERAL_PACKAGED_BEVERAGE =
+                    T.let(
+                      :general_packaged_beverage,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Non-alcoholic packaged beverages
+                  PACKAGED_BEVERAGES_NON_ALCOHOLIC =
+                    T.let(
+                      :packaged_beverages_non_alcoholic,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged juice
+                  PACKAGED_JUICE =
+                    T.let(
+                      :packaged_juice,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other packaged beverages
+                  OTHER_PACKAGED_BEVERAGES =
+                    T.let(
+                      :other_packaged_beverages,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Unknown
+                  UNKNOWN =
+                    T.let(
+                      :unknown,
+                      Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  sig do
+                    override.returns(
+                      T::Array[
+                        Increase::CardPayment::Element::CardFinancial::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                      ]
+                    )
+                  end
+                  def self.values
+                  end
                 end
               end
 
@@ -32558,6 +38886,18 @@ module Increase
                 sig { returns(T.nilable(String)) }
                 attr_accessor :driver_or_vehicle_identifier
 
+                # The non-fuel products and services in the purchase, as reported by the merchant.
+                sig do
+                  returns(
+                    T.nilable(
+                      T::Array[
+                        Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                      ]
+                    )
+                  )
+                end
+                attr_accessor :non_fuel_product_codes
+
                 # The odometer reading entered at the terminal.
                 sig { returns(T.nilable(Integer)) }
                 attr_accessor :odometer_reading
@@ -32568,12 +38908,20 @@ module Increase
                 sig do
                   params(
                     driver_or_vehicle_identifier: T.nilable(String),
+                    non_fuel_product_codes:
+                      T.nilable(
+                        T::Array[
+                          Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::OrSymbol
+                        ]
+                      ),
                     odometer_reading: T.nilable(Integer)
                   ).returns(T.attached_class)
                 end
                 def self.new(
                   # The driver or vehicle identifier entered at the terminal.
                   driver_or_vehicle_identifier:,
+                  # The non-fuel products and services in the purchase, as reported by the merchant.
+                  non_fuel_product_codes:,
                   # The odometer reading entered at the terminal.
                   odometer_reading:
                 )
@@ -32583,11 +38931,1573 @@ module Increase
                   override.returns(
                     {
                       driver_or_vehicle_identifier: T.nilable(String),
+                      non_fuel_product_codes:
+                        T.nilable(
+                          T::Array[
+                            Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                          ]
+                        ),
                       odometer_reading: T.nilable(Integer)
                     }
                   )
                 end
                 def to_hash
+                end
+
+                module NonFuelProductCode
+                  extend Increase::Internal::Type::Enum
+
+                  TaggedSymbol =
+                    T.type_alias do
+                      T.all(
+                        Symbol,
+                        Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode
+                      )
+                    end
+                  OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                  # Motor oil
+                  MOTOR_OIL =
+                    T.let(
+                      :motor_oil,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Oil change
+                  OIL_CHANGE =
+                    T.let(
+                      :oil_change,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Engine service
+                  ENGINE_SERVICE =
+                    T.let(
+                      :engine_service,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Transmission service
+                  TRANSMISSION_SERVICE =
+                    T.let(
+                      :transmission_service,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Brake service
+                  BRAKE_SERVICE =
+                    T.let(
+                      :brake_service,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Repairs
+                  REPAIRS =
+                    T.let(
+                      :repairs,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tires, batteries, and accessories
+                  TIRES_BATTERIES_AND_ACCESSORIES =
+                    T.let(
+                      :tires_batteries_and_accessories,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tires
+                  TIRES =
+                    T.let(
+                      :tires,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Batteries
+                  BATTERIES =
+                    T.let(
+                      :batteries,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle accessories
+                  VEHICLE_ACCESSORIES =
+                    T.let(
+                      :vehicle_accessories,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle glass
+                  VEHICLE_GLASS =
+                    T.let(
+                      :vehicle_glass,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Car wash
+                  CAR_WASH =
+                    T.let(
+                      :car_wash,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # De-icing
+                  DE_ICING =
+                    T.let(
+                      :de_icing,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Auxiliary power unit or aircraft jump seat
+                  AUXILIARY_POWER_UNIT_OR_AIRCRAFT_JUMP_SEAT =
+                    T.let(
+                      :auxiliary_power_unit_or_aircraft_jump_seat,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Hangar fee
+                  HANGAR_FEE =
+                    T.let(
+                      :hangar_fee,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Landing fee
+                  LANDING_FEE =
+                    T.let(
+                      :landing_fee,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Ramp fees
+                  RAMP_FEES =
+                    T.let(
+                      :ramp_fees,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Call out fee
+                  CALL_OUT_FEE =
+                    T.let(
+                      :call_out_fee,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft rental
+                  AIRCRAFT_RENTAL =
+                    T.let(
+                      :aircraft_rental,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Instruction fee
+                  INSTRUCTION_FEE =
+                    T.let(
+                      :instruction_fee,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous aviation products and services
+                  MISCELLANEOUS_AVIATION_PRODUCTS_SERVICES =
+                    T.let(
+                      :miscellaneous_aviation_products_services,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Flight planning fees
+                  FLIGHT_PLANNING_FEES =
+                    T.let(
+                      :flight_planning_fees,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Weather fees
+                  WEATHER_FEES =
+                    T.let(
+                      :weather_fees,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Charter fee
+                  CHARTER_FEE =
+                    T.let(
+                      :charter_fee,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft ground hauling
+                  AIRCRAFT_GROUND_HAULING =
+                    T.let(
+                      :aircraft_ground_hauling,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Communication fee
+                  COMMUNICATION_FEE =
+                    T.let(
+                      :communication_fee,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft cleaning
+                  AIRCRAFT_CLEANING =
+                    T.let(
+                      :aircraft_cleaning,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cargo handling
+                  CARGO_HANDLING =
+                    T.let(
+                      :cargo_handling,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft accessories
+                  AIRCRAFT_ACCESSORIES =
+                    T.let(
+                      :aircraft_accessories,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Avionics
+                  AVIONICS =
+                    T.let(
+                      :avionics,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft maintenance
+                  AIRCRAFT_MAINTENANCE =
+                    T.let(
+                      :aircraft_maintenance,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft fuel additive
+                  AIRCRAFT_FUEL_ADDITIVE =
+                    T.let(
+                      :aircraft_fuel_additive,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Catering
+                  CATERING =
+                    T.let(
+                      :catering,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General health and beauty care
+                  GENERAL_HEALTH_BEAUTY_CARE =
+                    T.let(
+                      :general_health_beauty_care,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General grocery
+                  GENERAL_GROCERY =
+                    T.let(
+                      :general_grocery,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Soda
+                  SODA =
+                    T.let(
+                      :soda,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Alcoholic beer
+                  BEER_ALCOHOLIC =
+                    T.let(
+                      :beer_alcoholic,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General dairy
+                  GENERAL_DAIRY =
+                    T.let(
+                      :general_dairy,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous
+                  MISCELLANEOUS =
+                    T.let(
+                      :miscellaneous,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Sales tax
+                  SALES_TAX =
+                    T.let(
+                      :sales_tax,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Storage
+                  STORAGE =
+                    T.let(
+                      :storage,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft ground power unit
+                  AIRCRAFT_GROUND_POWER_UNIT =
+                    T.let(
+                      :aircraft_ground_power_unit,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft labor
+                  AIRCRAFT_LABOR =
+                    T.let(
+                      :aircraft_labor,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft work order
+                  AIRCRAFT_WORK_ORDER =
+                    T.let(
+                      :aircraft_work_order,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft service
+                  AIRCRAFT_SERVICE =
+                    T.let(
+                      :aircraft_service,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Transportation
+                  TRANSPORTATION =
+                    T.let(
+                      :transportation,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Flight plans and weather brief
+                  FLIGHT_PLANS_WEATHER_BRIEF =
+                    T.let(
+                      :flight_plans_weather_brief,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Pilot supplies
+                  PILOT_SUPPLIES =
+                    T.let(
+                      :pilot_supplies,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft parking fees
+                  AIRCRAFT_PARKING_FEES =
+                    T.let(
+                      :aircraft_parking_fees,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft tie down fees
+                  AIRCRAFT_TIE_DOWN_FEES =
+                    T.let(
+                      :aircraft_tie_down_fees,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft sanitation fees
+                  AIRCRAFT_SANITATION_FEES =
+                    T.let(
+                      :aircraft_sanitation_fees,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aircraft parts
+                  AIRCRAFT_PARTS =
+                    T.let(
+                      :aircraft_parts,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Oxygen
+                  OXYGEN =
+                    T.let(
+                      :oxygen,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # De-fuel
+                  DE_FUEL =
+                    T.let(
+                      :de_fuel,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Re-service
+                  RE_SERVICE =
+                    T.let(
+                      :re_service,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Static dissipater additive
+                  STATIC_DISSIPATER_ADDITIVE =
+                    T.let(
+                      :static_dissipater_additive,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Corrosion inhibitor
+                  CORROSION_INHIBITOR =
+                    T.let(
+                      :corrosion_inhibitor,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Airport fees
+                  AIRPORT_FEES =
+                    T.let(
+                      :airport_fees,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Overtime fees
+                  OVERTIME_FEES =
+                    T.let(
+                      :overtime_fees,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # IT bladder
+                  IT_BLADDER =
+                    T.let(
+                      :it_bladder,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Ground equipment service fees
+                  GROUND_EQUIPMENT_SERVICE_FEES =
+                    T.let(
+                      :ground_equipment_service_fees,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Secure fees
+                  SECURE_FEES =
+                    T.let(
+                      :secure_fees,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Flow fee
+                  FLOW_FEE =
+                    T.let(
+                      :flow_fee,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General automotive merchandise
+                  GENERAL_AUTOMOTIVE_MERCHANDISE =
+                    T.let(
+                      :general_automotive_merchandise,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Oil filter
+                  OIL_FILTER =
+                    T.let(
+                      :oil_filter,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Work order
+                  WORK_ORDER =
+                    T.let(
+                      :work_order,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Antifreeze
+                  ANTI_FREEZE =
+                    T.let(
+                      :anti_freeze,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Washer fluid
+                  WASHER_FLUID =
+                    T.let(
+                      :washer_fluid,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Brake fluid
+                  BRAKE_FLUID =
+                    T.let(
+                      :brake_fluid,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Federal excise tax on tires
+                  FEDERAL_EXCISE_TAX_TIRES =
+                    T.let(
+                      :federal_excise_tax_tires,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tire rotation
+                  TIRE_ROTATION =
+                    T.let(
+                      :tire_rotation,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Lube
+                  LUBE =
+                    T.let(
+                      :lube,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Inspection
+                  INSPECTION =
+                    T.let(
+                      :inspection,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Labor
+                  LABOR =
+                    T.let(
+                      :labor,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Towing
+                  TOWING =
+                    T.let(
+                      :towing,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Road service
+                  ROAD_SERVICE =
+                    T.let(
+                      :road_service,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle parts
+                  VEHICLE_PARTS =
+                    T.let(
+                      :vehicle_parts,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Preventative maintenance
+                  PREVENTATIVE_MAINTENANCE =
+                    T.let(
+                      :preventative_maintenance,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Air conditioning service
+                  AIR_CONDITIONING_SERVICE =
+                    T.let(
+                      :air_conditioning_service,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Exhaust service
+                  EXHAUST_SERVICE =
+                    T.let(
+                      :exhaust_service,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Body work
+                  BODY_WORK =
+                    T.let(
+                      :body_work,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Synthetic oil
+                  SYNTHETIC_OIL =
+                    T.let(
+                      :synthetic_oil,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Lamps
+                  LAMPS =
+                    T.let(
+                      :lamps,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wipers
+                  WIPERS =
+                    T.let(
+                      :wipers,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Hoses
+                  HOSES =
+                    T.let(
+                      :hoses,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tire-related services, such as wheel balancing and valve stems
+                  TIRE_RELATED_WHEEL_BALANCE_VALVE_STEM =
+                    T.let(
+                      :tire_related_wheel_balance_valve_stem,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Service package
+                  SERVICE_PACKAGE =
+                    T.let(
+                      :service_package,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle parking
+                  VEHICLE_PARKING =
+                    T.let(
+                      :vehicle_parking,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Truck tank cleaning
+                  TRUCK_TANK_CLEANING =
+                    T.let(
+                      :truck_tank_cleaning,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other lubricants
+                  OTHER_LUBRICANTS =
+                    T.let(
+                      :other_lubricants,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Injected vehicle fuel additives or treatment
+                  VEHICLE_FUEL_ADDITIVES_TREATMENT_INJECTED =
+                    T.let(
+                      :vehicle_fuel_additives_treatment_injected,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle rental
+                  VEHICLE_RENTAL =
+                    T.let(
+                      :vehicle_rental,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Air filter
+                  AIR_FILTER =
+                    T.let(
+                      :air_filter,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vehicle preparation
+                  VEHICLE_PREPARATION =
+                    T.let(
+                      :vehicle_preparation,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Fuel system
+                  FUEL_SYSTEM =
+                    T.let(
+                      :fuel_system,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous vehicle products and services
+                  MISCELLANEOUS_VEHICLE_PRODUCTS_SERVICES =
+                    T.let(
+                      :miscellaneous_vehicle_products_services,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General dispensed beverage
+                  GENERAL_DISPENSED_BEVERAGE =
+                    T.let(
+                      :general_dispensed_beverage,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Hot dispensed beverages
+                  HOT_DISPENSED_BEVERAGES =
+                    T.let(
+                      :hot_dispensed_beverages,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cold dispensed beverages
+                  COLD_DISPENSED_BEVERAGES =
+                    T.let(
+                      :cold_dispensed_beverages,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Frozen dispensed beverages
+                  FROZEN_DISPENSED_BEVERAGES =
+                    T.let(
+                      :frozen_dispensed_beverages,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other dispensed beverages
+                  OTHER_DISPENSED_BEVERAGES =
+                    T.let(
+                      :other_dispensed_beverages,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General snacks
+                  GENERAL_SNACKS =
+                    T.let(
+                      :general_snacks,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Salty snacks
+                  SALTY_SNACKS =
+                    T.let(
+                      :salty_snacks,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Alternative snacks
+                  ALTERNATIVE_SNACKS =
+                    T.let(
+                      :alternative_snacks,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged sweet snacks
+                  SWEET_SNACKS_PACKAGED =
+                    T.let(
+                      :sweet_snacks_packaged,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General candy
+                  GENERAL_CANDY =
+                    T.let(
+                      :general_candy,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Fluid milk products
+                  FLUID_MILK_PRODUCTS =
+                    T.let(
+                      :fluid_milk_products,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged ice cream and novelties
+                  PACKAGED_ICE_CREAM_NOVELTIES =
+                    T.let(
+                      :packaged_ice_cream_novelties,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other dairy
+                  OTHER_DAIRY =
+                    T.let(
+                      :other_dairy,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Edible groceries
+                  GROCERIES_EDIBLE =
+                    T.let(
+                      :groceries_edible,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Non-edible groceries
+                  GROCERIES_NON_EDIBLE =
+                    T.let(
+                      :groceries_non_edible,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Perishable groceries
+                  GROCERIES_PERISHABLE =
+                    T.let(
+                      :groceries_perishable,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged bread
+                  BREAD_PACKAGED =
+                    T.let(
+                      :bread_packaged,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Frozen foods
+                  FROZEN_FOODS =
+                    T.let(
+                      :frozen_foods,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General alcohol
+                  GENERAL_ALCOHOL =
+                    T.let(
+                      :general_alcohol,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Non-alcoholic beer
+                  BEER_NON_ALCOHOLIC =
+                    T.let(
+                      :beer_non_alcoholic,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wine
+                  WINE =
+                    T.let(
+                      :wine,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Liquor
+                  LIQUOR =
+                    T.let(
+                      :liquor,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General deli
+                  GENERAL_DELI =
+                    T.let(
+                      :general_deli,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged sandwiches and deli products
+                  PACKAGED_SANDWICHES_DELI_PRODUCTS =
+                    T.let(
+                      :packaged_sandwiches_deli_products,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Prepared foods
+                  PREPARED_FOODS =
+                    T.let(
+                      :prepared_foods,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Deli items
+                  DELI_ITEMS =
+                    T.let(
+                      :deli_items,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General food service
+                  GENERAL_FOODSERVICE =
+                    T.let(
+                      :general_foodservice,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General lottery
+                  GENERAL_LOTTERY =
+                    T.let(
+                      :general_lottery,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Instant lottery
+                  LOTTERY_INSTANT =
+                    T.let(
+                      :lottery_instant,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Online lottery
+                  LOTTERY_ONLINE =
+                    T.let(
+                      :lottery_online,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other lottery
+                  LOTTERY_OTHER =
+                    T.let(
+                      :lottery_other,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General money order
+                  GENERAL_MONEY_ORDER =
+                    T.let(
+                      :general_money_order,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Vendor payment money order
+                  MONEY_ORDER_VENDOR_PAYMENT =
+                    T.let(
+                      :money_order_vendor_payment,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Payroll check money order
+                  MONEY_ORDER_PAYROLL_CHECK =
+                    T.let(
+                      :money_order_payroll_check,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Gift certificate money order
+                  MONEY_ORDER_GIFT_CERTIFICATE =
+                    T.let(
+                      :money_order_gift_certificate,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Refund check money order
+                  MONEY_ORDER_REFUND_CHECK =
+                    T.let(
+                      :money_order_refund_check,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Official check money order
+                  MONEY_ORDER_OFFICIAL_CHECK =
+                    T.let(
+                      :money_order_official_check,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Rebate check money order
+                  MONEY_ORDER_REBATE_CHECK =
+                    T.let(
+                      :money_order_rebate_check,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Dividend check money order
+                  MONEY_ORDER_DIVIDEND_CHECK =
+                    T.let(
+                      :money_order_dividend_check,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Utility check money order
+                  MONEY_ORDER_UTILITY_CHECK =
+                    T.let(
+                      :money_order_utility_check,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General store service
+                  GENERAL_STORE_SERVICE =
+                    T.let(
+                      :general_store_service,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Home delivery
+                  HOME_DELIVERY =
+                    T.let(
+                      :home_delivery,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Prepaid card purchase
+                  PREPAID_CARDS_PURCHASE =
+                    T.let(
+                      :prepaid_cards_purchase,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Prepaid card activation or recharge
+                  PREPAID_CARDS_ACTIVATION_RECHARGE =
+                    T.let(
+                      :prepaid_cards_activation_recharge,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Membership or loyalty
+                  MEMBERSHIP_LOYALTY =
+                    T.let(
+                      :membership_loyalty,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General publications
+                  GENERAL_PUBLICATIONS =
+                    T.let(
+                      :general_publications,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # PIN activation of a prepaid card
+                  PIN_ACTIVATE_PREPAID_CARD =
+                    T.let(
+                      :pin_activate_prepaid_card,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # PIN return of a prepaid card
+                  PIN_RETURN_PREPAID_CARD =
+                    T.let(
+                      :pin_return_prepaid_card,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Enable device or handset unlock
+                  ENABLE_DEVICE_HANDSET_UNLOCK =
+                    T.let(
+                      :enable_device_handset_unlock,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Disable device or handset lock
+                  DISABLE_DEVICE_HANDSET_LOCK =
+                    T.let(
+                      :disable_device_handset_lock,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Third-party prepaid card activation
+                  THIRD_PARTY_PREPAID_CARD_ACTIVATE =
+                    T.let(
+                      :third_party_prepaid_card_activate,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Third-party prepaid card reload
+                  THIRD_PARTY_PREPAID_CARD_RELOAD =
+                    T.let(
+                      :third_party_prepaid_card_reload,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Financial prepaid card activation
+                  FINANCIAL_PREPAID_CARD_ACTIVATE =
+                    T.let(
+                      :financial_prepaid_card_activate,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Financial prepaid card reload
+                  FINANCIAL_PREPAID_CARD_RELOAD =
+                    T.let(
+                      :financial_prepaid_card_reload,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Proprietary prepaid card activation
+                  PROPRIETARY_PREPAID_CARD_ACTIVATE =
+                    T.let(
+                      :proprietary_prepaid_card_activate,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Proprietary prepaid card reload
+                  PROPRIETARY_PREPAID_CARD_RELOAD =
+                    T.let(
+                      :proprietary_prepaid_card_reload,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General purpose card activation
+                  GENERAL_PURPOSE_ACTIVATE =
+                    T.let(
+                      :general_purpose_activate,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General purpose card reload
+                  GENERAL_PURPOSE_RELOAD =
+                    T.let(
+                      :general_purpose_reload,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Real-time recharge
+                  REAL_TIME_RECHARGE =
+                    T.let(
+                      :real_time_recharge,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wireless real-time recharge
+                  WIRELESS_REAL_TIME_RECHARGE =
+                    T.let(
+                      :wireless_real_time_recharge,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Single payee bill pay
+                  SINGLE_PAYEE_BILL_PAY =
+                    T.let(
+                      :single_payee_bill_pay,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Multiple payee bill pay
+                  MULTIPLE_PAYEE_BILL_PAY =
+                    T.let(
+                      :multiple_payee_bill_pay,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged diesel exhaust fluid
+                  PACKAGED_DIESEL_EXHAUST_FLUID =
+                    T.let(
+                      :packaged_diesel_exhaust_fluid,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged B99 biodiesel
+                  PACKAGED_B99 =
+                    T.let(
+                      :packaged_b99,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged B100 biodiesel
+                  PACKAGED_B100 =
+                    T.let(
+                      :packaged_b100,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged additive
+                  PACKAGED_ADDITIVE =
+                    T.let(
+                      :packaged_additive,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged kerosene
+                  PACKAGED_KEROSENE =
+                    T.let(
+                      :packaged_kerosene,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged propane
+                  PACKAGED_PROPANE =
+                    T.let(
+                      :packaged_propane,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous packaged fuels
+                  MISCELLANEOUS_PACKAGED_FUELS =
+                    T.let(
+                      :miscellaneous_packaged_fuels,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Marine service
+                  MARINE_SERVICE =
+                    T.let(
+                      :marine_service,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Marine labor
+                  MARINE_LABOR =
+                    T.let(
+                      :marine_labor,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Marine work order
+                  MARINE_WORK_ORDER =
+                    T.let(
+                      :marine_work_order,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Launch fee
+                  LAUNCH_FEE =
+                    T.let(
+                      :launch_fee,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Slip rental
+                  SLIP_RENTAL =
+                    T.let(
+                      :slip_rental,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous marine products and services
+                  MISCELLANEOUS_MARINE_PRODUCTS_SERVICES =
+                    T.let(
+                      :miscellaneous_marine_products_services,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Scales
+                  SCALES =
+                    T.let(
+                      :scales,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Shower
+                  SHOWER =
+                    T.let(
+                      :shower,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tire repair
+                  TIRE_REPAIR =
+                    T.let(
+                      :tire_repair,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Lodging
+                  LODGING =
+                    T.let(
+                      :lodging,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Wash out
+                  WASH_OUT =
+                    T.let(
+                      :wash_out,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Trailer wash
+                  TRAILER_WASH =
+                    T.let(
+                      :trailer_wash,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Recreational vehicle dump fee
+                  RECREATIONAL_VEHICLE_DUMP_FEE =
+                    T.let(
+                      :recreational_vehicle_dump_fee,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Electric vehicle charging fee
+                  ELECTRIC_VEHICLE_CHARGING_FEE =
+                    T.let(
+                      :electric_vehicle_charging_fee,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Electric vehicle battery exchanges
+                  ELECTRIC_VEHICLE_BATTERY_EXCHANGES =
+                    T.let(
+                      :electric_vehicle_battery_exchanges,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Toll payments
+                  TOLL_PAYMENTS =
+                    T.let(
+                      :toll_payments,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Self service car wash
+                  SELF_SERVICE_CAR_WASH =
+                    T.let(
+                      :self_service_car_wash,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Car care and detailing
+                  CAR_CARE_DETAILING =
+                    T.let(
+                      :car_care_detailing,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cannabidiol
+                  CANNABIDIOL =
+                    T.let(
+                      :cannabidiol,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Discount
+                  DISCOUNT =
+                    T.let(
+                      :discount,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Coupon
+                  COUPON =
+                    T.let(
+                      :coupon,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Instant lottery pay out
+                  LOTTERY_PAY_OUT_INSTANT =
+                    T.let(
+                      :lottery_pay_out_instant,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Online lottery pay out
+                  LOTTERY_PAY_OUT_ONLINE =
+                    T.let(
+                      :lottery_pay_out_online,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other lottery pay out
+                  LOTTERY_PAY_OUT_OTHER =
+                    T.let(
+                      :lottery_pay_out_other,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Split tender
+                  SPLIT_TENDER =
+                    T.let(
+                      :split_tender,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tax discount or forgiven tax
+                  TAX_DISCOUNT_FORGIVEN =
+                    T.let(
+                      :tax_discount_forgiven,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Local discount
+                  LOCAL_DISCOUNT =
+                    T.let(
+                      :local_discount,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Point-of-sale loyalty reserved discount
+                  POINT_OF_SALE_LOYALTY_RESERVED_DISCOUNT =
+                    T.let(
+                      :point_of_sale_loyalty_reserved_discount,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Bottle deposit refund
+                  BOTTLE_DEPOSIT_REFUND =
+                    T.let(
+                      :bottle_deposit_refund,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous negative administrative item
+                  MISCELLANEOUS_NEGATIVE_ADMINISTRATIVE =
+                    T.let(
+                      :miscellaneous_negative_administrative,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Tax
+                  TAX =
+                    T.let(
+                      :tax,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cash back
+                  CASH_BACK =
+                    T.let(
+                      :cash_back,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cash back fee
+                  CASH_BACK_FEE =
+                    T.let(
+                      :cash_back_fee,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Fee
+                  FEE =
+                    T.let(
+                      :fee,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous aviation tax
+                  MISCELLANEOUS_AVIATION_TAX =
+                    T.let(
+                      :miscellaneous_aviation_tax,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Canadian Goods and Services Tax, Harmonized Sales Tax, or value-added tax
+                  CANADIAN_GOODS_AND_SERVICES_TAX_OR_HARMONIZED_SALES_TAX_OR_VALUE_ADDED_TAX =
+                    T.let(
+                      :canadian_goods_and_services_tax_or_harmonized_sales_tax_or_value_added_tax,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Canadian Provincial Sales Tax, Quebec Sales Tax, or value-added tax
+                  CANADIAN_PROVINCIAL_SALES_TAX_OR_QUEBEC_SALES_TAX_OR_VALUE_ADDED_TAX =
+                    T.let(
+                      :canadian_provincial_sales_tax_or_quebec_sales_tax_or_value_added_tax,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Canadian SWT rate
+                  SWT_RATE_CANADIAN =
+                    T.let(
+                      :swt_rate_canadian,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Jet fuel federal excise tax
+                  JET_FEDERAL_EXCISE_TAX =
+                    T.let(
+                      :jet_federal_excise_tax,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Aviation gasoline federal excise tax
+                  AVIATION_GASOLINE_FEDERAL_EXCISE_TAX =
+                    T.let(
+                      :aviation_gasoline_federal_excise_tax,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Charity
+                  CHARITY =
+                    T.let(
+                      :charity,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Gratuity
+                  GRATUITY =
+                    T.let(
+                      :gratuity,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Bottle deposit
+                  BOTTLE_DEPOSIT =
+                    T.let(
+                      :bottle_deposit,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Miscellaneous administrative item
+                  MISCELLANEOUS_ADMINISTRATIVE =
+                    T.let(
+                      :miscellaneous_administrative,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General merchandise
+                  GENERAL_MERCHANDISE =
+                    T.let(
+                      :general_merchandise,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General ice
+                  GENERAL_ICE =
+                    T.let(
+                      :general_ice,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General tobacco
+                  GENERAL_TOBACCO =
+                    T.let(
+                      :general_tobacco,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Cigarettes
+                  CIGARETTES =
+                    T.let(
+                      :cigarettes,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other tobacco
+                  TOBACCO_OTHER =
+                    T.let(
+                      :tobacco_other,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # General packaged beverage
+                  GENERAL_PACKAGED_BEVERAGE =
+                    T.let(
+                      :general_packaged_beverage,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Non-alcoholic packaged beverages
+                  PACKAGED_BEVERAGES_NON_ALCOHOLIC =
+                    T.let(
+                      :packaged_beverages_non_alcoholic,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Packaged juice
+                  PACKAGED_JUICE =
+                    T.let(
+                      :packaged_juice,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Other packaged beverages
+                  OTHER_PACKAGED_BEVERAGES =
+                    T.let(
+                      :other_packaged_beverages,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  # Unknown
+                  UNKNOWN =
+                    T.let(
+                      :unknown,
+                      Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                    )
+
+                  sig do
+                    override.returns(
+                      T::Array[
+                        Increase::CardPayment::Element::CardValidation::NetworkDetails::Visa::Fleet::NonFuelProductCode::TaggedSymbol
+                      ]
+                    )
+                  end
+                  def self.values
+                  end
                 end
               end
 

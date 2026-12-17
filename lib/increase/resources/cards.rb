@@ -5,7 +5,7 @@ module Increase
     class Cards
       # Create a Card
       #
-      # @overload create(account_id:, authorization_controls: nil, billing_address: nil, cardholder_name: nil, description: nil, digital_wallet: nil, entity_id: nil, replacement_for: nil, request_options: {})
+      # @overload create(account_id:, authorization_controls: nil, billing_address: nil, card_program: nil, cardholder_name: nil, description: nil, digital_wallet: nil, entity_id: nil, replacement_for: nil, request_options: {})
       #
       # @param account_id [String] The Account the card should belong to.
       #
@@ -16,6 +16,9 @@ module Increase
       #   The card's billing address. This is used in card authorizations to
       #   [validate the address provided by the acquirer](/documentation/address-verification-system-codes-and-overrides).
       #   If not provided, the address associated with the account's entity will be used.
+      #
+      # @param card_program [Increase::Models::CardCreateParams::CardProgram]
+      #   Details about the specific type of card program being created.
       #
       # @param cardholder_name [Increase::Models::CardCreateParams::CardholderName]
       #   The name of the cardholder. Used to respond to Account Name Inquiry requests
