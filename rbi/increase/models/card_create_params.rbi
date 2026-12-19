@@ -42,6 +42,17 @@ module Increase
       end
       attr_writer :billing_address
 
+      # Details about the specific type of card program being created.
+      sig { returns(T.nilable(Increase::CardCreateParams::CardProgram)) }
+      attr_reader :card_program
+
+      sig do
+        params(
+          card_program: Increase::CardCreateParams::CardProgram::OrHash
+        ).void
+      end
+      attr_writer :card_program
+
       # The name of the cardholder. Used to respond to Account Name Inquiry requests
       # from acquirers in Card Validations.
       sig { returns(T.nilable(Increase::CardCreateParams::CardholderName)) }
@@ -102,6 +113,7 @@ module Increase
           authorization_controls:
             Increase::CardCreateParams::AuthorizationControls::OrHash,
           billing_address: Increase::CardCreateParams::BillingAddress::OrHash,
+          card_program: Increase::CardCreateParams::CardProgram::OrHash,
           cardholder_name: Increase::CardCreateParams::CardholderName::OrHash,
           description: String,
           digital_wallet: Increase::CardCreateParams::DigitalWallet::OrHash,
@@ -119,6 +131,8 @@ module Increase
         # [validate the address provided by the acquirer](/documentation/address-verification-system-codes-and-overrides).
         # If not provided, the address associated with the account's entity will be used.
         billing_address: nil,
+        # Details about the specific type of card program being created.
+        card_program: nil,
         # The name of the cardholder. Used to respond to Account Name Inquiry requests
         # from acquirers in Card Validations.
         cardholder_name: nil,
@@ -147,6 +161,7 @@ module Increase
             authorization_controls:
               Increase::CardCreateParams::AuthorizationControls,
             billing_address: Increase::CardCreateParams::BillingAddress,
+            card_program: Increase::CardCreateParams::CardProgram,
             cardholder_name: Increase::CardCreateParams::CardholderName,
             description: String,
             digital_wallet: Increase::CardCreateParams::DigitalWallet,
@@ -1295,6 +1310,827 @@ module Increase
           )
         end
         def to_hash
+        end
+      end
+
+      class CardProgram < Increase::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              Increase::CardCreateParams::CardProgram,
+              Increase::Internal::AnyHash
+            )
+          end
+
+        # The type of card to create.
+        sig do
+          returns(
+            Increase::CardCreateParams::CardProgram::ProgramType::OrSymbol
+          )
+        end
+        attr_accessor :program_type
+
+        # Details for a Commercial Choice Omni card. Required if `program_type` is equal
+        # to `commercial_choice_omni`.
+        sig do
+          returns(
+            T.nilable(
+              Increase::CardCreateParams::CardProgram::CommercialChoiceOmni
+            )
+          )
+        end
+        attr_reader :commercial_choice_omni
+
+        sig do
+          params(
+            commercial_choice_omni:
+              Increase::CardCreateParams::CardProgram::CommercialChoiceOmni::OrHash
+          ).void
+        end
+        attr_writer :commercial_choice_omni
+
+        # Details for a fleet card. Required if `program_type` is equal to `fleet`.
+        sig do
+          returns(T.nilable(Increase::CardCreateParams::CardProgram::Fleet))
+        end
+        attr_reader :fleet
+
+        sig do
+          params(
+            fleet: Increase::CardCreateParams::CardProgram::Fleet::OrHash
+          ).void
+        end
+        attr_writer :fleet
+
+        # Details about the specific type of card program being created.
+        sig do
+          params(
+            program_type:
+              Increase::CardCreateParams::CardProgram::ProgramType::OrSymbol,
+            commercial_choice_omni:
+              Increase::CardCreateParams::CardProgram::CommercialChoiceOmni::OrHash,
+            fleet: Increase::CardCreateParams::CardProgram::Fleet::OrHash
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # The type of card to create.
+          program_type:,
+          # Details for a Commercial Choice Omni card. Required if `program_type` is equal
+          # to `commercial_choice_omni`.
+          commercial_choice_omni: nil,
+          # Details for a fleet card. Required if `program_type` is equal to `fleet`.
+          fleet: nil
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              program_type:
+                Increase::CardCreateParams::CardProgram::ProgramType::OrSymbol,
+              commercial_choice_omni:
+                Increase::CardCreateParams::CardProgram::CommercialChoiceOmni,
+              fleet: Increase::CardCreateParams::CardProgram::Fleet
+            }
+          )
+        end
+        def to_hash
+        end
+
+        # The type of card to create.
+        module ProgramType
+          extend Increase::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                Increase::CardCreateParams::CardProgram::ProgramType
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          # A corporate credit card.
+          CORPORATE_CREDIT =
+            T.let(
+              :corporate_credit,
+              Increase::CardCreateParams::CardProgram::ProgramType::TaggedSymbol
+            )
+
+          # A corporate prepaid card.
+          CORPORATE_PREPAID =
+            T.let(
+              :corporate_prepaid,
+              Increase::CardCreateParams::CardProgram::ProgramType::TaggedSymbol
+            )
+
+          # A business credit card.
+          BUSINESS_CREDIT =
+            T.let(
+              :business_credit,
+              Increase::CardCreateParams::CardProgram::ProgramType::TaggedSymbol
+            )
+
+          # A business debit card.
+          BUSINESS_DEBIT =
+            T.let(
+              :business_debit,
+              Increase::CardCreateParams::CardProgram::ProgramType::TaggedSymbol
+            )
+
+          # A consumer credit card.
+          CONSUMER_CREDIT =
+            T.let(
+              :consumer_credit,
+              Increase::CardCreateParams::CardProgram::ProgramType::TaggedSymbol
+            )
+
+          # A consumer debit card.
+          CONSUMER_DEBIT =
+            T.let(
+              :consumer_debit,
+              Increase::CardCreateParams::CardProgram::ProgramType::TaggedSymbol
+            )
+
+          # A prepaid card for workplace benefits (FSA/HRA).
+          WORKPLACE_BENEFITS_PREPAID =
+            T.let(
+              :workplace_benefits_prepaid,
+              Increase::CardCreateParams::CardProgram::ProgramType::TaggedSymbol
+            )
+
+          # A fleet card for managing fuel and vehicle expenses.
+          FLEET =
+            T.let(
+              :fleet,
+              Increase::CardCreateParams::CardProgram::ProgramType::TaggedSymbol
+            )
+
+          # A virtual-only commercial card product for custom interchange agreements.
+          COMMERCIAL_CHOICE_OMNI =
+            T.let(
+              :commercial_choice_omni,
+              Increase::CardCreateParams::CardProgram::ProgramType::TaggedSymbol
+            )
+
+          # A prepaid card for employee benefits, such as a health savings account (HSA).
+          EMPLOYEE_BENEFITS_PREPAID =
+            T.let(
+              :employee_benefits_prepaid,
+              Increase::CardCreateParams::CardProgram::ProgramType::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Increase::CardCreateParams::CardProgram::ProgramType::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
+        end
+
+        class CommercialChoiceOmni < Increase::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Increase::CardCreateParams::CardProgram::CommercialChoiceOmni,
+                Increase::Internal::AnyHash
+              )
+            end
+
+          # The interchange rate for the card as a string containing a decimal number. For
+          # example, 2.5% would be represented as "0.025". The rate must be one of the rates
+          # set up for your program, and is required if your program has more than one.
+          sig { returns(T.nilable(String)) }
+          attr_reader :rate
+
+          sig { params(rate: String).void }
+          attr_writer :rate
+
+          # Details for a Commercial Choice Omni card. Required if `program_type` is equal
+          # to `commercial_choice_omni`.
+          sig { params(rate: String).returns(T.attached_class) }
+          def self.new(
+            # The interchange rate for the card as a string containing a decimal number. For
+            # example, 2.5% would be represented as "0.025". The rate must be one of the rates
+            # set up for your program, and is required if your program has more than one.
+            rate: nil
+          )
+          end
+
+          sig { override.returns({ rate: String }) }
+          def to_hash
+          end
+        end
+
+        class Fleet < Increase::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Increase::CardCreateParams::CardProgram::Fleet,
+                Increase::Internal::AnyHash
+              )
+            end
+
+          # The data the terminal prompts the cardholder for when the card is used, in
+          # order. The cardholder enters each value as digits and can skip a prompt. If not
+          # provided, the cardholder is not prompted.
+          sig do
+            returns(
+              T.nilable(
+                T::Array[Increase::CardCreateParams::CardProgram::Fleet::Prompt]
+              )
+            )
+          end
+          attr_reader :prompts
+
+          sig do
+            params(
+              prompts:
+                T::Array[
+                  Increase::CardCreateParams::CardProgram::Fleet::Prompt::OrHash
+                ]
+            ).void
+          end
+          attr_writer :prompts
+
+          # Restricts what the card can be used to purchase at fuel merchants. The
+          # restrictions are enforced by terminals that support Visa Fleet chip cards. If
+          # not provided, the card is not restricted.
+          sig do
+            returns(
+              T.nilable(
+                Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions
+              )
+            )
+          end
+          attr_reader :purchase_restrictions
+
+          sig do
+            params(
+              purchase_restrictions:
+                Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::OrHash
+            ).void
+          end
+          attr_writer :purchase_restrictions
+
+          # Details for a fleet card. Required if `program_type` is equal to `fleet`.
+          sig do
+            params(
+              prompts:
+                T::Array[
+                  Increase::CardCreateParams::CardProgram::Fleet::Prompt::OrHash
+                ],
+              purchase_restrictions:
+                Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::OrHash
+            ).returns(T.attached_class)
+          end
+          def self.new(
+            # The data the terminal prompts the cardholder for when the card is used, in
+            # order. The cardholder enters each value as digits and can skip a prompt. If not
+            # provided, the cardholder is not prompted.
+            prompts: nil,
+            # Restricts what the card can be used to purchase at fuel merchants. The
+            # restrictions are enforced by terminals that support Visa Fleet chip cards. If
+            # not provided, the card is not restricted.
+            purchase_restrictions: nil
+          )
+          end
+
+          sig do
+            override.returns(
+              {
+                prompts:
+                  T::Array[
+                    Increase::CardCreateParams::CardProgram::Fleet::Prompt
+                  ],
+                purchase_restrictions:
+                  Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions
+              }
+            )
+          end
+          def to_hash
+          end
+
+          class Prompt < Increase::Internal::Type::BaseModel
+            OrHash =
+              T.type_alias do
+                T.any(
+                  Increase::CardCreateParams::CardProgram::Fleet::Prompt,
+                  Increase::Internal::AnyHash
+                )
+              end
+
+            # The data to prompt for. Each category can only be prompted for once, and only
+            # one of `generic_identifier`, `vehicle_identifier`, and `driver_identifier` can
+            # be prompted for.
+            sig do
+              returns(
+                Increase::CardCreateParams::CardProgram::Fleet::Prompt::Category::OrSymbol
+              )
+            end
+            attr_accessor :category
+
+            sig do
+              params(
+                category:
+                  Increase::CardCreateParams::CardProgram::Fleet::Prompt::Category::OrSymbol
+              ).returns(T.attached_class)
+            end
+            def self.new(
+              # The data to prompt for. Each category can only be prompted for once, and only
+              # one of `generic_identifier`, `vehicle_identifier`, and `driver_identifier` can
+              # be prompted for.
+              category:
+            )
+            end
+
+            sig do
+              override.returns(
+                {
+                  category:
+                    Increase::CardCreateParams::CardProgram::Fleet::Prompt::Category::OrSymbol
+                }
+              )
+            end
+            def to_hash
+            end
+
+            # The data to prompt for. Each category can only be prompted for once, and only
+            # one of `generic_identifier`, `vehicle_identifier`, and `driver_identifier` can
+            # be prompted for.
+            module Category
+              extend Increase::Internal::Type::Enum
+
+              TaggedSymbol =
+                T.type_alias do
+                  T.all(
+                    Symbol,
+                    Increase::CardCreateParams::CardProgram::Fleet::Prompt::Category
+                  )
+                end
+              OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+              # A generic identifier. The terminal prompts for "User ID".
+              GENERIC_IDENTIFIER =
+                T.let(
+                  :generic_identifier,
+                  Increase::CardCreateParams::CardProgram::Fleet::Prompt::Category::TaggedSymbol
+                )
+
+              # The identifier of the vehicle.
+              VEHICLE_IDENTIFIER =
+                T.let(
+                  :vehicle_identifier,
+                  Increase::CardCreateParams::CardProgram::Fleet::Prompt::Category::TaggedSymbol
+                )
+
+              # The identifier of the driver.
+              DRIVER_IDENTIFIER =
+                T.let(
+                  :driver_identifier,
+                  Increase::CardCreateParams::CardProgram::Fleet::Prompt::Category::TaggedSymbol
+                )
+
+              # The odometer reading of the vehicle.
+              ODOMETER_READING =
+                T.let(
+                  :odometer_reading,
+                  Increase::CardCreateParams::CardProgram::Fleet::Prompt::Category::TaggedSymbol
+                )
+
+              # The trailer number.
+              TRAILER_NUMBER =
+                T.let(
+                  :trailer_number,
+                  Increase::CardCreateParams::CardProgram::Fleet::Prompt::Category::TaggedSymbol
+                )
+
+              # The employee number.
+              EMPLOYEE_NUMBER =
+                T.let(
+                  :employee_number,
+                  Increase::CardCreateParams::CardProgram::Fleet::Prompt::Category::TaggedSymbol
+                )
+
+              # The work order or purchase order number. Do not use this for cards that are also stored on file with merchants.
+              WORK_ORDER_OR_PURCHASE_ORDER_NUMBER =
+                T.let(
+                  :work_order_or_purchase_order_number,
+                  Increase::CardCreateParams::CardProgram::Fleet::Prompt::Category::TaggedSymbol
+                )
+
+              sig do
+                override.returns(
+                  T::Array[
+                    Increase::CardCreateParams::CardProgram::Fleet::Prompt::Category::TaggedSymbol
+                  ]
+                )
+              end
+              def self.values
+              end
+            end
+          end
+
+          class PurchaseRestrictions < Increase::Internal::Type::BaseModel
+            OrHash =
+              T.type_alias do
+                T.any(
+                  Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions,
+                  Increase::Internal::AnyHash
+                )
+              end
+
+            # The categories of products and services the card can be used to purchase.
+            # Purchases in every other category are restricted.
+            sig do
+              returns(
+                T::Array[
+                  Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory
+                ]
+              )
+            end
+            attr_accessor :allowed_categories
+
+            # The grades of gasoline the card can be used to purchase. Requires `gasoline` to
+            # be an allowed category. If not provided, every grade is allowed.
+            sig do
+              returns(
+                T.nilable(
+                  T::Array[
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade
+                  ]
+                )
+              )
+            end
+            attr_reader :allowed_gasoline_grades
+
+            sig do
+              params(
+                allowed_gasoline_grades:
+                  T::Array[
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::OrHash
+                  ]
+              ).void
+            end
+            attr_writer :allowed_gasoline_grades
+
+            # Restricts what the card can be used to purchase at fuel merchants. The
+            # restrictions are enforced by terminals that support Visa Fleet chip cards. If
+            # not provided, the card is not restricted.
+            sig do
+              params(
+                allowed_categories:
+                  T::Array[
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::OrHash
+                  ],
+                allowed_gasoline_grades:
+                  T::Array[
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::OrHash
+                  ]
+              ).returns(T.attached_class)
+            end
+            def self.new(
+              # The categories of products and services the card can be used to purchase.
+              # Purchases in every other category are restricted.
+              allowed_categories:,
+              # The grades of gasoline the card can be used to purchase. Requires `gasoline` to
+              # be an allowed category. If not provided, every grade is allowed.
+              allowed_gasoline_grades: nil
+            )
+            end
+
+            sig do
+              override.returns(
+                {
+                  allowed_categories:
+                    T::Array[
+                      Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory
+                    ],
+                  allowed_gasoline_grades:
+                    T::Array[
+                      Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade
+                    ]
+                }
+              )
+            end
+            def to_hash
+            end
+
+            class AllowedCategory < Increase::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory,
+                    Increase::Internal::AnyHash
+                  )
+                end
+
+              # The category that is allowed.
+              sig do
+                returns(
+                  Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::OrSymbol
+                )
+              end
+              attr_accessor :category
+
+              sig do
+                params(
+                  category:
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::OrSymbol
+                ).returns(T.attached_class)
+              end
+              def self.new(
+                # The category that is allowed.
+                category:
+              )
+              end
+
+              sig do
+                override.returns(
+                  {
+                    category:
+                      Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::OrSymbol
+                  }
+                )
+              end
+              def to_hash
+              end
+
+              # The category that is allowed.
+              module Category
+                extend Increase::Internal::Type::Enum
+
+                TaggedSymbol =
+                  T.type_alias do
+                    T.all(
+                      Symbol,
+                      Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category
+                    )
+                  end
+                OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                # Dispensed gasoline, including ethanol blends.
+                GASOLINE =
+                  T.let(
+                    :gasoline,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Dispensed diesel, including biodiesel, diesel exhaust fluid, and heating oil.
+                DIESEL =
+                  T.let(
+                    :diesel,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Dispensed off-road fuels, such as non-taxable gasoline and diesel and reefer fuel.
+                OFF_ROAD_FUEL =
+                  T.let(
+                    :off_road_fuel,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Electric vehicle charging.
+                ELECTRIC_VEHICLE_CHARGING =
+                  T.let(
+                    :electric_vehicle_charging,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Dispensed compressed or liquefied natural gas, including hydrogen blends.
+                NATURAL_GAS =
+                  T.let(
+                    :natural_gas,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Dispensed kerosene.
+                KEROSENE =
+                  T.let(
+                    :kerosene,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Aviation fuels.
+                AVIATION_FUEL =
+                  T.let(
+                    :aviation_fuel,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Marine fuels.
+                MARINE_FUEL =
+                  T.let(
+                    :marine_fuel,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Packaged fuels sold in bulk, including containers of diesel exhaust fluid.
+                PACKAGED_FUEL =
+                  T.let(
+                    :packaged_fuel,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Vehicle products and services, such as motor oil, car washes, and repairs.
+                VEHICLE_PRODUCTS_AND_SERVICES =
+                  T.let(
+                    :vehicle_products_and_services,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Aviation products and services.
+                AVIATION_PRODUCTS_AND_SERVICES =
+                  T.let(
+                    :aviation_products_and_services,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Marine products and services.
+                MARINE_PRODUCTS_AND_SERVICES =
+                  T.let(
+                    :marine_products_and_services,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # General merchandise.
+                MERCHANDISE =
+                  T.let(
+                    :merchandise,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Store services.
+                STORE_SERVICES =
+                  T.let(
+                    :store_services,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Tobacco products.
+                TOBACCO =
+                  T.let(
+                    :tobacco,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Alcohol.
+                ALCOHOL =
+                  T.let(
+                    :alcohol,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Food and non-alcoholic beverages.
+                FOOD =
+                  T.let(
+                    :food,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Lottery tickets.
+                LOTTERY =
+                  T.let(
+                    :lottery,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Money orders.
+                MONEY_ORDERS =
+                  T.let(
+                    :money_orders,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Health and beauty care products.
+                HEALTH_AND_BEAUTY =
+                  T.let(
+                    :health_and_beauty,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # General publications, such as newspapers and magazines.
+                GENERAL_PUBLICATIONS =
+                  T.let(
+                    :general_publications,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Prepaid cards and bill payments.
+                PREPAID_AND_BILL_PAY =
+                  T.let(
+                    :prepaid_and_bill_pay,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                # Cannabinoid products.
+                CANNABINOIDS =
+                  T.let(
+                    :cannabinoids,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                  )
+
+                sig do
+                  override.returns(
+                    T::Array[
+                      Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedCategory::Category::TaggedSymbol
+                    ]
+                  )
+                end
+                def self.values
+                end
+              end
+            end
+
+            class AllowedGasolineGrade < Increase::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade,
+                    Increase::Internal::AnyHash
+                  )
+                end
+
+              # The grade of gasoline that is allowed.
+              sig do
+                returns(
+                  Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::Grade::OrSymbol
+                )
+              end
+              attr_accessor :grade
+
+              sig do
+                params(
+                  grade:
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::Grade::OrSymbol
+                ).returns(T.attached_class)
+              end
+              def self.new(
+                # The grade of gasoline that is allowed.
+                grade:
+              )
+              end
+
+              sig do
+                override.returns(
+                  {
+                    grade:
+                      Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::Grade::OrSymbol
+                  }
+                )
+              end
+              def to_hash
+              end
+
+              # The grade of gasoline that is allowed.
+              module Grade
+                extend Increase::Internal::Type::Enum
+
+                TaggedSymbol =
+                  T.type_alias do
+                    T.all(
+                      Symbol,
+                      Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::Grade
+                    )
+                  end
+                OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                # Regular gasoline, including blends.
+                REGULAR =
+                  T.let(
+                    :regular,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::Grade::TaggedSymbol
+                  )
+
+                # Mid-grade or plus gasoline, including blends.
+                MID_OR_PLUS =
+                  T.let(
+                    :mid_or_plus,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::Grade::TaggedSymbol
+                  )
+
+                # Premium or super gasoline, including blends.
+                PREMIUM_OR_SUPER =
+                  T.let(
+                    :premium_or_super,
+                    Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::Grade::TaggedSymbol
+                  )
+
+                sig do
+                  override.returns(
+                    T::Array[
+                      Increase::CardCreateParams::CardProgram::Fleet::PurchaseRestrictions::AllowedGasolineGrade::Grade::TaggedSymbol
+                    ]
+                  )
+                end
+                def self.values
+                end
+              end
+            end
+          end
         end
       end
 

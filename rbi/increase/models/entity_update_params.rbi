@@ -461,13 +461,23 @@ module Increase
           end
           attr_writer :category
 
+          # The date on which the legal identifier was issued. This field isn't required,
+          # but it can be useful to track cases where a US tax identifier is recently
+          # issued.
+          sig { returns(T.nilable(Date)) }
+          attr_reader :issued_on
+
+          sig { params(issued_on: Date).void }
+          attr_writer :issued_on
+
           # The legal identifier of the corporation. This is usually the Employer
           # Identification Number (EIN).
           sig do
             params(
               value: String,
               category:
-                Increase::EntityUpdateParams::Corporation::LegalIdentifier::Category::OrSymbol
+                Increase::EntityUpdateParams::Corporation::LegalIdentifier::Category::OrSymbol,
+              issued_on: Date
             ).returns(T.attached_class)
           end
           def self.new(
@@ -477,7 +487,11 @@ module Increase
             # The category of the legal identifier.
             #
             # Defaults to `us_employer_identification_number`.
-            category: nil
+            category: nil,
+            # The date on which the legal identifier was issued. This field isn't required,
+            # but it can be useful to track cases where a US tax identifier is recently
+            # issued.
+            issued_on: nil
           )
           end
 
@@ -486,7 +500,8 @@ module Increase
               {
                 value: String,
                 category:
-                  Increase::EntityUpdateParams::Corporation::LegalIdentifier::Category::OrSymbol
+                  Increase::EntityUpdateParams::Corporation::LegalIdentifier::Category::OrSymbol,
+                issued_on: Date
               }
             )
           end

@@ -400,21 +400,26 @@ module Increase
         type legal_identifier =
           {
             category: Increase::Models::Entity::Corporation::LegalIdentifier::category,
+            issued_on: Date?,
             value: String
           }
 
         class LegalIdentifier < Increase::Internal::Type::BaseModel
           attr_accessor category: Increase::Models::Entity::Corporation::LegalIdentifier::category
 
+          attr_accessor issued_on: Date?
+
           attr_accessor value: String
 
           def initialize: (
             category: Increase::Models::Entity::Corporation::LegalIdentifier::category,
+            issued_on: Date?,
             value: String
           ) -> void
 
           def to_hash: -> {
             category: Increase::Models::Entity::Corporation::LegalIdentifier::category,
+            issued_on: Date?,
             value: String
           }
 
