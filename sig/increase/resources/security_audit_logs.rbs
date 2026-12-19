@@ -1,0 +1,18 @@
+module Increase
+  module Resources
+    class SecurityAuditLogs
+      def retrieve: (
+        String security_audit_log_id,
+        ?request_options: Increase::request_opts
+      ) -> Increase::SecurityAuditLog
+
+      def list: (
+        ?cursor: String,
+        ?limit: Integer,
+        ?request_options: Increase::request_opts
+      ) -> Increase::Internal::Page[Increase::SecurityAuditLog]
+
+      def initialize: (client: Increase::Client) -> void
+    end
+  end
+end

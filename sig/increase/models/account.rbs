@@ -13,7 +13,6 @@ module Increase
         idempotency_key: String?,
         informational_entity_id: String?,
         interest_rate: String,
-        loan: Increase::Account::Loan?,
         name: String,
         program_id: String,
         status: Increase::Models::Account::status,
@@ -43,8 +42,6 @@ module Increase
 
       attr_accessor interest_rate: String
 
-      attr_accessor loan: Increase::Account::Loan?
-
       attr_accessor name: String
 
       attr_accessor program_id: String
@@ -65,7 +62,6 @@ module Increase
         idempotency_key: String?,
         informational_entity_id: String?,
         interest_rate: String,
-        loan: Increase::Account::Loan?,
         name: String,
         program_id: String,
         status: Increase::Models::Account::status,
@@ -84,7 +80,6 @@ module Increase
         idempotency_key: String?,
         informational_entity_id: String?,
         interest_rate: String,
-        loan: Increase::Account::Loan?,
         name: String,
         program_id: String,
         status: Increase::Models::Account::status,
@@ -135,54 +130,6 @@ module Increase
         DEPOSITS: :deposits
 
         def self?.values: -> ::Array[Increase::Models::Account::funding]
-      end
-
-      type loan =
-        {
-          credit_limit: Integer,
-          grace_period_days: Integer,
-          maturity_date: Date?,
-          statement_day_of_month: Integer,
-          statement_payment_type: Increase::Models::Account::Loan::statement_payment_type
-        }
-
-      class Loan < Increase::Internal::Type::BaseModel
-        attr_accessor credit_limit: Integer
-
-        attr_accessor grace_period_days: Integer
-
-        attr_accessor maturity_date: Date?
-
-        attr_accessor statement_day_of_month: Integer
-
-        attr_accessor statement_payment_type: Increase::Models::Account::Loan::statement_payment_type
-
-        def initialize: (
-          credit_limit: Integer,
-          grace_period_days: Integer,
-          maturity_date: Date?,
-          statement_day_of_month: Integer,
-          statement_payment_type: Increase::Models::Account::Loan::statement_payment_type
-        ) -> void
-
-        def to_hash: -> {
-          credit_limit: Integer,
-          grace_period_days: Integer,
-          maturity_date: Date?,
-          statement_day_of_month: Integer,
-          statement_payment_type: Increase::Models::Account::Loan::statement_payment_type
-        }
-
-        type statement_payment_type = :balance
-
-        module StatementPaymentType
-          extend Increase::Internal::Type::Enum
-
-          # The borrower must pay the full balance of the loan at the end of the statement period.
-          BALANCE: :balance
-
-          def self?.values: -> ::Array[Increase::Models::Account::Loan::statement_payment_type]
-        end
       end
 
       type status = :closed | :open

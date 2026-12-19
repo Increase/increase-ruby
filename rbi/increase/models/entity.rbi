@@ -959,6 +959,10 @@ module Increase
           end
           attr_accessor :category
 
+          # The date the legal identifier was issued.
+          sig { returns(T.nilable(Date)) }
+          attr_accessor :issued_on
+
           # The legal identifier itself.
           sig { returns(String) }
           attr_accessor :value
@@ -969,12 +973,15 @@ module Increase
             params(
               category:
                 Increase::Entity::Corporation::LegalIdentifier::Category::OrSymbol,
+              issued_on: T.nilable(Date),
               value: String
             ).returns(T.attached_class)
           end
           def self.new(
             # The category of the legal identifier.
             category:,
+            # The date the legal identifier was issued.
+            issued_on:,
             # The legal identifier itself.
             value:
           )
@@ -985,6 +992,7 @@ module Increase
               {
                 category:
                   Increase::Entity::Corporation::LegalIdentifier::Category::TaggedSymbol,
+                issued_on: T.nilable(Date),
                 value: String
               }
             )

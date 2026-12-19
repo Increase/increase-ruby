@@ -276,7 +276,15 @@ module Increase
           #   @return [Symbol, Increase::Models::EntityUpdateParams::Corporation::LegalIdentifier::Category, nil]
           optional :category, enum: -> { Increase::EntityUpdateParams::Corporation::LegalIdentifier::Category }
 
-          # @!method initialize(value:, category: nil)
+          # @!attribute issued_on
+          #   The date on which the legal identifier was issued. This field isn't required,
+          #   but it can be useful to track cases where a US tax identifier is recently
+          #   issued.
+          #
+          #   @return [Date, nil]
+          optional :issued_on, Date
+
+          # @!method initialize(value:, category: nil, issued_on: nil)
           #   The legal identifier of the corporation. This is usually the Employer
           #   Identification Number (EIN).
           #
@@ -288,6 +296,11 @@ module Increase
           #     The category of the legal identifier.
           #
           #     Defaults to `us_employer_identification_number`.
+          #
+          #   @param issued_on [Date]
+          #     The date on which the legal identifier was issued. This field isn't required,
+          #     but it can be useful to track cases where a US tax identifier is recently
+          #     issued.
 
           # The category of the legal identifier.
           #

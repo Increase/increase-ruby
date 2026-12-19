@@ -180,6 +180,9 @@ module Increase
     sig { returns(Increase::Resources::RealTimeDecisions) }
     attr_reader :real_time_decisions
 
+    sig { returns(Increase::Resources::SecurityAuditLogs) }
+    attr_reader :security_audit_logs
+
     sig { returns(Increase::Resources::IntrafiAccountEnrollments) }
     attr_reader :intrafi_account_enrollments
 

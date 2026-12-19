@@ -1,0 +1,484 @@
+module Increase
+  module Models
+    type security_audit_log =
+      {
+        id: String,
+        action: Increase::SecurityAuditLog::Action,
+        actor: Increase::SecurityAuditLog::Actor,
+        created_at: Time,
+        ip_address: String?,
+        type: Increase::Models::SecurityAuditLog::type_,
+        user_agent: String?
+      }
+
+    class SecurityAuditLog < Increase::Internal::Type::BaseModel
+      attr_accessor id: String
+
+      attr_accessor action: Increase::SecurityAuditLog::Action
+
+      attr_accessor actor: Increase::SecurityAuditLog::Actor
+
+      attr_accessor created_at: Time
+
+      attr_accessor ip_address: String?
+
+      attr_accessor type: Increase::Models::SecurityAuditLog::type_
+
+      attr_accessor user_agent: String?
+
+      def initialize: (
+        id: String,
+        action: Increase::SecurityAuditLog::Action,
+        actor: Increase::SecurityAuditLog::Actor,
+        created_at: Time,
+        ip_address: String?,
+        type: Increase::Models::SecurityAuditLog::type_,
+        user_agent: String?
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        action: Increase::SecurityAuditLog::Action,
+        actor: Increase::SecurityAuditLog::Actor,
+        created_at: Time,
+        ip_address: String?,
+        type: Increase::Models::SecurityAuditLog::type_,
+        user_agent: String?
+      }
+
+      type action =
+        {
+          authorized_oauth_application: Increase::SecurityAuditLog::Action::AuthorizedOAuthApplication?,
+          category: Increase::Models::SecurityAuditLog::Action::category,
+          changed_password: Increase::SecurityAuditLog::Action::ChangedPassword?,
+          changed_role: Increase::SecurityAuditLog::Action::ChangedRole?,
+          created_group: Increase::SecurityAuditLog::Action::CreatedGroup?,
+          created_group_invitation: Increase::SecurityAuditLog::Action::CreatedGroupInvitation?,
+          created_oauth_connection: Increase::SecurityAuditLog::Action::CreatedOAuthConnection?,
+          created_production_api_key: Increase::SecurityAuditLog::Action::CreatedProductionAPIKey?,
+          deactivated_oauth_connection: Increase::SecurityAuditLog::Action::DeactivatedOAuthConnection?,
+          deleted_production_api_key: Increase::SecurityAuditLog::Action::DeletedProductionAPIKey?,
+          disabled_api_transfer_approvals: Increase::SecurityAuditLog::Action::DisabledAPITransferApprovals?,
+          disabled_dashboard_transfer_approvals: Increase::SecurityAuditLog::Action::DisabledDashboardTransferApprovals?,
+          disabled_multifactor: Increase::SecurityAuditLog::Action::DisabledMultifactor?,
+          enabled_api_transfer_approvals: Increase::SecurityAuditLog::Action::EnabledAPITransferApprovals?,
+          enabled_dashboard_transfer_approvals: Increase::SecurityAuditLog::Action::EnabledDashboardTransferApprovals?,
+          enabled_multifactor: Increase::SecurityAuditLog::Action::EnabledMultifactor?,
+          joined_group: Increase::SecurityAuditLog::Action::JoinedGroup?,
+          left_group: Increase::SecurityAuditLog::Action::LeftGroup?,
+          removed_user: Increase::SecurityAuditLog::Action::RemovedUser?,
+          transferred_group_ownership: Increase::SecurityAuditLog::Action::TransferredGroupOwnership?,
+          updated_production_api_key_allowed_ip_addresses: Increase::SecurityAuditLog::Action::UpdatedProductionAPIKeyAllowedIPAddresses?
+        }
+
+      class Action < Increase::Internal::Type::BaseModel
+        attr_accessor authorized_oauth_application: Increase::SecurityAuditLog::Action::AuthorizedOAuthApplication?
+
+        attr_accessor category: Increase::Models::SecurityAuditLog::Action::category
+
+        attr_accessor changed_password: Increase::SecurityAuditLog::Action::ChangedPassword?
+
+        attr_accessor changed_role: Increase::SecurityAuditLog::Action::ChangedRole?
+
+        attr_accessor created_group: Increase::SecurityAuditLog::Action::CreatedGroup?
+
+        attr_accessor created_group_invitation: Increase::SecurityAuditLog::Action::CreatedGroupInvitation?
+
+        attr_accessor created_oauth_connection: Increase::SecurityAuditLog::Action::CreatedOAuthConnection?
+
+        attr_accessor created_production_api_key: Increase::SecurityAuditLog::Action::CreatedProductionAPIKey?
+
+        attr_accessor deactivated_oauth_connection: Increase::SecurityAuditLog::Action::DeactivatedOAuthConnection?
+
+        attr_accessor deleted_production_api_key: Increase::SecurityAuditLog::Action::DeletedProductionAPIKey?
+
+        attr_accessor disabled_api_transfer_approvals: Increase::SecurityAuditLog::Action::DisabledAPITransferApprovals?
+
+        attr_accessor disabled_dashboard_transfer_approvals: Increase::SecurityAuditLog::Action::DisabledDashboardTransferApprovals?
+
+        attr_accessor disabled_multifactor: Increase::SecurityAuditLog::Action::DisabledMultifactor?
+
+        attr_accessor enabled_api_transfer_approvals: Increase::SecurityAuditLog::Action::EnabledAPITransferApprovals?
+
+        attr_accessor enabled_dashboard_transfer_approvals: Increase::SecurityAuditLog::Action::EnabledDashboardTransferApprovals?
+
+        attr_accessor enabled_multifactor: Increase::SecurityAuditLog::Action::EnabledMultifactor?
+
+        attr_accessor joined_group: Increase::SecurityAuditLog::Action::JoinedGroup?
+
+        attr_accessor left_group: Increase::SecurityAuditLog::Action::LeftGroup?
+
+        attr_accessor removed_user: Increase::SecurityAuditLog::Action::RemovedUser?
+
+        attr_accessor transferred_group_ownership: Increase::SecurityAuditLog::Action::TransferredGroupOwnership?
+
+        attr_accessor updated_production_api_key_allowed_ip_addresses: Increase::SecurityAuditLog::Action::UpdatedProductionAPIKeyAllowedIPAddresses?
+
+        def initialize: (
+          authorized_oauth_application: Increase::SecurityAuditLog::Action::AuthorizedOAuthApplication?,
+          category: Increase::Models::SecurityAuditLog::Action::category,
+          changed_password: Increase::SecurityAuditLog::Action::ChangedPassword?,
+          changed_role: Increase::SecurityAuditLog::Action::ChangedRole?,
+          created_group: Increase::SecurityAuditLog::Action::CreatedGroup?,
+          created_group_invitation: Increase::SecurityAuditLog::Action::CreatedGroupInvitation?,
+          created_oauth_connection: Increase::SecurityAuditLog::Action::CreatedOAuthConnection?,
+          created_production_api_key: Increase::SecurityAuditLog::Action::CreatedProductionAPIKey?,
+          deactivated_oauth_connection: Increase::SecurityAuditLog::Action::DeactivatedOAuthConnection?,
+          deleted_production_api_key: Increase::SecurityAuditLog::Action::DeletedProductionAPIKey?,
+          disabled_api_transfer_approvals: Increase::SecurityAuditLog::Action::DisabledAPITransferApprovals?,
+          disabled_dashboard_transfer_approvals: Increase::SecurityAuditLog::Action::DisabledDashboardTransferApprovals?,
+          disabled_multifactor: Increase::SecurityAuditLog::Action::DisabledMultifactor?,
+          enabled_api_transfer_approvals: Increase::SecurityAuditLog::Action::EnabledAPITransferApprovals?,
+          enabled_dashboard_transfer_approvals: Increase::SecurityAuditLog::Action::EnabledDashboardTransferApprovals?,
+          enabled_multifactor: Increase::SecurityAuditLog::Action::EnabledMultifactor?,
+          joined_group: Increase::SecurityAuditLog::Action::JoinedGroup?,
+          left_group: Increase::SecurityAuditLog::Action::LeftGroup?,
+          removed_user: Increase::SecurityAuditLog::Action::RemovedUser?,
+          transferred_group_ownership: Increase::SecurityAuditLog::Action::TransferredGroupOwnership?,
+          updated_production_api_key_allowed_ip_addresses: Increase::SecurityAuditLog::Action::UpdatedProductionAPIKeyAllowedIPAddresses?
+        ) -> void
+
+        def to_hash: -> {
+          authorized_oauth_application: Increase::SecurityAuditLog::Action::AuthorizedOAuthApplication?,
+          category: Increase::Models::SecurityAuditLog::Action::category,
+          changed_password: Increase::SecurityAuditLog::Action::ChangedPassword?,
+          changed_role: Increase::SecurityAuditLog::Action::ChangedRole?,
+          created_group: Increase::SecurityAuditLog::Action::CreatedGroup?,
+          created_group_invitation: Increase::SecurityAuditLog::Action::CreatedGroupInvitation?,
+          created_oauth_connection: Increase::SecurityAuditLog::Action::CreatedOAuthConnection?,
+          created_production_api_key: Increase::SecurityAuditLog::Action::CreatedProductionAPIKey?,
+          deactivated_oauth_connection: Increase::SecurityAuditLog::Action::DeactivatedOAuthConnection?,
+          deleted_production_api_key: Increase::SecurityAuditLog::Action::DeletedProductionAPIKey?,
+          disabled_api_transfer_approvals: Increase::SecurityAuditLog::Action::DisabledAPITransferApprovals?,
+          disabled_dashboard_transfer_approvals: Increase::SecurityAuditLog::Action::DisabledDashboardTransferApprovals?,
+          disabled_multifactor: Increase::SecurityAuditLog::Action::DisabledMultifactor?,
+          enabled_api_transfer_approvals: Increase::SecurityAuditLog::Action::EnabledAPITransferApprovals?,
+          enabled_dashboard_transfer_approvals: Increase::SecurityAuditLog::Action::EnabledDashboardTransferApprovals?,
+          enabled_multifactor: Increase::SecurityAuditLog::Action::EnabledMultifactor?,
+          joined_group: Increase::SecurityAuditLog::Action::JoinedGroup?,
+          left_group: Increase::SecurityAuditLog::Action::LeftGroup?,
+          removed_user: Increase::SecurityAuditLog::Action::RemovedUser?,
+          transferred_group_ownership: Increase::SecurityAuditLog::Action::TransferredGroupOwnership?,
+          updated_production_api_key_allowed_ip_addresses: Increase::SecurityAuditLog::Action::UpdatedProductionAPIKeyAllowedIPAddresses?
+        }
+
+        type authorized_oauth_application = {  }
+
+        class AuthorizedOAuthApplication < Increase::Internal::Type::BaseModel
+          def initialize: -> void
+
+          def to_hash: -> {  }
+        end
+
+        type category =
+          :changed_password
+          | :created_group
+          | :left_group
+          | :joined_group
+          | :enabled_multifactor
+          | :disabled_multifactor
+          | :created_group_invitation
+          | :created_production_api_key
+          | :deleted_production_api_key
+          | :updated_production_api_key_allowed_ip_addresses
+          | :transferred_group_ownership
+          | :enabled_api_transfer_approvals
+          | :disabled_api_transfer_approvals
+          | :enabled_dashboard_transfer_approvals
+          | :disabled_dashboard_transfer_approvals
+          | :changed_role
+          | :removed_user
+          | :created_oauth_connection
+          | :deactivated_oauth_connection
+          | :authorized_oauth_application
+
+        module Category
+          extend Increase::Internal::Type::Enum
+
+          # The user updated their password.
+          CHANGED_PASSWORD: :changed_password
+
+          # The user created this group.
+          CREATED_GROUP: :created_group
+
+          # The user left this group.
+          LEFT_GROUP: :left_group
+
+          # The user was added to this group.
+          JOINED_GROUP: :joined_group
+
+          # The user activated a second factor device for login.
+          ENABLED_MULTIFACTOR: :enabled_multifactor
+
+          # The user deactivated a second factor device for login.
+          DISABLED_MULTIFACTOR: :disabled_multifactor
+
+          # The user invited a new member to the team.
+          CREATED_GROUP_INVITATION: :created_group_invitation
+
+          # The user created a production API key.
+          CREATED_PRODUCTION_API_KEY: :created_production_api_key
+
+          # The user deleted a production API key.
+          DELETED_PRODUCTION_API_KEY: :deleted_production_api_key
+
+          # The user updated a production API key's allowlist of IP addresses.
+          UPDATED_PRODUCTION_API_KEY_ALLOWED_IP_ADDRESSES: :updated_production_api_key_allowed_ip_addresses
+
+          # The user transferred ownership of the group to a different team member.
+          TRANSFERRED_GROUP_OWNERSHIP: :transferred_group_ownership
+
+          # The user updated the group setting that requires transfer approvals for transfers initiated via API.
+          ENABLED_API_TRANSFER_APPROVALS: :enabled_api_transfer_approvals
+
+          # The user updated the group setting that removes the required transfer approvals for transfers initiated via API.
+          DISABLED_API_TRANSFER_APPROVALS: :disabled_api_transfer_approvals
+
+          # The user updated the group setting that requires transfer approvals for transfers initiated via dashboard.
+          ENABLED_DASHBOARD_TRANSFER_APPROVALS: :enabled_dashboard_transfer_approvals
+
+          # The user updated the group setting that removes the required transfer approvals for transfers initiated via dashboard.
+          DISABLED_DASHBOARD_TRANSFER_APPROVALS: :disabled_dashboard_transfer_approvals
+
+          # The user changed the role assigned to another team member.
+          CHANGED_ROLE: :changed_role
+
+          # The user removed a different team member.
+          REMOVED_USER: :removed_user
+
+          # The user completed the final step in linking an OAuth Application to this group.
+          CREATED_OAUTH_CONNECTION: :created_oauth_connection
+
+          # The user removed an OAuth Application link from this group.
+          DEACTIVATED_OAUTH_CONNECTION: :deactivated_oauth_connection
+
+          # The user initiated the first step in linking an OAuth Application to this group.
+          AUTHORIZED_OAUTH_APPLICATION: :authorized_oauth_application
+
+          def self?.values: -> ::Array[Increase::Models::SecurityAuditLog::Action::category]
+        end
+
+        type changed_password = {  }
+
+        class ChangedPassword < Increase::Internal::Type::BaseModel
+          def initialize: -> void
+
+          def to_hash: -> {  }
+        end
+
+        type changed_role = { team_member_email: String }
+
+        class ChangedRole < Increase::Internal::Type::BaseModel
+          attr_accessor team_member_email: String
+
+          def initialize: (team_member_email: String) -> void
+
+          def to_hash: -> { team_member_email: String }
+        end
+
+        type created_group = {  }
+
+        class CreatedGroup < Increase::Internal::Type::BaseModel
+          def initialize: -> void
+
+          def to_hash: -> {  }
+        end
+
+        type created_group_invitation = { team_member_email: String }
+
+        class CreatedGroupInvitation < Increase::Internal::Type::BaseModel
+          attr_accessor team_member_email: String
+
+          def initialize: (team_member_email: String) -> void
+
+          def to_hash: -> { team_member_email: String }
+        end
+
+        type created_oauth_connection = {  }
+
+        class CreatedOAuthConnection < Increase::Internal::Type::BaseModel
+          def initialize: -> void
+
+          def to_hash: -> {  }
+        end
+
+        type created_production_api_key = {  }
+
+        class CreatedProductionAPIKey < Increase::Internal::Type::BaseModel
+          def initialize: -> void
+
+          def to_hash: -> {  }
+        end
+
+        type deactivated_oauth_connection = {  }
+
+        class DeactivatedOAuthConnection < Increase::Internal::Type::BaseModel
+          def initialize: -> void
+
+          def to_hash: -> {  }
+        end
+
+        type deleted_production_api_key = {  }
+
+        class DeletedProductionAPIKey < Increase::Internal::Type::BaseModel
+          def initialize: -> void
+
+          def to_hash: -> {  }
+        end
+
+        type disabled_api_transfer_approvals = { program_id: String }
+
+        class DisabledAPITransferApprovals < Increase::Internal::Type::BaseModel
+          attr_accessor program_id: String
+
+          def initialize: (program_id: String) -> void
+
+          def to_hash: -> { program_id: String }
+        end
+
+        type disabled_dashboard_transfer_approvals = { program_id: String }
+
+        class DisabledDashboardTransferApprovals < Increase::Internal::Type::BaseModel
+          attr_accessor program_id: String
+
+          def initialize: (program_id: String) -> void
+
+          def to_hash: -> { program_id: String }
+        end
+
+        type disabled_multifactor = {  }
+
+        class DisabledMultifactor < Increase::Internal::Type::BaseModel
+          def initialize: -> void
+
+          def to_hash: -> {  }
+        end
+
+        type enabled_api_transfer_approvals = { program_id: String }
+
+        class EnabledAPITransferApprovals < Increase::Internal::Type::BaseModel
+          attr_accessor program_id: String
+
+          def initialize: (program_id: String) -> void
+
+          def to_hash: -> { program_id: String }
+        end
+
+        type enabled_dashboard_transfer_approvals = { program_id: String }
+
+        class EnabledDashboardTransferApprovals < Increase::Internal::Type::BaseModel
+          attr_accessor program_id: String
+
+          def initialize: (program_id: String) -> void
+
+          def to_hash: -> { program_id: String }
+        end
+
+        type enabled_multifactor = {  }
+
+        class EnabledMultifactor < Increase::Internal::Type::BaseModel
+          def initialize: -> void
+
+          def to_hash: -> {  }
+        end
+
+        type joined_group = {  }
+
+        class JoinedGroup < Increase::Internal::Type::BaseModel
+          def initialize: -> void
+
+          def to_hash: -> {  }
+        end
+
+        type left_group = {  }
+
+        class LeftGroup < Increase::Internal::Type::BaseModel
+          def initialize: -> void
+
+          def to_hash: -> {  }
+        end
+
+        type removed_user = { team_member_email: String }
+
+        class RemovedUser < Increase::Internal::Type::BaseModel
+          attr_accessor team_member_email: String
+
+          def initialize: (team_member_email: String) -> void
+
+          def to_hash: -> { team_member_email: String }
+        end
+
+        type transferred_group_ownership = { team_member_email: String }
+
+        class TransferredGroupOwnership < Increase::Internal::Type::BaseModel
+          attr_accessor team_member_email: String
+
+          def initialize: (team_member_email: String) -> void
+
+          def to_hash: -> { team_member_email: String }
+        end
+
+        type updated_production_api_key_allowed_ip_addresses = {  }
+
+        class UpdatedProductionAPIKeyAllowedIPAddresses < Increase::Internal::Type::BaseModel
+          def initialize: -> void
+
+          def to_hash: -> {  }
+        end
+      end
+
+      type actor =
+        {
+          category: Increase::Models::SecurityAuditLog::Actor::category,
+          user: Increase::SecurityAuditLog::Actor::User?
+        }
+
+      class Actor < Increase::Internal::Type::BaseModel
+        attr_accessor category: Increase::Models::SecurityAuditLog::Actor::category
+
+        attr_accessor user: Increase::SecurityAuditLog::Actor::User?
+
+        def initialize: (
+          category: Increase::Models::SecurityAuditLog::Actor::category,
+          user: Increase::SecurityAuditLog::Actor::User?
+        ) -> void
+
+        def to_hash: -> {
+          category: Increase::Models::SecurityAuditLog::Actor::category,
+          user: Increase::SecurityAuditLog::Actor::User?
+        }
+
+        type category = :user
+
+        module Category
+          extend Increase::Internal::Type::Enum
+
+          # A user in the dashboard.
+          USER: :user
+
+          def self?.values: -> ::Array[Increase::Models::SecurityAuditLog::Actor::category]
+        end
+
+        type user = { email: String }
+
+        class User < Increase::Internal::Type::BaseModel
+          attr_accessor email: String
+
+          def initialize: (email: String) -> void
+
+          def to_hash: -> { email: String }
+        end
+      end
+
+      type type_ = :security_audit_log
+
+      module Type
+        extend Increase::Internal::Type::Enum
+
+        SECURITY_AUDIT_LOG: :security_audit_log
+
+        def self?.values: -> ::Array[Increase::Models::SecurityAuditLog::type_]
+      end
+    end
+  end
+end

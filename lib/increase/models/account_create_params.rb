@@ -33,10 +33,10 @@ module Increase
       optional :informational_entity_id, String
 
       # @!attribute loan
-      #   The loan details for the account.
+      #   The Loan that will fund the Account. Required if `funding` is `loan`.
       #
-      #   @return [Increase::Models::AccountCreateParams::Loan, nil]
-      optional :loan, -> { Increase::AccountCreateParams::Loan }
+      #   @return [Hash{Symbol=>Object}, nil]
+      optional :loan, Increase::Internal::Type::HashOf[Increase::Internal::Type::Unknown]
 
       # @!attribute program_id
       #   The identifier for the Program that this Account falls under. Required if your
@@ -58,7 +58,7 @@ module Increase
       #     The identifier of an Entity that, while not owning the Account, is associated
       #     with its activity. This is generally the beneficiary of the funds.
       #
-      #   @param loan [Increase::Models::AccountCreateParams::Loan] The loan details for the account.
+      #   @param loan [Hash{Symbol=>Object}] The Loan that will fund the Account. Required if `funding` is `loan`.
       #
       #   @param program_id [String]
       #     The identifier for the Program that this Account falls under. Required if your
@@ -79,68 +79,6 @@ module Increase
 
         # @!method self.values
         #   @return [Array<Symbol>]
-      end
-
-      class Loan < Increase::Internal::Type::BaseModel
-        # @!attribute credit_limit
-        #   The maximum amount of money that can be drawn from the Account.
-        #
-        #   @return [Integer]
-        required :credit_limit, Integer
-
-        # @!attribute grace_period_days
-        #   The number of days after the statement date that the Account can be past due
-        #   before being considered delinquent.
-        #
-        #   @return [Integer, nil]
-        optional :grace_period_days, Integer
-
-        # @!attribute maturity_date
-        #   The date on which the loan matures.
-        #
-        #   @return [Date, nil]
-        optional :maturity_date, Date
-
-        # @!attribute statement_day_of_month
-        #   The day of the month on which the loan statement is generated.
-        #
-        #   @return [Integer, nil]
-        optional :statement_day_of_month, Integer
-
-        # @!attribute statement_payment_type
-        #   The type of statement payment for the account.
-        #
-        #   @return [Symbol, Increase::Models::AccountCreateParams::Loan::StatementPaymentType, nil]
-        optional :statement_payment_type, enum: -> { Increase::AccountCreateParams::Loan::StatementPaymentType }
-
-        # @!method initialize(credit_limit:, grace_period_days: nil, maturity_date: nil, statement_day_of_month: nil, statement_payment_type: nil)
-        #   The loan details for the account.
-        #
-        #   @param credit_limit [Integer] The maximum amount of money that can be drawn from the Account.
-        #
-        #   @param grace_period_days [Integer]
-        #     The number of days after the statement date that the Account can be past due
-        #     before being considered delinquent.
-        #
-        #   @param maturity_date [Date] The date on which the loan matures.
-        #
-        #   @param statement_day_of_month [Integer] The day of the month on which the loan statement is generated.
-        #
-        #   @param statement_payment_type [Symbol, Increase::Models::AccountCreateParams::Loan::StatementPaymentType]
-        #     The type of statement payment for the account.
-
-        # The type of statement payment for the account.
-        #
-        # @see Increase::Models::AccountCreateParams::Loan#statement_payment_type
-        module StatementPaymentType
-          extend Increase::Internal::Type::Enum
-
-          # The borrower must pay the full balance of the loan at the end of the statement period.
-          BALANCE = :balance
-
-          # @!method self.values
-          #   @return [Array<Symbol>]
-        end
       end
     end
   end

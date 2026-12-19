@@ -593,18 +593,26 @@ module Increase
           #   @return [Symbol, Increase::Models::Entity::Corporation::LegalIdentifier::Category]
           required :category, enum: -> { Increase::Entity::Corporation::LegalIdentifier::Category }
 
+          # @!attribute issued_on
+          #   The date the legal identifier was issued.
+          #
+          #   @return [Date, nil]
+          required :issued_on, Date, nil?: true
+
           # @!attribute value
           #   The legal identifier itself.
           #
           #   @return [String]
           required :value, String
 
-          # @!method initialize(category:, value:)
+          # @!method initialize(category:, issued_on:, value:)
           #   The legal identifier of the corporation, like an Employer Identification Number
           #   (EIN).
           #
           #   @param category [Symbol, Increase::Models::Entity::Corporation::LegalIdentifier::Category]
           #     The category of the legal identifier.
+          #
+          #   @param issued_on [Date, nil] The date the legal identifier was issued.
           #
           #   @param value [String] The legal identifier itself.
 
