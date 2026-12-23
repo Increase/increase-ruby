@@ -127,7 +127,7 @@ module Increase
         module In
           extend Increase::Internal::Type::Enum
 
-          # A file to be attached to a Card Dispute.
+          # A file to be attached to a Card Dispute. This must be a PDF, JPEG, TIFF, or PNG.
           CARD_DISPUTE_ATTACHMENT = :card_dispute_attachment
 
           # An image of the front of a check, used for check deposits.

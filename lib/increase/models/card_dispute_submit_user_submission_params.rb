@@ -30,7 +30,7 @@ module Increase
       optional :amount, Integer
 
       # @!attribute attachment_files
-      #   The files to be attached to the user submission.
+      #   The files to be attached to the user submission. Up to 10 files can be provided.
       #
       #   @return [Array<Increase::Models::CardDisputeSubmitUserSubmissionParams::AttachmentFile>, nil]
       optional :attachment_files,
@@ -64,7 +64,7 @@ module Increase
       #     transaction.
       #
       #   @param attachment_files [Array<Increase::Models::CardDisputeSubmitUserSubmissionParams::AttachmentFile>]
-      #     The files to be attached to the user submission.
+      #     The files to be attached to the user submission. Up to 10 files can be provided.
       #
       #   @param explanation [String]
       #     The free-form explanation provided to Increase to provide more context for the
