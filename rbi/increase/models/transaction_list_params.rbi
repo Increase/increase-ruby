@@ -464,6 +464,13 @@ module Increase
               Increase::TransactionListParams::Category::In::TaggedSymbol
             )
 
+          # UK Faster Payment System Transfer Return: details will be under the `uk_faster_payment_system_transfer_return` object.
+          UK_FASTER_PAYMENT_SYSTEM_TRANSFER_RETURN =
+            T.let(
+              :uk_faster_payment_system_transfer_return,
+              Increase::TransactionListParams::Category::In::TaggedSymbol
+            )
+
           # Loan Purchase Offer Purchase: details will be under the `loan_purchase` object.
           LOAN_PURCHASE =
             T.let(
