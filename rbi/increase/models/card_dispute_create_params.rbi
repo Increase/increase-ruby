@@ -31,8 +31,8 @@ module Increase
       sig { params(amount: Integer).void }
       attr_writer :amount
 
-      # The files to be attached to the initial dispute submission. Can only be provided
-      # along with the network-specific details.
+      # The files to be attached to the initial dispute submission. Up to 10 files can
+      # be provided. Can only be provided along with the network-specific details.
       sig do
         returns(
           T.nilable(T::Array[Increase::CardDisputeCreateParams::AttachmentFile])
@@ -89,8 +89,8 @@ module Increase
         # provided. If provided, the amount must be less than or equal to the amount of
         # the transaction.
         amount: nil,
-        # The files to be attached to the initial dispute submission. Can only be provided
-        # along with the network-specific details.
+        # The files to be attached to the initial dispute submission. Up to 10 files can
+        # be provided. Can only be provided along with the network-specific details.
         attachment_files: nil,
         # The free-form explanation provided to Increase to provide more context for the
         # user submission. This field is not sent directly to the card networks. Can only
