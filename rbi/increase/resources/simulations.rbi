@@ -131,6 +131,9 @@ module Increase
       sig { returns(Increase::Resources::Simulations::Exports) }
       attr_reader :exports
 
+      sig { returns(Increase::Resources::Simulations::SecurityAuditLogs) }
+      attr_reader :security_audit_logs
+
       sig { returns(Increase::Resources::Simulations::CardTokens) }
       attr_reader :card_tokens
 

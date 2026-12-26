@@ -651,6 +651,18 @@ module Increase
                  -> { Increase::Transaction::Source::UkFasterPaymentSystemTransferAcceptance },
                  nil?: true
 
+        # @!attribute uk_faster_payment_system_transfer_return
+        #   An UK Faster Payment System Transfer Return object. This field will be present
+        #   in the JSON response if and only if `category` is equal to
+        #   `uk_faster_payment_system_transfer_return`. A UK Faster Payment System Transfer
+        #   Return is created when a UK Faster Payment System Transfer sent from Increase is
+        #   returned by the recipient's bank after it was accepted.
+        #
+        #   @return [Increase::Models::Transaction::Source::UkFasterPaymentSystemTransferReturn, nil]
+        optional :uk_faster_payment_system_transfer_return,
+                 -> { Increase::Transaction::Source::UkFasterPaymentSystemTransferReturn },
+                 nil?: true
+
         # @!attribute wire_transfer_intention
         #   A Wire Transfer Intention object. This field will be present in the JSON
         #   response if and only if `category` is equal to `wire_transfer_intention`. A Wire
@@ -663,7 +675,7 @@ module Increase
                  },
                  nil?: true
 
-        # @!method initialize(category:, account_revenue_payment: nil, account_transfer_intention: nil, ach_transfer_intention: nil, ach_transfer_rejection: nil, ach_transfer_return: nil, blockchain_offramp_transfer_settlement: nil, blockchain_onramp_transfer_intention: nil, card_dispute_acceptance: nil, card_dispute_financial: nil, card_dispute_loss: nil, card_dispute_provisional_credit: nil, card_financial: nil, card_push_transfer_acceptance: nil, card_refund: nil, card_revenue_payment: nil, card_settlement: nil, cashback_payment: nil, check_deposit_acceptance: nil, check_deposit_return: nil, check_transfer_deposit: nil, fednow_transfer_acknowledgement: nil, fednow_transfer_return: nil, fee_payment: nil, inbound_ach_transfer: nil, inbound_ach_transfer_return_intention: nil, inbound_check_adjustment: nil, inbound_check_deposit_return_intention: nil, inbound_fednow_transfer_confirmation: nil, inbound_fednow_transfer_return_acknowledgement: nil, inbound_real_time_payments_transfer_confirmation: nil, inbound_wire_reversal: nil, inbound_wire_transfer: nil, inbound_wire_transfer_reversal: nil, interest_payment: nil, internal_source: nil, loan_distribution: nil, loan_draw: nil, loan_payment: nil, loan_purchase: nil, other: nil, real_time_payments_transfer_acknowledgement: nil, sample_funds: nil, sepa_instant_transfer_acceptance: nil, swift_transfer_intention: nil, swift_transfer_return: nil, uk_faster_payment_system_transfer_acceptance: nil, wire_transfer_intention: nil)
+        # @!method initialize(category:, account_revenue_payment: nil, account_transfer_intention: nil, ach_transfer_intention: nil, ach_transfer_rejection: nil, ach_transfer_return: nil, blockchain_offramp_transfer_settlement: nil, blockchain_onramp_transfer_intention: nil, card_dispute_acceptance: nil, card_dispute_financial: nil, card_dispute_loss: nil, card_dispute_provisional_credit: nil, card_financial: nil, card_push_transfer_acceptance: nil, card_refund: nil, card_revenue_payment: nil, card_settlement: nil, cashback_payment: nil, check_deposit_acceptance: nil, check_deposit_return: nil, check_transfer_deposit: nil, fednow_transfer_acknowledgement: nil, fednow_transfer_return: nil, fee_payment: nil, inbound_ach_transfer: nil, inbound_ach_transfer_return_intention: nil, inbound_check_adjustment: nil, inbound_check_deposit_return_intention: nil, inbound_fednow_transfer_confirmation: nil, inbound_fednow_transfer_return_acknowledgement: nil, inbound_real_time_payments_transfer_confirmation: nil, inbound_wire_reversal: nil, inbound_wire_transfer: nil, inbound_wire_transfer_reversal: nil, interest_payment: nil, internal_source: nil, loan_distribution: nil, loan_draw: nil, loan_payment: nil, loan_purchase: nil, other: nil, real_time_payments_transfer_acknowledgement: nil, sample_funds: nil, sepa_instant_transfer_acceptance: nil, swift_transfer_intention: nil, swift_transfer_return: nil, uk_faster_payment_system_transfer_acceptance: nil, uk_faster_payment_system_transfer_return: nil, wire_transfer_intention: nil)
         #   This is an object giving more details on the network-level event that caused the
         #   Transaction. Note that for backwards compatibility reasons, additional
         #   undocumented keys may appear in this object. These should be treated as
@@ -958,6 +970,13 @@ module Increase
         #     Transfer Acceptance is created when a UK Faster Payment System Transfer sent
         #     from Increase is accepted by the recipient's bank.
         #
+        #   @param uk_faster_payment_system_transfer_return [Increase::Models::Transaction::Source::UkFasterPaymentSystemTransferReturn, nil]
+        #     An UK Faster Payment System Transfer Return object. This field will be present
+        #     in the JSON response if and only if `category` is equal to
+        #     `uk_faster_payment_system_transfer_return`. A UK Faster Payment System Transfer
+        #     Return is created when a UK Faster Payment System Transfer sent from Increase is
+        #     returned by the recipient's bank after it was accepted.
+        #
         #   @param wire_transfer_intention [Increase::Models::Transaction::Source::WireTransferIntention, nil]
         #     A Wire Transfer Intention object. This field will be present in the JSON
         #     response if and only if `category` is equal to `wire_transfer_intention`. A Wire
@@ -1095,6 +1114,9 @@ module Increase
 
           # SEPA Instant Transfer Acceptance: details will be under the `sepa_instant_transfer_acceptance` object.
           SEPA_INSTANT_TRANSFER_ACCEPTANCE = :sepa_instant_transfer_acceptance
+
+          # UK Faster Payment System Transfer Return: details will be under the `uk_faster_payment_system_transfer_return` object.
+          UK_FASTER_PAYMENT_SYSTEM_TRANSFER_RETURN = :uk_faster_payment_system_transfer_return
 
           # Loan Purchase Offer Purchase: details will be under the `loan_purchase` object.
           LOAN_PURCHASE = :loan_purchase
@@ -12356,6 +12378,35 @@ module Increase
           #     the recipient's bank accepted the transfer.
           #
           #   @param settlement_amount [Integer] The transfer amount in USD cents.
+        end
+
+        # @see Increase::Models::Transaction::Source#uk_faster_payment_system_transfer_return
+        class UkFasterPaymentSystemTransferReturn < Increase::Internal::Type::BaseModel
+          # @!attribute returned_at
+          #   The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+          #   the recipient's bank returned the transfer.
+          #
+          #   @return [Time]
+          required :returned_at, Time
+
+          # @!attribute settlement_amount
+          #   The returned amount in USD cents.
+          #
+          #   @return [Integer]
+          required :settlement_amount, Integer
+
+          # @!method initialize(returned_at:, settlement_amount:)
+          #   An UK Faster Payment System Transfer Return object. This field will be present
+          #   in the JSON response if and only if `category` is equal to
+          #   `uk_faster_payment_system_transfer_return`. A UK Faster Payment System Transfer
+          #   Return is created when a UK Faster Payment System Transfer sent from Increase is
+          #   returned by the recipient's bank after it was accepted.
+          #
+          #   @param returned_at [Time]
+          #     The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+          #     the recipient's bank returned the transfer.
+          #
+          #   @param settlement_amount [Integer] The returned amount in USD cents.
         end
 
         # @see Increase::Models::Transaction::Source#wire_transfer_intention
