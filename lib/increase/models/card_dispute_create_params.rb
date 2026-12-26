@@ -31,8 +31,8 @@ module Increase
       optional :amount, Integer
 
       # @!attribute attachment_files
-      #   The files to be attached to the initial dispute submission. Can only be provided
-      #   along with the network-specific details.
+      #   The files to be attached to the initial dispute submission. Up to 10 files can
+      #   be provided. Can only be provided along with the network-specific details.
       #
       #   @return [Array<Increase::Models::CardDisputeCreateParams::AttachmentFile>, nil]
       optional :attachment_files,
@@ -69,8 +69,8 @@ module Increase
       #     the transaction.
       #
       #   @param attachment_files [Array<Increase::Models::CardDisputeCreateParams::AttachmentFile>]
-      #     The files to be attached to the initial dispute submission. Can only be provided
-      #     along with the network-specific details.
+      #     The files to be attached to the initial dispute submission. Up to 10 files can
+      #     be provided. Can only be provided along with the network-specific details.
       #
       #   @param explanation [String]
       #     The free-form explanation provided to Increase to provide more context for the

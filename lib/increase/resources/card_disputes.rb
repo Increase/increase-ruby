@@ -22,8 +22,8 @@ module Increase
       #   the transaction.
       #
       # @param attachment_files [Array<Increase::Models::CardDisputeCreateParams::AttachmentFile>]
-      #   The files to be attached to the initial dispute submission. Can only be provided
-      #   along with the network-specific details.
+      #   The files to be attached to the initial dispute submission. Up to 10 files can
+      #   be provided. Can only be provided along with the network-specific details.
       #
       # @param explanation [String]
       #   The free-form explanation provided to Increase to provide more context for the
@@ -169,7 +169,7 @@ module Increase
       #   transaction.
       #
       # @param attachment_files [Array<Increase::Models::CardDisputeSubmitUserSubmissionParams::AttachmentFile>]
-      #   The files to be attached to the user submission.
+      #   The files to be attached to the user submission. Up to 10 files can be provided.
       #
       # @param explanation [String]
       #   The free-form explanation provided to Increase to provide more context for the

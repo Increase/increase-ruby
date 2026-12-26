@@ -252,7 +252,43 @@ module Increase
         )
       end
 
-      # Update a Card's PIN
+      # Set a Card's PIN from a PIN that was encrypted in your end user's browser, so
+      # that the plaintext PIN never passes through your systems. Use the
+      # [Card PIN encryption library](/documentation/card-pin-encryption) to produce the
+      # `encrypted_pin`, passing it the identifier of this Card. Each `encrypted_pin`
+      # can only be submitted once, can only be used with the Card it was encrypted for,
+      # and expires 15 minutes after it is created. This returns the Card rather than
+      # its details, so that the PIN is not sent back to you.
+      #
+      # @overload update_encrypted_pin(card_id, encrypted_pin:, request_options: {})
+      #
+      # @param card_id [String] The identifier of the Card to update the PIN for.
+      #
+      # @param encrypted_pin [String]
+      #   The PIN, encrypted in your end user's browser with the Card PIN encryption
+      #   library for this Card. Treat this as an opaque string.
+      #
+      # @param request_options [Increase::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Increase::Models::Card]
+      #
+      # @see Increase::Models::CardUpdateEncryptedPinParams
+      def update_encrypted_pin(card_id, params)
+        parsed, options = Increase::CardUpdateEncryptedPinParams.dump_request(params)
+        @client.request(
+          method: :post,
+          path: ["cards/%1$s/update_encrypted_pin", card_id],
+          body: parsed,
+          model: Increase::Card,
+          options: options
+        )
+      end
+
+      # This endpoint is deprecated. Use
+      # [Update a Card's PIN from an encrypted PIN](/documentation/api/cards#update-a-card-s-pin-from-an-encrypted-pin)
+      # instead, which accepts a PIN encrypted in your end user's browser with the
+      # [Card PIN encryption library](/documentation/card-pin-encryption), so the
+      # plaintext PIN never passes through your systems.
       #
       # @overload update_pin(card_id, pin:, request_options: {})
       #

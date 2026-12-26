@@ -145,6 +145,8 @@ module Increase
 
   class CardTokenRetrieveParams = Increase::Models::CardTokenRetrieveParams
 
+  class CardUpdateEncryptedPinParams = Increase::Models::CardUpdateEncryptedPinParams
+
   class CardUpdateParams = Increase::Models::CardUpdateParams
 
   class CardUpdatePinParams = Increase::Models::CardUpdatePinParams
