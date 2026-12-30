@@ -61,6 +61,12 @@ module Increase
         ?request_options: Increase::request_opts
       ) -> Increase::Card
 
+      def update_encrypted_pin: (
+        String card_id,
+        encrypted_pin: String,
+        ?request_options: Increase::request_opts
+      ) -> Increase::Card
+
       def update_pin: (
         String card_id,
         pin: String,

@@ -330,6 +330,20 @@ module Increase
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
+          # Occurs whenever a Card Dispute is created.
+          CARD_DISPUTE_CREATED =
+            T.let(
+              :"card_dispute.created",
+              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
+            )
+
+          # Occurs whenever a Card Dispute is updated.
+          CARD_DISPUTE_UPDATED =
+            T.let(
+              :"card_dispute.updated",
+              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
+            )
+
           # Occurs whenever a Card Payment is created.
           CARD_PAYMENT_CREATED =
             T.let(
@@ -341,13 +355,6 @@ module Increase
           CARD_PAYMENT_UPDATED =
             T.let(
               :"card_payment.updated",
-              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
-            )
-
-          # Occurs whenever a Card Purchase Supplement is created.
-          CARD_PURCHASE_SUPPLEMENT_CREATED =
-            T.let(
-              :"card_purchase_supplement.created",
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
@@ -365,17 +372,38 @@ module Increase
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
-          # Occurs whenever a Card Dispute is created.
-          CARD_DISPUTE_CREATED =
+          # Occurs whenever a Card Purchase Supplement is created.
+          CARD_PURCHASE_SUPPLEMENT_CREATED =
             T.let(
-              :"card_dispute.created",
+              :"card_purchase_supplement.created",
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
-          # Occurs whenever a Card Dispute is updated.
-          CARD_DISPUTE_UPDATED =
+          # Occurs whenever a Card Push Transfer is created.
+          CARD_PUSH_TRANSFER_CREATED =
             T.let(
-              :"card_dispute.updated",
+              :"card_push_transfer.created",
+              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
+            )
+
+          # Occurs whenever a Card Push Transfer is updated.
+          CARD_PUSH_TRANSFER_UPDATED =
+            T.let(
+              :"card_push_transfer.updated",
+              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
+            )
+
+          # Occurs whenever a Card Validation is created.
+          CARD_VALIDATION_CREATED =
+            T.let(
+              :"card_validation.created",
+              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
+            )
+
+          # Occurs whenever a Card Validation is updated.
+          CARD_VALIDATION_UPDATED =
+            T.let(
+              :"card_validation.updated",
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
@@ -404,6 +432,20 @@ module Increase
           CHECK_TRANSFER_UPDATED =
             T.let(
               :"check_transfer.updated",
+              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
+            )
+
+          # Occurs whenever a Checkbook is created.
+          CHECKBOOK_CREATED =
+            T.let(
+              :"checkbook.created",
+              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
+            )
+
+          # Occurs whenever a Checkbook is updated.
+          CHECKBOOK_UPDATED =
+            T.let(
+              :"checkbook.updated",
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
@@ -526,17 +568,17 @@ module Increase
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
-          # Occurs whenever a Group is updated.
-          GROUP_UPDATED =
-            T.let(
-              :"group.updated",
-              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
-            )
-
           # Increase may send webhooks with this category to see if a webhook endpoint is working properly.
           GROUP_HEARTBEAT =
             T.let(
               :"group.heartbeat",
+              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
+            )
+
+          # Occurs whenever a Group is updated.
+          GROUP_UPDATED =
+            T.let(
+              :"group.updated",
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
@@ -834,34 +876,6 @@ module Increase
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
-          # Occurs whenever a Card Push Transfer is created.
-          CARD_PUSH_TRANSFER_CREATED =
-            T.let(
-              :"card_push_transfer.created",
-              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
-            )
-
-          # Occurs whenever a Card Push Transfer is updated.
-          CARD_PUSH_TRANSFER_UPDATED =
-            T.let(
-              :"card_push_transfer.updated",
-              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
-            )
-
-          # Occurs whenever a Card Validation is created.
-          CARD_VALIDATION_CREATED =
-            T.let(
-              :"card_validation.created",
-              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
-            )
-
-          # Occurs whenever a Card Validation is updated.
-          CARD_VALIDATION_UPDATED =
-            T.let(
-              :"card_validation.updated",
-              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
-            )
-
           # Occurs whenever a Pending Transaction is created.
           PENDING_TRANSACTION_CREATED =
             T.let(
@@ -925,20 +939,6 @@ module Increase
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
-          # Occurs whenever a Checkbook is created.
-          CHECKBOOK_CREATED =
-            T.let(
-              :"checkbook.created",
-              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
-            )
-
-          # Occurs whenever a Checkbook is updated.
-          CHECKBOOK_UPDATED =
-            T.let(
-              :"checkbook.updated",
-              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
-            )
-
           # Occurs whenever a Program is created.
           PROGRAM_CREATED =
             T.let(
@@ -967,6 +967,20 @@ module Increase
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
+          # Occurs whenever a Real-Time Decision is created in response to 3DS authentication challenges.
+          REAL_TIME_DECISION_CARD_AUTHENTICATION_CHALLENGE_REQUESTED =
+            T.let(
+              :"real_time_decision.card_authentication_challenge_requested",
+              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
+            )
+
+          # Occurs whenever a Real-Time Decision is created in response to 3DS authentication.
+          REAL_TIME_DECISION_CARD_AUTHENTICATION_REQUESTED =
+            T.let(
+              :"real_time_decision.card_authentication_requested",
+              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
+            )
+
           # Occurs whenever a Real-Time Decision is created in response to a card authorization.
           REAL_TIME_DECISION_CARD_AUTHORIZATION_REQUESTED =
             T.let(
@@ -981,13 +995,6 @@ module Increase
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
-          # Occurs whenever a Real-Time Decision is created in response to a digital wallet provisioning attempt.
-          REAL_TIME_DECISION_DIGITAL_WALLET_TOKEN_REQUESTED =
-            T.let(
-              :"real_time_decision.digital_wallet_token_requested",
-              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
-            )
-
           # Occurs whenever a Real-Time Decision is created in response to a digital wallet requiring two-factor authentication.
           REAL_TIME_DECISION_DIGITAL_WALLET_AUTHENTICATION_REQUESTED =
             T.let(
@@ -995,17 +1002,24 @@ module Increase
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
-          # Occurs whenever a Real-Time Decision is created in response to 3DS authentication.
-          REAL_TIME_DECISION_CARD_AUTHENTICATION_REQUESTED =
+          # Occurs whenever a Real-Time Decision is created in response to a digital wallet provisioning attempt.
+          REAL_TIME_DECISION_DIGITAL_WALLET_TOKEN_REQUESTED =
             T.let(
-              :"real_time_decision.card_authentication_requested",
+              :"real_time_decision.digital_wallet_token_requested",
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
-          # Occurs whenever a Real-Time Decision is created in response to 3DS authentication challenges.
-          REAL_TIME_DECISION_CARD_AUTHENTICATION_CHALLENGE_REQUESTED =
+          # Occurs whenever a Real-Time Payments Request for Payment is created.
+          REAL_TIME_PAYMENTS_REQUEST_FOR_PAYMENT_CREATED =
             T.let(
-              :"real_time_decision.card_authentication_challenge_requested",
+              :"real_time_payments_request_for_payment.created",
+              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
+            )
+
+          # Occurs whenever a Real-Time Payments Request for Payment is updated.
+          REAL_TIME_PAYMENTS_REQUEST_FOR_PAYMENT_UPDATED =
+            T.let(
+              :"real_time_payments_request_for_payment.updated",
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
@@ -1023,17 +1037,10 @@ module Increase
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
-          # Occurs whenever a Real-Time Payments Request for Payment is created.
-          REAL_TIME_PAYMENTS_REQUEST_FOR_PAYMENT_CREATED =
+          # Occurs whenever a Security Audit Log is created.
+          SECURITY_AUDIT_LOG_CREATED =
             T.let(
-              :"real_time_payments_request_for_payment.created",
-              Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
-            )
-
-          # Occurs whenever a Real-Time Payments Request for Payment is updated.
-          REAL_TIME_PAYMENTS_REQUEST_FOR_PAYMENT_UPDATED =
-            T.let(
-              :"real_time_payments_request_for_payment.updated",
+              :"security_audit_log.created",
               Increase::EventSubscriptionCreateParams::SelectedEventCategory::EventCategory::TaggedSymbol
             )
 
