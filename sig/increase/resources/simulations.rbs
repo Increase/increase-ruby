@@ -77,6 +77,8 @@ module Increase
 
       attr_reader exports: Increase::Resources::Simulations::Exports
 
+      attr_reader security_audit_logs: Increase::Resources::Simulations::SecurityAuditLogs
+
       attr_reader card_tokens: Increase::Resources::Simulations::CardTokens
 
       def initialize: (client: Increase::Client) -> void

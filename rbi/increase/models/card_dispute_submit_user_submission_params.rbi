@@ -37,7 +37,7 @@ module Increase
       sig { params(amount: Integer).void }
       attr_writer :amount
 
-      # The files to be attached to the user submission.
+      # The files to be attached to the user submission. Up to 10 files can be provided.
       sig do
         returns(
           T.nilable(
@@ -109,7 +109,7 @@ module Increase
         # If provided, the amount must be less than or equal to the amount of the
         # transaction.
         amount: nil,
-        # The files to be attached to the user submission.
+        # The files to be attached to the user submission. Up to 10 files can be provided.
         attachment_files: nil,
         # The free-form explanation provided to Increase to provide more context for the
         # user submission. This field is not sent directly to the card networks.

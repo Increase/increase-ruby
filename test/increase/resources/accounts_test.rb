@@ -25,6 +25,7 @@ class Increase::Test::Resources::AccountsTest < Increase::Test::ResourceTest
         interest_rate: String,
         name: String,
         program_id: String,
+        restrictions: Increase::Account::Restrictions | nil,
         status: Increase::Account::Status,
         type: Increase::Account::Type
       }
@@ -53,6 +54,7 @@ class Increase::Test::Resources::AccountsTest < Increase::Test::ResourceTest
         interest_rate: String,
         name: String,
         program_id: String,
+        restrictions: Increase::Account::Restrictions | nil,
         status: Increase::Account::Status,
         type: Increase::Account::Type
       }
@@ -81,6 +83,7 @@ class Increase::Test::Resources::AccountsTest < Increase::Test::ResourceTest
         interest_rate: String,
         name: String,
         program_id: String,
+        restrictions: Increase::Account::Restrictions | nil,
         status: Increase::Account::Status,
         type: Increase::Account::Type
       }
@@ -116,6 +119,7 @@ class Increase::Test::Resources::AccountsTest < Increase::Test::ResourceTest
         interest_rate: String,
         name: String,
         program_id: String,
+        restrictions: Increase::Account::Restrictions | nil,
         status: Increase::Account::Status,
         type: Increase::Account::Type
       }
@@ -161,6 +165,7 @@ class Increase::Test::Resources::AccountsTest < Increase::Test::ResourceTest
         interest_rate: String,
         name: String,
         program_id: String,
+        restrictions: Increase::Account::Restrictions | nil,
         status: Increase::Account::Status,
         type: Increase::Account::Type
       }

@@ -222,6 +222,42 @@ class Increase::Test::Resources::CardsTest < Increase::Test::ResourceTest
     end
   end
 
+  def test_update_encrypted_pin_required_params
+    response =
+      @increase.cards.update_encrypted_pin(
+        "card_oubs0hwk5rn6knuecxg2",
+        encrypted_pin: "gV6PRtNPz0DTU0PPQrPnPQ=="
+      )
+
+    assert_pattern do
+      response => Increase::Card
+    end
+
+    assert_pattern do
+      response => {
+        id: String,
+        account_id: String,
+        authorization_controls: Increase::Card::AuthorizationControls | nil,
+        billing_address: Increase::Card::BillingAddress,
+        bin: String,
+        card_program: Increase::Card::CardProgram,
+        cardholder_name: Increase::Card::CardholderName | nil,
+        created_at: Time,
+        description: String | nil,
+        digital_wallet: Increase::Card::DigitalWallet | nil,
+        entity_id: String | nil,
+        expiration_month: Integer,
+        expiration_year: Integer,
+        idempotency_key: String | nil,
+        last4: String,
+        renewals: ^(Increase::Internal::Type::ArrayOf[Increase::Card::Renewal]),
+        replacement_for: Increase::Card::ReplacementFor | nil,
+        status: Increase::Card::Status,
+        type: Increase::Card::Type
+      }
+    end
+  end
+
   def test_update_pin_required_params
     response = @increase.cards.update_pin("card_oubs0hwk5rn6knuecxg2", pin: "1234")
 

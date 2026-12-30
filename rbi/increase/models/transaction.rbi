@@ -1093,6 +1093,30 @@ module Increase
         end
         attr_writer :uk_faster_payment_system_transfer_acceptance
 
+        # An UK Faster Payment System Transfer Return object. This field will be present
+        # in the JSON response if and only if `category` is equal to
+        # `uk_faster_payment_system_transfer_return`. A UK Faster Payment System Transfer
+        # Return is created when a UK Faster Payment System Transfer sent from Increase is
+        # returned by the recipient's bank after it was accepted.
+        sig do
+          returns(
+            T.nilable(
+              Increase::Transaction::Source::UkFasterPaymentSystemTransferReturn
+            )
+          )
+        end
+        attr_reader :uk_faster_payment_system_transfer_return
+
+        sig do
+          params(
+            uk_faster_payment_system_transfer_return:
+              T.nilable(
+                Increase::Transaction::Source::UkFasterPaymentSystemTransferReturn::OrHash
+              )
+          ).void
+        end
+        attr_writer :uk_faster_payment_system_transfer_return
+
         # A Wire Transfer Intention object. This field will be present in the JSON
         # response if and only if `category` is equal to `wire_transfer_intention`. A Wire
         # Transfer initiated via Increase and sent to a different bank.
@@ -1274,6 +1298,10 @@ module Increase
             uk_faster_payment_system_transfer_acceptance:
               T.nilable(
                 Increase::Transaction::Source::UkFasterPaymentSystemTransferAcceptance::OrHash
+              ),
+            uk_faster_payment_system_transfer_return:
+              T.nilable(
+                Increase::Transaction::Source::UkFasterPaymentSystemTransferReturn::OrHash
               ),
             wire_transfer_intention:
               T.nilable(
@@ -1524,6 +1552,12 @@ module Increase
           # Transfer Acceptance is created when a UK Faster Payment System Transfer sent
           # from Increase is accepted by the recipient's bank.
           uk_faster_payment_system_transfer_acceptance: nil,
+          # An UK Faster Payment System Transfer Return object. This field will be present
+          # in the JSON response if and only if `category` is equal to
+          # `uk_faster_payment_system_transfer_return`. A UK Faster Payment System Transfer
+          # Return is created when a UK Faster Payment System Transfer sent from Increase is
+          # returned by the recipient's bank after it was accepted.
+          uk_faster_payment_system_transfer_return: nil,
           # A Wire Transfer Intention object. This field will be present in the JSON
           # response if and only if `category` is equal to `wire_transfer_intention`. A Wire
           # Transfer initiated via Increase and sent to a different bank.
@@ -1657,6 +1691,10 @@ module Increase
               uk_faster_payment_system_transfer_acceptance:
                 T.nilable(
                   Increase::Transaction::Source::UkFasterPaymentSystemTransferAcceptance
+                ),
+              uk_faster_payment_system_transfer_return:
+                T.nilable(
+                  Increase::Transaction::Source::UkFasterPaymentSystemTransferReturn
                 ),
               wire_transfer_intention:
                 T.nilable(Increase::Transaction::Source::WireTransferIntention)
@@ -1968,6 +2006,13 @@ module Increase
           SEPA_INSTANT_TRANSFER_ACCEPTANCE =
             T.let(
               :sepa_instant_transfer_acceptance,
+              Increase::Transaction::Source::Category::TaggedSymbol
+            )
+
+          # UK Faster Payment System Transfer Return: details will be under the `uk_faster_payment_system_transfer_return` object.
+          UK_FASTER_PAYMENT_SYSTEM_TRANSFER_RETURN =
+            T.let(
+              :uk_faster_payment_system_transfer_return,
               Increase::Transaction::Source::Category::TaggedSymbol
             )
 
@@ -23087,6 +23132,50 @@ module Increase
 
           sig do
             override.returns({ accepted_at: Time, settlement_amount: Integer })
+          end
+          def to_hash
+          end
+        end
+
+        class UkFasterPaymentSystemTransferReturn < Increase::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Increase::Transaction::Source::UkFasterPaymentSystemTransferReturn,
+                Increase::Internal::AnyHash
+              )
+            end
+
+          # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+          # the recipient's bank returned the transfer.
+          sig { returns(Time) }
+          attr_accessor :returned_at
+
+          # The returned amount in USD cents.
+          sig { returns(Integer) }
+          attr_accessor :settlement_amount
+
+          # An UK Faster Payment System Transfer Return object. This field will be present
+          # in the JSON response if and only if `category` is equal to
+          # `uk_faster_payment_system_transfer_return`. A UK Faster Payment System Transfer
+          # Return is created when a UK Faster Payment System Transfer sent from Increase is
+          # returned by the recipient's bank after it was accepted.
+          sig do
+            params(returned_at: Time, settlement_amount: Integer).returns(
+              T.attached_class
+            )
+          end
+          def self.new(
+            # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+            # the recipient's bank returned the transfer.
+            returned_at:,
+            # The returned amount in USD cents.
+            settlement_amount:
+          )
+          end
+
+          sig do
+            override.returns({ returned_at: Time, settlement_amount: Integer })
           end
           def to_hash
           end

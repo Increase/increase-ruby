@@ -149,14 +149,17 @@ module Increase
           # Occurs whenever a Card is updated.
           CARD_UPDATED = :"card.updated"
 
+          # Occurs whenever a Card Dispute is created.
+          CARD_DISPUTE_CREATED = :"card_dispute.created"
+
+          # Occurs whenever a Card Dispute is updated.
+          CARD_DISPUTE_UPDATED = :"card_dispute.updated"
+
           # Occurs whenever a Card Payment is created.
           CARD_PAYMENT_CREATED = :"card_payment.created"
 
           # Occurs whenever a Card Payment is updated.
           CARD_PAYMENT_UPDATED = :"card_payment.updated"
-
-          # Occurs whenever a Card Purchase Supplement is created.
-          CARD_PURCHASE_SUPPLEMENT_CREATED = :"card_purchase_supplement.created"
 
           # Occurs whenever a Card Profile is created.
           CARD_PROFILE_CREATED = :"card_profile.created"
@@ -164,11 +167,20 @@ module Increase
           # Occurs whenever a Card Profile is updated.
           CARD_PROFILE_UPDATED = :"card_profile.updated"
 
-          # Occurs whenever a Card Dispute is created.
-          CARD_DISPUTE_CREATED = :"card_dispute.created"
+          # Occurs whenever a Card Purchase Supplement is created.
+          CARD_PURCHASE_SUPPLEMENT_CREATED = :"card_purchase_supplement.created"
 
-          # Occurs whenever a Card Dispute is updated.
-          CARD_DISPUTE_UPDATED = :"card_dispute.updated"
+          # Occurs whenever a Card Push Transfer is created.
+          CARD_PUSH_TRANSFER_CREATED = :"card_push_transfer.created"
+
+          # Occurs whenever a Card Push Transfer is updated.
+          CARD_PUSH_TRANSFER_UPDATED = :"card_push_transfer.updated"
+
+          # Occurs whenever a Card Validation is created.
+          CARD_VALIDATION_CREATED = :"card_validation.created"
+
+          # Occurs whenever a Card Validation is updated.
+          CARD_VALIDATION_UPDATED = :"card_validation.updated"
 
           # Occurs whenever a Check Deposit is created.
           CHECK_DEPOSIT_CREATED = :"check_deposit.created"
@@ -181,6 +193,12 @@ module Increase
 
           # Occurs whenever a Check Transfer is updated.
           CHECK_TRANSFER_UPDATED = :"check_transfer.updated"
+
+          # Occurs whenever a Checkbook is created.
+          CHECKBOOK_CREATED = :"checkbook.created"
+
+          # Occurs whenever a Checkbook is updated.
+          CHECKBOOK_UPDATED = :"checkbook.updated"
 
           # Occurs whenever a Declined Transaction is created.
           DECLINED_TRANSACTION_CREATED = :"declined_transaction.created"
@@ -233,11 +251,11 @@ module Increase
           # Occurs whenever a File is created.
           FILE_CREATED = :"file.created"
 
-          # Occurs whenever a Group is updated.
-          GROUP_UPDATED = :"group.updated"
-
           # Increase may send webhooks with this category to see if a webhook endpoint is working properly.
           GROUP_HEARTBEAT = :"group.heartbeat"
+
+          # Occurs whenever a Group is updated.
+          GROUP_UPDATED = :"group.updated"
 
           # Occurs whenever an Inbound ACH Transfer is created.
           INBOUND_ACH_TRANSFER_CREATED = :"inbound_ach_transfer.created"
@@ -367,18 +385,6 @@ module Increase
           # Occurs whenever an OAuth Connection is deactivated.
           OAUTH_CONNECTION_DEACTIVATED = :"oauth_connection.deactivated"
 
-          # Occurs whenever a Card Push Transfer is created.
-          CARD_PUSH_TRANSFER_CREATED = :"card_push_transfer.created"
-
-          # Occurs whenever a Card Push Transfer is updated.
-          CARD_PUSH_TRANSFER_UPDATED = :"card_push_transfer.updated"
-
-          # Occurs whenever a Card Validation is created.
-          CARD_VALIDATION_CREATED = :"card_validation.created"
-
-          # Occurs whenever a Card Validation is updated.
-          CARD_VALIDATION_UPDATED = :"card_validation.updated"
-
           # Occurs whenever a Pending Transaction is created.
           PENDING_TRANSACTION_CREATED = :"pending_transaction.created"
 
@@ -406,12 +412,6 @@ module Increase
           # Occurs whenever a Plaid Processor Token is created.
           PLAID_PROCESSOR_TOKEN_CREATED = :"plaid_processor_token.created"
 
-          # Occurs whenever a Checkbook is created.
-          CHECKBOOK_CREATED = :"checkbook.created"
-
-          # Occurs whenever a Checkbook is updated.
-          CHECKBOOK_UPDATED = :"checkbook.updated"
-
           # Occurs whenever a Program is created.
           PROGRAM_CREATED = :"program.created"
 
@@ -424,25 +424,31 @@ module Increase
           # Occurs whenever a Proof of Authorization Request is updated.
           PROOF_OF_AUTHORIZATION_REQUEST_UPDATED = :"proof_of_authorization_request.updated"
 
+          # Occurs whenever a Real-Time Decision is created in response to 3DS authentication challenges.
+          REAL_TIME_DECISION_CARD_AUTHENTICATION_CHALLENGE_REQUESTED =
+            :"real_time_decision.card_authentication_challenge_requested"
+
+          # Occurs whenever a Real-Time Decision is created in response to 3DS authentication.
+          REAL_TIME_DECISION_CARD_AUTHENTICATION_REQUESTED = :"real_time_decision.card_authentication_requested"
+
           # Occurs whenever a Real-Time Decision is created in response to a card authorization.
           REAL_TIME_DECISION_CARD_AUTHORIZATION_REQUESTED = :"real_time_decision.card_authorization_requested"
 
           # Occurs whenever a Real-Time Decision is created in response to a card balance inquiry.
           REAL_TIME_DECISION_CARD_BALANCE_INQUIRY_REQUESTED = :"real_time_decision.card_balance_inquiry_requested"
 
-          # Occurs whenever a Real-Time Decision is created in response to a digital wallet provisioning attempt.
-          REAL_TIME_DECISION_DIGITAL_WALLET_TOKEN_REQUESTED = :"real_time_decision.digital_wallet_token_requested"
-
           # Occurs whenever a Real-Time Decision is created in response to a digital wallet requiring two-factor authentication.
           REAL_TIME_DECISION_DIGITAL_WALLET_AUTHENTICATION_REQUESTED =
             :"real_time_decision.digital_wallet_authentication_requested"
 
-          # Occurs whenever a Real-Time Decision is created in response to 3DS authentication.
-          REAL_TIME_DECISION_CARD_AUTHENTICATION_REQUESTED = :"real_time_decision.card_authentication_requested"
+          # Occurs whenever a Real-Time Decision is created in response to a digital wallet provisioning attempt.
+          REAL_TIME_DECISION_DIGITAL_WALLET_TOKEN_REQUESTED = :"real_time_decision.digital_wallet_token_requested"
 
-          # Occurs whenever a Real-Time Decision is created in response to 3DS authentication challenges.
-          REAL_TIME_DECISION_CARD_AUTHENTICATION_CHALLENGE_REQUESTED =
-            :"real_time_decision.card_authentication_challenge_requested"
+          # Occurs whenever a Real-Time Payments Request for Payment is created.
+          REAL_TIME_PAYMENTS_REQUEST_FOR_PAYMENT_CREATED = :"real_time_payments_request_for_payment.created"
+
+          # Occurs whenever a Real-Time Payments Request for Payment is updated.
+          REAL_TIME_PAYMENTS_REQUEST_FOR_PAYMENT_UPDATED = :"real_time_payments_request_for_payment.updated"
 
           # Occurs whenever a Real-Time Payments Transfer is created.
           REAL_TIME_PAYMENTS_TRANSFER_CREATED = :"real_time_payments_transfer.created"
@@ -450,11 +456,8 @@ module Increase
           # Occurs whenever a Real-Time Payments Transfer is updated.
           REAL_TIME_PAYMENTS_TRANSFER_UPDATED = :"real_time_payments_transfer.updated"
 
-          # Occurs whenever a Real-Time Payments Request for Payment is created.
-          REAL_TIME_PAYMENTS_REQUEST_FOR_PAYMENT_CREATED = :"real_time_payments_request_for_payment.created"
-
-          # Occurs whenever a Real-Time Payments Request for Payment is updated.
-          REAL_TIME_PAYMENTS_REQUEST_FOR_PAYMENT_UPDATED = :"real_time_payments_request_for_payment.updated"
+          # Occurs whenever a Security Audit Log is created.
+          SECURITY_AUDIT_LOG_CREATED = :"security_audit_log.created"
 
           # Occurs whenever a SEPA Instant Transfer is created.
           SEPA_INSTANT_TRANSFER_CREATED = :"sepa_instant_transfer.created"

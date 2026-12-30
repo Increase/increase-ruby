@@ -15,6 +15,7 @@ module Increase
         interest_rate: String,
         name: String,
         program_id: String,
+        restrictions: Increase::Account::Restrictions?,
         status: Increase::Models::Account::status,
         type: Increase::Models::Account::type_
       }
@@ -46,6 +47,8 @@ module Increase
 
       attr_accessor program_id: String
 
+      attr_accessor restrictions: Increase::Account::Restrictions?
+
       attr_accessor status: Increase::Models::Account::status
 
       attr_accessor type: Increase::Models::Account::type_
@@ -64,6 +67,7 @@ module Increase
         interest_rate: String,
         name: String,
         program_id: String,
+        restrictions: Increase::Account::Restrictions?,
         status: Increase::Models::Account::status,
         type: Increase::Models::Account::type_
       ) -> void
@@ -82,6 +86,7 @@ module Increase
         interest_rate: String,
         name: String,
         program_id: String,
+        restrictions: Increase::Account::Restrictions?,
         status: Increase::Models::Account::status,
         type: Increase::Models::Account::type_
       }
@@ -130,6 +135,43 @@ module Increase
         DEPOSITS: :deposits
 
         def self?.values: -> ::Array[Increase::Models::Account::funding]
+      end
+
+      type restrictions =
+        {
+          category: Increase::Models::Account::Restrictions::category,
+          restricted_at: Time
+        }
+
+      class Restrictions < Increase::Internal::Type::BaseModel
+        attr_accessor category: Increase::Models::Account::Restrictions::category
+
+        attr_accessor restricted_at: Time
+
+        def initialize: (
+          category: Increase::Models::Account::Restrictions::category,
+          restricted_at: Time
+        ) -> void
+
+        def to_hash: -> {
+          category: Increase::Models::Account::Restrictions::category,
+          restricted_at: Time
+        }
+
+        type category = :no_withdrawals | :no_activity
+
+        module Category
+          extend Increase::Internal::Type::Enum
+
+          # Money cannot be withdrawn from the Account.
+          NO_WITHDRAWALS: :no_withdrawals
+
+          # New transfers and card authorizations cannot be created.
+          # Reversals, returns, and previously authorized transactions may still be posted.
+          NO_ACTIVITY: :no_activity
+
+          def self?.values: -> ::Array[Increase::Models::Account::Restrictions::category]
+        end
       end
 
       type status = :closed | :open

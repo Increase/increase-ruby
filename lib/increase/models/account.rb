@@ -94,6 +94,12 @@ module Increase
       #   @return [String]
       required :program_id, String
 
+      # @!attribute restrictions
+      #   Restrictions on money movement for the Account.
+      #
+      #   @return [Increase::Models::Account::Restrictions, nil]
+      required :restrictions, -> { Increase::Account::Restrictions }, nil?: true
+
       # @!attribute status
       #   The status of the Account.
       #
@@ -107,7 +113,7 @@ module Increase
       #   @return [Symbol, Increase::Models::Account::Type]
       required :type, enum: -> { Increase::Account::Type }
 
-      # @!method initialize(id:, account_revenue_rate:, bank:, closed_at:, created_at:, currency:, entity_id:, funding:, idempotency_key:, informational_entity_id:, interest_rate:, name:, program_id:, status:, type:)
+      # @!method initialize(id:, account_revenue_rate:, bank:, closed_at:, created_at:, currency:, entity_id:, funding:, idempotency_key:, informational_entity_id:, interest_rate:, name:, program_id:, restrictions:, status:, type:)
       #   Accounts are your bank accounts with Increase. They store money, receive
       #   transfers, and send payments. They earn interest and have depository insurance.
       #
@@ -157,6 +163,9 @@ module Increase
       #   @param program_id [String]
       #     The identifier of the Program determining the compliance and commercial terms of
       #     this Account.
+      #
+      #   @param restrictions [Increase::Models::Account::Restrictions, nil]
+      #     Restrictions on money movement for the Account.
       #
       #   @param status [Symbol, Increase::Models::Account::Status] The status of the Account.
       #
@@ -214,6 +223,49 @@ module Increase
 
         # @!method self.values
         #   @return [Array<Symbol>]
+      end
+
+      # @see Increase::Models::Account#restrictions
+      class Restrictions < Increase::Internal::Type::BaseModel
+        # @!attribute category
+        #   The kind of money movement restricted.
+        #
+        #   @return [Symbol, Increase::Models::Account::Restrictions::Category]
+        required :category, enum: -> { Increase::Account::Restrictions::Category }
+
+        # @!attribute restricted_at
+        #   The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the
+        #   restriction was put in place.
+        #
+        #   @return [Time]
+        required :restricted_at, Time
+
+        # @!method initialize(category:, restricted_at:)
+        #   Restrictions on money movement for the Account.
+        #
+        #   @param category [Symbol, Increase::Models::Account::Restrictions::Category]
+        #     The kind of money movement restricted.
+        #
+        #   @param restricted_at [Time]
+        #     The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the
+        #     restriction was put in place.
+
+        # The kind of money movement restricted.
+        #
+        # @see Increase::Models::Account::Restrictions#category
+        module Category
+          extend Increase::Internal::Type::Enum
+
+          # Money cannot be withdrawn from the Account.
+          NO_WITHDRAWALS = :no_withdrawals
+
+          # New transfers and card authorizations cannot be created.
+          # Reversals, returns, and previously authorized transactions may still be posted.
+          NO_ACTIVITY = :no_activity
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
       end
 
       # The status of the Account.
