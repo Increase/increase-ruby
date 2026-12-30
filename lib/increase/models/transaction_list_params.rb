@@ -212,6 +212,9 @@ module Increase
           # SEPA Instant Transfer Acceptance: details will be under the `sepa_instant_transfer_acceptance` object.
           SEPA_INSTANT_TRANSFER_ACCEPTANCE = :sepa_instant_transfer_acceptance
 
+          # UK Faster Payment System Transfer Return: details will be under the `uk_faster_payment_system_transfer_return` object.
+          UK_FASTER_PAYMENT_SYSTEM_TRANSFER_RETURN = :uk_faster_payment_system_transfer_return
+
           # Loan Purchase Offer Purchase: details will be under the `loan_purchase` object.
           LOAN_PURCHASE = :loan_purchase
 

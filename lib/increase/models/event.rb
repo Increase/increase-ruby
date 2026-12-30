@@ -450,6 +450,9 @@ module Increase
         # Occurs whenever a SEPA Instant Transfer is updated.
         SEPA_INSTANT_TRANSFER_UPDATED = :"sepa_instant_transfer.updated"
 
+        # Occurs whenever a Security Audit Log is created.
+        SECURITY_AUDIT_LOG_CREATED = :"security_audit_log.created"
+
         # Occurs whenever a Swift Transfer is created.
         SWIFT_TRANSFER_CREATED = :"swift_transfer.created"
 

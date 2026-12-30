@@ -76,7 +76,7 @@ module Increase
           T.type_alias { T.all(Symbol, Increase::FileCreateParams::Purpose) }
         OrSymbol = T.type_alias { T.any(Symbol, String) }
 
-        # A file to be attached to a Card Dispute.
+        # A file to be attached to a Card Dispute. This must be a PDF, JPEG, TIFF, or PNG.
         CARD_DISPUTE_ATTACHMENT =
           T.let(
             :card_dispute_attachment,

@@ -1,0 +1,13 @@
+module Increase
+  module Resources
+    class Simulations
+      class SecurityAuditLogs
+        def create: (
+          ?request_options: Increase::request_opts
+        ) -> Increase::SecurityAuditLog
+
+        def initialize: (client: Increase::Client) -> void
+      end
+    end
+  end
+end

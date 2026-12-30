@@ -965,6 +965,13 @@ module Increase
             Increase::UnwrapWebhookEvent::Category::TaggedSymbol
           )
 
+        # Occurs whenever a Security Audit Log is created.
+        SECURITY_AUDIT_LOG_CREATED =
+          T.let(
+            :"security_audit_log.created",
+            Increase::UnwrapWebhookEvent::Category::TaggedSymbol
+          )
+
         # Occurs whenever a Swift Transfer is created.
         SWIFT_TRANSFER_CREATED =
           T.let(
