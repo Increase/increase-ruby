@@ -138,6 +138,7 @@ module Increase
           swift_transfer_intention: Increase::Transaction::Source::SwiftTransferIntention?,
           swift_transfer_return: Increase::Transaction::Source::SwiftTransferReturn?,
           uk_faster_payment_system_transfer_acceptance: Increase::Transaction::Source::UkFasterPaymentSystemTransferAcceptance?,
+          uk_faster_payment_system_transfer_return: Increase::Transaction::Source::UkFasterPaymentSystemTransferReturn?,
           wire_transfer_intention: Increase::Transaction::Source::WireTransferIntention?
         }
 
@@ -236,6 +237,8 @@ module Increase
 
         attr_accessor uk_faster_payment_system_transfer_acceptance: Increase::Transaction::Source::UkFasterPaymentSystemTransferAcceptance?
 
+        attr_accessor uk_faster_payment_system_transfer_return: Increase::Transaction::Source::UkFasterPaymentSystemTransferReturn?
+
         attr_accessor wire_transfer_intention: Increase::Transaction::Source::WireTransferIntention?
 
         def initialize: (
@@ -286,6 +289,7 @@ module Increase
           ?swift_transfer_intention: Increase::Transaction::Source::SwiftTransferIntention?,
           ?swift_transfer_return: Increase::Transaction::Source::SwiftTransferReturn?,
           ?uk_faster_payment_system_transfer_acceptance: Increase::Transaction::Source::UkFasterPaymentSystemTransferAcceptance?,
+          ?uk_faster_payment_system_transfer_return: Increase::Transaction::Source::UkFasterPaymentSystemTransferReturn?,
           ?wire_transfer_intention: Increase::Transaction::Source::WireTransferIntention?
         ) -> void
 
@@ -337,6 +341,7 @@ module Increase
           swift_transfer_intention: Increase::Transaction::Source::SwiftTransferIntention?,
           swift_transfer_return: Increase::Transaction::Source::SwiftTransferReturn?,
           uk_faster_payment_system_transfer_acceptance: Increase::Transaction::Source::UkFasterPaymentSystemTransferAcceptance?,
+          uk_faster_payment_system_transfer_return: Increase::Transaction::Source::UkFasterPaymentSystemTransferReturn?,
           wire_transfer_intention: Increase::Transaction::Source::WireTransferIntention?
         }
 
@@ -383,6 +388,7 @@ module Increase
           | :blockchain_offramp_transfer_settlement
           | :uk_faster_payment_system_transfer_acceptance
           | :sepa_instant_transfer_acceptance
+          | :uk_faster_payment_system_transfer_return
           | :loan_purchase
           | :loan_distribution
           | :loan_draw
@@ -517,6 +523,9 @@ module Increase
 
           # SEPA Instant Transfer Acceptance: details will be under the `sepa_instant_transfer_acceptance` object.
           SEPA_INSTANT_TRANSFER_ACCEPTANCE: :sepa_instant_transfer_acceptance
+
+          # UK Faster Payment System Transfer Return: details will be under the `uk_faster_payment_system_transfer_return` object.
+          UK_FASTER_PAYMENT_SYSTEM_TRANSFER_RETURN: :uk_faster_payment_system_transfer_return
 
           # Loan Purchase Offer Purchase: details will be under the `loan_purchase` object.
           LOAN_PURCHASE: :loan_purchase
@@ -10390,6 +10399,22 @@ module Increase
           ) -> void
 
           def to_hash: -> { accepted_at: Time, settlement_amount: Integer }
+        end
+
+        type uk_faster_payment_system_transfer_return =
+          { returned_at: Time, settlement_amount: Integer }
+
+        class UkFasterPaymentSystemTransferReturn < Increase::Internal::Type::BaseModel
+          attr_accessor returned_at: Time
+
+          attr_accessor settlement_amount: Integer
+
+          def initialize: (
+            returned_at: Time,
+            settlement_amount: Integer
+          ) -> void
+
+          def to_hash: -> { returned_at: Time, settlement_amount: Integer }
         end
 
         type wire_transfer_intention =

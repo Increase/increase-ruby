@@ -70,6 +70,17 @@ module Increase
       sig { returns(String) }
       attr_accessor :program_id
 
+      # Restrictions on money movement for the Account.
+      sig { returns(T.nilable(Increase::Account::Restrictions)) }
+      attr_reader :restrictions
+
+      sig do
+        params(
+          restrictions: T.nilable(Increase::Account::Restrictions::OrHash)
+        ).void
+      end
+      attr_writer :restrictions
+
       # The status of the Account.
       sig { returns(Increase::Account::Status::TaggedSymbol) }
       attr_accessor :status
@@ -96,6 +107,7 @@ module Increase
           interest_rate: String,
           name: String,
           program_id: String,
+          restrictions: T.nilable(Increase::Account::Restrictions::OrHash),
           status: Increase::Account::Status::OrSymbol,
           type: Increase::Account::Type::OrSymbol
         ).returns(T.attached_class)
@@ -139,6 +151,8 @@ module Increase
         # The identifier of the Program determining the compliance and commercial terms of
         # this Account.
         program_id:,
+        # Restrictions on money movement for the Account.
+        restrictions:,
         # The status of the Account.
         status:,
         # A constant representing the object's type. For this resource it will always be
@@ -163,6 +177,7 @@ module Increase
             interest_rate: String,
             name: String,
             program_id: String,
+            restrictions: T.nilable(Increase::Account::Restrictions),
             status: Increase::Account::Status::TaggedSymbol,
             type: Increase::Account::Type::TaggedSymbol
           }
@@ -237,6 +252,83 @@ module Increase
           override.returns(T::Array[Increase::Account::Funding::TaggedSymbol])
         end
         def self.values
+        end
+      end
+
+      class Restrictions < Increase::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(Increase::Account::Restrictions, Increase::Internal::AnyHash)
+          end
+
+        # The kind of money movement restricted.
+        sig { returns(Increase::Account::Restrictions::Category::TaggedSymbol) }
+        attr_accessor :category
+
+        # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the
+        # restriction was put in place.
+        sig { returns(Time) }
+        attr_accessor :restricted_at
+
+        # Restrictions on money movement for the Account.
+        sig do
+          params(
+            category: Increase::Account::Restrictions::Category::OrSymbol,
+            restricted_at: Time
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # The kind of money movement restricted.
+          category:,
+          # The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the
+          # restriction was put in place.
+          restricted_at:
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              category: Increase::Account::Restrictions::Category::TaggedSymbol,
+              restricted_at: Time
+            }
+          )
+        end
+        def to_hash
+        end
+
+        # The kind of money movement restricted.
+        module Category
+          extend Increase::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(Symbol, Increase::Account::Restrictions::Category)
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          # Money cannot be withdrawn from the Account.
+          NO_WITHDRAWALS =
+            T.let(
+              :no_withdrawals,
+              Increase::Account::Restrictions::Category::TaggedSymbol
+            )
+
+          # New transfers and card authorizations cannot be created.
+          # Reversals, returns, and previously authorized transactions may still be posted.
+          NO_ACTIVITY =
+            T.let(
+              :no_activity,
+              Increase::Account::Restrictions::Category::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[Increase::Account::Restrictions::Category::TaggedSymbol]
+            )
+          end
+          def self.values
+          end
         end
       end
 
